@@ -166,3 +166,34 @@ h1 { font: 900 clamp(2rem, 3.2vw, 3.4rem)/1.04 var(--aviano); text-transform: up
 @media (max-width: 1100px) { .g4 { grid-template-columns: repeat(2, 1fr); } .reveal, .quote { grid-template-columns: 1fr; } .stp .t { display: none; } }
 
 .tight h1 { font-size: clamp(1.8rem, 2.6vw, 2.8rem); } .tight .eyebrow { margin-bottom: .6rem; } .tight .chips { display: none; } .tight .reveal, .tight .quote { margin-top: 1.2rem; }
+
+/* v2: icon cards (no caravan pictures before the reveal) */
+.opt.ico .art { flex: 1; min-height: 0; display: grid; place-items: center; background: var(--g5); box-shadow: inset 0 2px 8px rgba(29, 29, 27, .08); padding: 1.6rem; }
+.opt.ico .art svg { width: min(60%, 13rem); height: auto; max-height: 100%; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .5rem .5rem rgba(29, 29, 27, .18)); transition: transform .6s var(--ease); }
+.opt.ico.big .art svg { width: min(54%, 18rem); }
+.opt.ico:hover .art svg { transform: scale(1.07) translateY(-.2rem); }
+.dots { display: flex; gap: 1rem; align-items: center; } .dots i { width: 3.1rem; height: 3.1rem; border-radius: 50%; background: var(--o); box-shadow: 0 .4rem .9rem rgba(219, 118, 39, .45); } .dots b { font: 900 3rem/1 var(--aviano); color: var(--o); }
+.opt.bed .art { flex: none; width: 9.5rem; min-height: 9.5rem; display: grid; place-items: center; background: var(--g5); box-shadow: inset 0 2px 8px rgba(29, 29, 27, .08); padding: .9rem; }
+.opt.bed .art svg { width: 100%; height: auto; } .bd { fill: #fff; stroke: var(--ink); stroke-width: 2.5; } .pl { fill: var(--g4); stroke: var(--g3); stroke-width: 1.5; } .ac { fill: var(--o); } .up { fill: none; stroke: var(--o); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the gate */
+.gate { display: grid; grid-template-columns: .85fr 1.15fr; gap: 2.6rem; margin-top: 1.6rem; align-items: start; }
+.locked { background: var(--ink); color: #fff; border-radius: .6rem; padding: 2.2rem 2rem; box-shadow: var(--sh3); position: sticky; top: 1.5rem; }
+.locked .lk { width: 4rem; height: 4rem; border-radius: 50%; background: var(--o); display: grid; place-items: center; box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .45); margin-bottom: 1.2rem; }
+.lk svg { width: 50%; height: 50%; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.locked h3 { font: 900 1.5rem/1.1 var(--aviano); text-transform: uppercase; }
+.ghosts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1.4rem 0; } .ghosts span { height: 5.5rem; border-radius: .35rem; background: #3a3a37; animation: pulse 1.8s ease-in-out infinite; } .ghosts span:nth-child(2) { animation-delay: .25s; } .ghosts span:nth-child(3) { animation-delay: .5s; }
+@keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.found { list-style: none; display: grid; gap: .6rem; color: var(--g3); } .found b { color: #fff; font: 900 1.15rem var(--aviano); margin-right: .5rem; }
+.locked dl { margin-top: 1.4rem; } .locked .r { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid #3a3a37; font-size: .92rem; } .locked dt { color: var(--g3); } .locked dd { color: #fff; font-weight: 700; text-align: right; }
+.form .fh { grid-column: 1 / -1; font: 900 1.4rem/1.1 var(--aviano); text-transform: uppercase; }
+.chk { grid-column: 1 / -1; display: flex; gap: .8rem; align-items: flex-start; font-size: .95rem; color: var(--g1); cursor: pointer; } .chk input { width: 1.3rem; height: 1.3rem; accent-color: var(--o); margin-top: .15rem; flex: none; } .chk a { color: var(--ink); }
+.er.w2 { grid-column: 1 / -1; margin-top: -.8rem; }
+
+/* the reveal, with layouts */
+.h2 { font: 900 clamp(1.6rem, 2.4vw, 2.4rem)/1.05 var(--aviano); text-transform: uppercase; margin: 3rem 0 1.2rem; } .h2.sm { font-size: 1.1rem; letter-spacing: .12em; margin-top: 2.6rem; }
+.opt.plan.show { cursor: default; animation: pop .8s var(--ease) both; }
+.altrow { display: flex; gap: 1.2rem; flex-wrap: wrap; } .altrow .alt { width: auto; flex: 1 1 16rem; margin: 0; }
+.btn.ghost { background: var(--w); color: var(--ink); box-shadow: var(--sh1); } .btn.ghost:hover { background: var(--g5); box-shadow: var(--sh2); }
+body.revealed .bar { display: none; } body.revealed .main { padding-bottom: 4rem; }
+@media (max-width: 1100px) { .gate { grid-template-columns: 1fr; } }
