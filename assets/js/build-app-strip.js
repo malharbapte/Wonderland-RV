@@ -21,7 +21,8 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* THE GATE. The iPad layout switches on only for a touch device at least 744px wide AND 600px tall (an iPad, either way up). A phone, a phone turned
      sideways (too short) and a desktop browser (a mouse, not touch) all stay on the layout they have always had. ?device=tablet forces it on, ?device=phone forces it off. */
-  var TABQ = window.matchMedia ? matchMedia("(hover: none) and (pointer: coarse) and (min-width: 744px) and (min-height: 600px)") : null;
+  /* the wide layout (built for iPad) is also the desktop layout: any window at least 901px wide and 600px tall, or a touch tablet */
+  var TABQ = window.matchMedia ? matchMedia("(min-width: 901px) and (min-height: 600px), (hover: none) and (pointer: coarse) and (min-width: 744px) and (min-height: 600px)") : null;
   var FORCE = (Q.match(/[?&]device=(tablet|phone)/) || [])[1];
   var isTab = function () { return FORCE ? FORCE === "tablet" : !!(TABQ && TABQ.matches); };
   var isLand = function () { return window.innerWidth > window.innerHeight; };
