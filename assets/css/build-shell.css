@@ -19,9 +19,9 @@
   --m: 24px; --head: 64px; --mb: 40px; --clear: 96px;
   /* THE gradient ("Dusk"). One set of stops, used by every circle, path and track in the configurator.
      --grad runs top to bottom (circles); --grad-h runs left to right (the covered path, the size scale). Change it here only. */
-  --g0: #FFC47F; --g1: #DB7627; --g2: #B04C07;
-  --grad:   linear-gradient(180deg, var(--g0) 0%, var(--g1) 52%, var(--g2) 100%);
-  --grad-h: linear-gradient(90deg,  var(--g0) 0%, var(--g1) 52%, var(--g2) 100%);
+  --g0: #DB7627; --g1: #DB7627; --g2: #DB7627;   /* directors: brand orange and greys only, no gradient, no yellow */
+  --grad:   #DB7627;
+  --grad-h: #DB7627;
   --aviano: "Aviano Sans", "Trebuchet MS", sans-serif;
   --gordita: "Gordita", "Helvetica Neue", Arial, sans-serif;
 }
@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    advances; the van and the pines stand on top of it; the step name sits beneath. No container, no heavy block. */
 .prog { flex: none; margin: 12px var(--m) 0; }
 .road { position: relative; height: 54px; container-type: inline-size; --pm: 1200ms; --ease: cubic-bezier(.65, 0, .35, 1); } /* the van's journey: 1.2s, ease in and out. The van and the filled capsule share both values so they never part. */
-.road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 9px; background: #F1E8DE; }
+.road::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 9px; background: #E4E4E2; }
 .road .done { position: absolute; left: 0; bottom: 0; height: 18px; border-radius: 9px; overflow: hidden; transition: width var(--pm) var(--ease); }
 /* the gradient is laid across the WHOLE capsule (100cqw) and revealed as the fill grows, so each spot keeps its colour */
 .road .done::before { content: ""; position: absolute; left: 0; top: 0; height: 100%; width: 100cqw; background: var(--grad-h); }
