@@ -17,15 +17,15 @@
   var LEVELS = ["Not important", "Nice to have", "Important", "Essential"];
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
-    { id: "build", kind: "choice", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build"], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
+    { id: "build", kind: "choice", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build", 1], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
     { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the slider to the length that feels right." },
-    { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads"], ["rugged", "Remote, tough tracks"]] },
+    { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads", 1], ["rugged", "Remote, tough tracks"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec." },
     { id: "wants", kind: "pri", q: "What is important to you?", sub: "Tap a level on each one to show how much it matters." },
     { id: "when", kind: "choice", q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
-    { id: "next", kind: "choice", q: "What’s the next step you’d like?", opts: [["see", "See one in the flesh"], ["price", "Get firm pricing and information"], ["info", "Just send me info"]], last: true }
+    { id: "next", kind: "choice", q: "What’s the next step you’d like?", opts: [["see", "See one in the flesh", 1], ["price", "Get firm pricing and information"], ["info", "Just send me info"]], last: true }
   ];
   var QID = Q.map(function (q) { return q.id; });
   var SHORT = { type: "Type", build: "Construction", size: "Size", terr: "Terrain", budget: "Budget", wants: "Important to you", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
@@ -130,8 +130,8 @@
       var cnt = q.opts.length;
       return '<div class="tabs" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
         var on = S[q.id] === o[0], wide = cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
-        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + '</span><i class="ind">' + CHECK + "</i></button>";
-      }).join("") + "</div>";
+        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + "</span></button>";
+      }).join("") + "</div>" + (q.opts.some(function (o) { return o[2]; }) ? '<p class="legend"><i></i>Our suggestion</p>' : "");
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
     if (q.kind === "size") {
