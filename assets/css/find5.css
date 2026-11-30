@@ -46,7 +46,7 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .tab:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 .06rem .14rem rgba(29, 29, 27, .12); }
 .tab.on { background: var(--o); border-color: var(--o); color: #fff; box-shadow: 0 .06rem .16rem rgba(219, 118, 39, .4); }
 .tab.wide { grid-column: 1 / -1; }
-.tabs.c3 { grid-template-columns: repeat(3, 1fr); } .tabs.c3 .tab { min-height: 1.1rem; padding: .12rem .22rem; } .tab small { display: block; margin-top: .05rem; font: 400 var(--t-annb)/1.2 var(--gordita); opacity: .75; }
+.tabs.stack { grid-template-columns: 1fr; } .tab small { display: block; margin-top: .03rem; font: 400 var(--t-annb)/1.2 var(--gordita); opacity: .75; }
 /* a question with one lead answer: it is the big call to action, the rest sit smaller beneath */
 .tab.big { grid-column: 1 / -1; min-height: 1.1rem; padding: .12rem .4rem; font: 900 var(--t-sub)/1.2 var(--aviano); text-transform: uppercase; } .tabs .tab.sm { min-height: .56rem; font-size: var(--t-annb); }
 .lbls span.e0 { transform: none; text-align: left; }
