@@ -59,13 +59,12 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 /* size: the caravan travels along a road and grows with the length */
 .sp { position: relative; margin-top: .5rem; max-width: 9.4rem; touch-action: none; user-select: none; outline: none; cursor: pointer; --v: .5; }
 .sp:focus-visible { outline: 3px solid var(--o); outline-offset: .1rem; }
-.ca .road { position: relative; height: .46rem; border-radius: .23rem; background: var(--g4); box-shadow: inset 0 .02rem .05rem rgba(29, 29, 27, .18); }
-.ca .trav { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: .23rem; background: var(--o); }
-.ca .road::after { content: ""; position: absolute; left: .2rem; right: .2rem; top: 50%; border-top: 2px dashed #fff; transform: translateY(-1px); opacity: .85; }
-.ca .post { position: absolute; top: .56rem; width: 2px; height: .12rem; background: var(--g3); }
-.ca .van { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: calc(.62rem * var(--s, 1)); transform: translate(-50%, -66%); z-index: 2; filter: drop-shadow(0 .04rem .05rem rgba(29, 29, 27, .45)); }
-.ca .van svg { width: 100%; height: auto; display: block; fill: #fff; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .ca .van .w { fill: var(--ink); } .ca .van .a { fill: var(--o); stroke: none; }
-.ca.untouched .van { animation: nudge 1.6s var(--ease) 2 .6s; } @keyframes nudge { 50% { transform: translate(-30%, -66%); } }
+.ca { margin-top: .4rem; padding: .16rem 0; }
+.ca .road { position: relative; height: .08rem; border-radius: .04rem; background: var(--g4); }
+.ca .trav { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: .04rem; background: var(--o); }
+.ca .post { position: absolute; top: .26rem; width: 1px; height: .1rem; background: var(--g3); }
+.ca .van { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: .38rem; height: .38rem; margin: -.19rem 0 0 -.19rem; border-radius: 50%; background: var(--o); border: .05rem solid #fff; box-shadow: 0 .03rem .1rem rgba(29, 29, 27, .45); transition: transform .2s var(--ease); }
+.ca .van svg { display: none; } .ca:active .van { transform: scale(1.12); } .ca.untouched .van { background: var(--ink); }
 .lbls { position: relative; height: .6rem; margin-top: .12rem; } .lbls span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: var(--t-cap); color: var(--g2); } .lbls span b { display: block; color: var(--ink); font: 700 var(--t-annb) var(--gordita); }
 /* budget: four blocks, one fills */
 .bl .blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: .05rem; }

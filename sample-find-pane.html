@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your search pane, samples — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=5">
+<link rel="stylesheet" href="assets/css/find-pane.css?v=2">
+</head>
+<body class="ps">
+<header class="top"><div class="wrap"><a class="top-logo" href="home.html"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a><span class="top-title">Your search pane: five directions</span></div></header>
+<div class="wrap">
+  <div class="head"><h1>Pick a direction for the pane</h1><p>Same answers in each, six of ten done, on “Important to you”. Each is the width of the right third.</p></div>
+  <div class="grid3" id="g"></div>
+</div>
+<script>
+(function () {
+  var R = [["Type", "Couples layout"], ["Construction", "Aluminium frame"], ["Size", "Mid-size · 21′02″"], ["Terrain", "Unsealed roads"], ["Budget", "$120,000 – $140,000"], ["Important to you", "2 priorities"], ["Timing", ""], ["Tow vehicle", ""], ["Current caravan", ""], ["Next step", ""]];
+  var N = 5, el = function (h) { var d = document.createElement("div"); d.innerHTML = h; return d.firstChild; };
+  var cls = function (i) { return i < N ? "d" : i === N ? "n" : "t"; };
+  var A = '<div class="pn pa"><div class="ph"><h3>Your search</h3><span class="ct">6 of 10</span></div><div class="pbar"><i style="width:55%"></i></div><ol>' + R.map(function (r, i) { return '<li class="' + cls(i) + '"><span>' + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ol></div>";
+  var B = '<div class="pn pb"><div class="ph"><h3>Your search</h3><span class="ct">6 of 10</span></div><ol>' + R.map(function (r, i) { return '<li class="' + cls(i) + '"><span>' + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ol></div>";
+  var C = '<div class="pn pc2"><h3>Your search</h3><div class="num"><b>6</b><span>of 10 answered</span></div><div class="pbar">' + R.map(function (r, i) { return '<i class="' + (i < N ? "d" : "") + '"></i>'; }).join("") + '</div><ol>' + R.map(function (r, i) { return '<li class="' + cls(i) + '"><span>' + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("") + "</ol></div>";
+  var D = '<div class="pn pd"><div class="ph"><h3>Your search</h3><span class="ct">6 of 10</span></div><p class="lead2">What we’ve got so far</p><div class="chips">' + R.map(function (r, i) { return '<span class="ch ' + cls(i) + '">' + (i < N ? "<small>" + r[0] + "</small>" + r[1] : i === N ? "<small>Now</small>" + r[0] : r[0]) + "</span>"; }).join("") + "</div></div>";
+  var E = '<div class="pn pe"><div class="ph"><h3>Your search</h3><span class="ct">6 of 10</span></div><div class="pbar"><i style="width:55%"></i></div><p class="s">A <b>couples</b> caravan, <b>aluminium frame</b>, <b>mid-size</b> at around <b>21′02″</b>, for <b>unsealed roads</b>, with a budget of <b>$120–140K</b>. What matters most is <em class="n"></em>, ready to build <em></em>, towed by a <em></em>.</p><p class="more">4 questions to go</p></div>';
+  var V = [["A", "Ledger", A], ["B", "Timeline", B], ["C", "Dark brief", C], ["D", "Chips", D], ["E", "Sentence", E]];
+  document.getElementById("g").innerHTML = V.map(function (v) { return '<div class="opt"><h2><b>' + v[0] + "</b> " + v[1] + "</h2>" + v[2] + "</div>"; }).join("");
+})();
+</script>
+</body>
+</html>

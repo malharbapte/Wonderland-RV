@@ -1,0 +1,53 @@
+/* "Your search" pane: five directions for review. Same data in each, six of ten answered, on question 6. Loaded after find5.css (tokens, fonts, scale). */
+body.ps { height: auto; overflow: auto; display: block; padding-bottom: .6rem; }
+.ps .head { padding: .5rem 0 .3rem; } .ps .head h1 { font: 900 var(--t-sub)/1.1 var(--aviano); text-transform: uppercase; } .ps .head p { margin-top: .08rem; color: var(--g1); font-size: var(--t-annb); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem .3rem; }
+.opt > h2 { font: 700 var(--t-annb)/1.2 var(--gordita); margin-bottom: .1rem; color: var(--g1); } .opt > h2 b { color: var(--o); }
+.opt .stage2 { background: var(--g5); }
+.pn { background: var(--w); border-radius: .04rem; box-shadow: var(--lift); padding: .3rem .32rem .26rem; }
+.pn h3 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; }
+.pn .ct { color: var(--g2); font-size: var(--t-cap); }
+.pn .ph { display: flex; align-items: baseline; justify-content: space-between; }
+.pn ol { list-style: none; }
+
+/* A. Ledger: a clean table. Hairlines, answers right-aligned, the current row tinted. */
+.pa .pbar { height: .05rem; background: var(--g4); margin: .14rem 0 .12rem; border-radius: .03rem; overflow: hidden; } .pa .pbar i { display: block; height: 100%; background: var(--o); }
+.pa li { display: flex; justify-content: space-between; gap: .16rem; padding: .09rem .12rem; border-top: 1px solid var(--g4); font-size: var(--t-annb); line-height: 1.25; }
+.pa li:last-child { border-bottom: 1px solid var(--g4); }
+.pa li span { color: var(--g2); } .pa li b { color: var(--ink); text-align: right; }
+.pa li.n { background: #fbeee2; box-shadow: inset 3px 0 0 var(--o); } .pa li.n span { color: var(--ink); font-weight: 700; }
+.pa li.t span, .pa li.t b { color: var(--g3); }
+
+/* B. Timeline: a vertical line, one dot per question. Label small, answer below it. */
+.pb ol { position: relative; margin-top: .22rem; }
+.pb ol::before { content: ""; position: absolute; left: .075rem; top: .1rem; bottom: .1rem; width: 2px; background: var(--g4); }
+.pb li { position: relative; padding: 0 0 .1rem .34rem; min-height: .36rem; font-size: var(--t-annb); line-height: 1.2; }
+.pb li::before { content: ""; position: absolute; left: 0; top: .02rem; width: .16rem; height: .16rem; border-radius: 50%; background: var(--w); border: 2px solid var(--g4); }
+.pb li.d::before { background: var(--o); border-color: var(--o); } .pb li.n::before { border-color: var(--o); box-shadow: 0 0 0 .05rem rgba(219, 118, 39, .25); }
+.pb li span { display: block; color: var(--g2); font-size: var(--t-cap); } .pb li b { display: block; color: var(--ink); }
+.pb li.n span { color: var(--o); font-weight: 700; } .pb li.t span { color: var(--g3); }
+.pb li.t b { display: none; }
+
+/* C. Dark brief: an ink card, big count, white answers. Reads as a summary you are building. */
+.pc2 { background: var(--ink); color: #fff; }
+.pc2 .num { display: flex; align-items: baseline; gap: .08rem; } .pc2 .num b { font: 900 var(--t-heading)/1 var(--aviano); } .pc2 .num span { color: var(--g3); font-size: var(--t-annb); }
+.pc2 h3 { color: var(--g3); font: 700 var(--t-cap)/1 var(--gordita); text-transform: none; letter-spacing: .04em; margin-bottom: .08rem; }
+.pc2 .pbar { display: flex; gap: .04rem; margin: .16rem 0 .16rem; } .pc2 .pbar i { flex: 1; height: .05rem; border-radius: .03rem; background: #3a3a37; } .pc2 .pbar i.d { background: var(--o); }
+.pc2 li { display: flex; justify-content: space-between; gap: .14rem; padding: .08rem 0; border-top: 1px solid #3a3a37; font-size: var(--t-annb); line-height: 1.25; }
+.pc2 li span { color: var(--g3); } .pc2 li b { color: #fff; text-align: right; }
+.pc2 li.n span { color: var(--o); font-weight: 700; } .pc2 li.t span { color: #6a6a67; }
+
+/* D. Chips: answers as tags you collect. Open questions are dashed ghosts. */
+.pd .lead2 { margin-top: .08rem; color: var(--g2); font-size: var(--t-annb); }
+.pd .chips { display: flex; flex-wrap: wrap; gap: .09rem; margin-top: .22rem; }
+.pd .ch { padding: .08rem .16rem; border-radius: .2rem; font: 700 var(--t-annb)/1.2 var(--gordita); background: var(--g5); color: var(--ink); border: 1px solid var(--g4); }
+.pd .ch small { display: block; font: 400 var(--t-cap)/1.2 var(--gordita); color: var(--g2); }
+.pd .ch.n { background: var(--o); border-color: var(--o); color: #fff; box-shadow: 0 .04rem .1rem rgba(219, 118, 39, .4); } .pd .ch.n small { color: #fff; }
+.pd .ch.t { background: transparent; border: 1px dashed var(--g3); color: var(--g3); font-weight: 400; }
+
+/* E. Sentence: the search written as one sentence, filling in as you answer. */
+.pe .pbar { height: .05rem; background: var(--g4); margin: .14rem 0 .2rem; border-radius: .03rem; overflow: hidden; } .pe .pbar i { display: block; height: 100%; background: var(--o); }
+.pe p.s { font: 400 var(--t-sub)/1.4 var(--gordita); color: var(--g3); }
+.pe p.s b { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--o); } .pe p.s em { font-style: normal; display: inline-block; min-width: .6rem; border-bottom: 2px dashed var(--g3); margin: 0 .02rem; } .pe p.s em.n { border-bottom: 2px solid var(--o); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { border-bottom-color: transparent; } }
+.pe .more { margin-top: .22rem; color: var(--g2); font-size: var(--t-annb); }

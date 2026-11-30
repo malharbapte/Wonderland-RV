@@ -18,7 +18,7 @@
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
     { id: "build", kind: "choice", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build"], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
-    { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the caravan along the road to the length that feels right." },
+    { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the slider to the length that feels right." },
     { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads"], ["rugged", "Remote, tough tracks"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec." },
     { id: "wants", kind: "pri", q: "What is important to you?", sub: "Tap a level on each one to show how much it matters." },
@@ -134,7 +134,7 @@
     if (q.kind === "size") {
       var v = S.sizeV !== undefined ? S.sizeV : 50, ft = ftOf(v), band = bandOf(ft), touched = S.size !== undefined;
       var z = function (a, b, name, r) { return '<span style="left:' + ((a + b) / 2 - FT0) / (FT1 - FT0) * 100 + '%"><b>' + name + "</b>" + r + "</span>"; };
-      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(fromAll(band)) : "Drag the caravan along the road") + '</span></div>' +
+      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(fromAll(band)) : "Drag the slider") + '</span></div>' +
         '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div><i class="post" style="left:' + (B1 - FT0) / (FT1 - FT0) * 100 + '%"></i><i class="post" style="left:' + (B2 - FT0) / (FT1 - FT0) * 100 + '%"></i></div>' +
         '<div class="lbls">' + z(FT0, B1, "Compact", "17′09″ – 20′") + z(B1, B2, "Mid-size", "20′06″ – 22′") + z(B2, FT1, "Spacious", "22′06″ – 24′") + "</div>";
     }
@@ -238,7 +238,7 @@
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
     var kind = q && q.kind;
-    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the caravan, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
+    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);
     nx.disabled = kind === "choice" || kind === "size" || kind === "budget" ? !answered(id) : false;
     nx.innerHTML = (q && q.last ? "See my match" : "Next") + ARROW;
