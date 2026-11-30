@@ -149,3 +149,4 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 .cols.q { align-items: center; } .cols.q .pane { align-self: center; } .cols.q .qcol { padding-bottom: .3rem; }
+.lbls span:last-child { left: 100% !important; transform: translateX(-100%); text-align: right; }
