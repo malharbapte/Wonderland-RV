@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size slider, samples — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=14">
+<link rel="stylesheet" href="assets/css/find-size.css?v=2">
+</head>
+<body class="ps">
+<header class="top"><div class="wrap"><a class="top-logo" href="home.html"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a><span class="top-title">Size slider: five directions</span></div></header>
+<div class="wrap">
+  <div class="head"><h1>Pick a direction for the size slider</h1><p>All five are live: drag them, or click a point. Each snaps every 6″, from our smallest layout (17′09″) to our longest (23′11″).</p></div>
+  <div id="list"></div>
+</div>
+<script>
+(function () {
+  var STOPS = [17 + 9 / 12]; for (var f = 18; f <= 23.5; f += .5) STOPS.push(f); STOPS.push(23 + 11 / 12);
+  var N = STOPS.length, B1 = 20, B2 = 22;
+  var lab = function (ft) { var a = Math.floor(ft), i = Math.round((ft - a) * 12); if (i === 12) { a++; i = 0; } return i ? a + "′" + (i < 10 ? "0" : "") + i + "″" : a + "′"; };
+  var band = function (ft) { return ft <= B1 ? "Compact" : ft <= B2 ? "Mid-size" : "Spacious"; };
+  var pos = function (i) { return i / (N - 1) * 100; };
+  var bands = '<div class="bands"><span style="left:' + pos(2.5) + '%"><b>Compact</b>17′09″ – 20′</span><span style="left:' + pos(7.5) + '%"><b>Mid-size</b>20′06″ – 22′</span><span style="left:' + pos(N - 1) + '%"><b>Spacious</b>22′06″ – 23′11″</span></div>';
+  var ticks = STOPS.map(function (s, i) { return '<i class="tk" style="left:' + pos(i) + '%"></i>'; }).join("");
+  var V = [
+    ["A", "Line", "A hairline and a plain orange dot. Whole feet are numbered underneath.",
+      '<div class="tr"><i class="fill"></i><i class="dot"></i></div><div class="nums">' + STOPS.map(function (s, i) { return s % 1 === 0 ? '<i style="left:' + pos(i) + '%">' + s + '′</i>' : ""; }).join("") + '</div>'],
+    ["B", "Ruler", "No track. A tape with a pointer riding it, like measuring the van.",
+      '<div class="tape">' + STOPS.map(function (s, i) { var ft = s % 1 === 0; return '<i class="' + (ft ? "ft" : "") + '" style="left:' + pos(i) + '%"></i>' + (ft && i > 0 && i < N - 1 && s % 2 === 0 ? '<em style="left:' + pos(i) + '%">' + s + '′</em>' : ""); }).join("") + '<i class="ptr"></i></div>'],
+    ["C", "Segments", "Fourteen blocks. Everything up to your pick fills, your pick stands taller.",
+      '<div class="seg2">' + STOPS.map(function () { return "<i></i>"; }).join("") + "</div>"],
+    ["D", "Handle", "A thick track with a square orange grip. Angular, like the brand.",
+      '<div class="tr"><i class="fill"></i><i class="grip"></i></div>'],
+    ["E", "Flag", "The value rides above the line in an orange label. No dot to outline.",
+      '<div class="tr"><i class="fill"></i><i class="pin"></i><i class="flag"></i></div>']
+  ];
+  var html = V.map(function (v) {
+    return '<section class="sz ' + v[0].toLowerCase() + '"><h2><b>' + v[0] + "</b> " + v[1] + '</h2><div><div class="rd"><b>21′06″</b><span>Mid-size</span></div><div class="ctl" tabindex="0" role="slider" aria-label="Caravan length">' + v[3] + (v[0] === "A" ? ticks : "") + "</div>" + bands + '</div><p class="note">' + v[2] + "</p></section>";
+  }).join("");
+  document.getElementById("list").innerHTML = html;
+  document.querySelectorAll(".sz").forEach(function (sec) {
+    var ctl = sec.querySelector(".ctl"), rd = sec.querySelector(".rd b"), rd2 = sec.querySelector(".rd span"), segs = sec.querySelectorAll(".seg2 i"), flag = sec.querySelector(".flag"), idx = 7, on = false;
+    var set = function (i) {
+      idx = Math.max(0, Math.min(N - 1, i)); var ft = STOPS[idx];
+      ctl.style.setProperty("--v", idx / (N - 1)); rd.textContent = lab(ft); rd2.textContent = band(ft);
+      segs.forEach(function (s, k) { s.classList.toggle("on", k <= idx); s.classList.toggle("cur", k === idx); });
+      if (flag) flag.textContent = lab(ft);
+      ctl.setAttribute("aria-valuetext", lab(ft));
+    };
+    var at = function (e) { var r = ctl.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (N - 1)); };
+    ctl.addEventListener("pointerdown", function (e) { on = true; ctl.setPointerCapture(e.pointerId); set(at(e)); });
+    ctl.addEventListener("pointermove", function (e) { if (on) set(at(e)); });
+    ctl.addEventListener("pointerup", function () { on = false; });
+    ctl.addEventListener("keydown", function (e) { var d = /Right|Up/.test(e.key) ? 1 : /Left|Down/.test(e.key) ? -1 : 0; if (d) { e.preventDefault(); set(idx + d); } });
+    set(7);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Size slider: five directions for review. Loaded after find5.css (tokens, fonts, scale). All snap every 6" from 17'09" to 23'11". No white outlines. */
+body.ps { height: auto; overflow: auto; display: block; padding-bottom: .6rem; }
+.ps .head { padding: .5rem 0 .3rem; } .ps .head h1 { font: 900 var(--t-sub)/1.1 var(--aviano); text-transform: uppercase; } .ps .head p { margin-top: .08rem; color: var(--g1); font-size: var(--t-annb); }
+.sz { padding: .3rem 0 .34rem; border-top: 1px solid var(--g4); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.sz > h2 { grid-column: 1 / -1; font: 700 var(--t-annb)/1.2 var(--gordita); color: var(--g1); margin-bottom: .18rem; } .sz > h2 b { color: var(--o); }
+.sz .rd { display: flex; align-items: baseline; gap: .24rem; } .sz .rd b { font: 900 var(--t-heading)/1 var(--aviano); } .sz .rd span { color: var(--g1); font-size: var(--t-body); }
+.sz .ctl { margin-top: .34rem; max-width: 9.4rem; position: relative; touch-action: none; user-select: none; cursor: pointer; outline: none; --v: .5; }
+.sz .ctl:focus-visible { outline: 3px solid var(--o); outline-offset: .1rem; }
+.sz .note { align-self: end; color: var(--g2); font-size: var(--t-annb); max-width: 4.4rem; }
+.sz .bands { position: relative; max-width: 9.4rem; height: .5rem; margin-top: .12rem; } .sz .bands span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: var(--t-cap); color: var(--g2); } .sz .bands span:last-child { left: 100% !important; transform: translateX(-100%); text-align: right; } .sz .bands b { display: block; color: var(--ink); font: 700 var(--t-annb) var(--gordita); }
+
+/* A. Line: hairline track, plain orange dot, whole-foot numbers underneath */
+.a .tr { position: relative; height: .04rem; background: var(--g4); } .a .fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--o); }
+.a .dot { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: .3rem; height: .3rem; margin: -.15rem 0 0 -.15rem; border-radius: 50%; background: var(--o); transition: left .12s var(--ease); }
+.a .nums { position: relative; height: .3rem; margin-top: .22rem; } .a .nums i { position: absolute; font: 400 var(--t-cap)/1 var(--gordita); font-style: normal; color: var(--g2); transform: translateX(-50%); }
+.a .tk { position: absolute; top: .14rem; width: 1px; height: .08rem; background: var(--g3); }
+
+/* B. Ruler: a tape. No track; a pointer rides above a row of ticks */
+.b .tape { position: relative; height: .62rem; border-bottom: 2px solid var(--ink); }
+.b .tape i { position: absolute; bottom: 0; width: 1px; background: var(--g2); height: .14rem; } .b .tape i.ft { height: .3rem; background: var(--ink); width: 2px; margin-left: -1px; }
+.b .tape em { position: absolute; bottom: .36rem; transform: translateX(-50%); font: 700 var(--t-cap)/1 var(--gordita); font-style: normal; color: var(--g2); }
+.b .ptr { position: absolute; bottom: 0; left: calc(var(--v) * 100%); width: 2px; height: .62rem; margin-left: -1px; background: var(--o); transition: left .12s var(--ease); } .b .ptr::before { content: ""; position: absolute; top: -.09rem; left: -.07rem; border: .08rem solid transparent; border-top: .11rem solid var(--o); border-bottom: 0; }
+
+/* C. Segments: fourteen blocks; everything up to your pick fills */
+.c .seg2 { display: grid; grid-template-columns: repeat(14, 1fr); gap: .04rem; align-items: end; height: .6rem; }
+.c .seg2 i { display: block; background: var(--g4); height: .3rem; transition: background .2s, height .2s var(--ease); } .c .seg2 i.on { background: var(--o); } .c .seg2 i.cur { height: .56rem; }
+
+/* D. Handle: thick track, a square orange grip, edge to edge */
+.d .tr { position: relative; height: .16rem; background: var(--g4); border-radius: .02rem; } .d .fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--ink); border-radius: .02rem 0 0 .02rem; }
+.d .grip { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: .18rem; height: .5rem; margin: -.25rem 0 0 -.09rem; background: var(--o); border-radius: .02rem; box-shadow: 0 .02rem .05rem rgba(29, 29, 27, .3); transition: left .12s var(--ease); }
+
+/* E. Flag: thin track, the live value rides above in an orange label */
+.e .tr { position: relative; height: .04rem; background: var(--g4); margin-top: .5rem; } .e .fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--ink); }
+.e .flag { position: absolute; bottom: .16rem; left: calc(var(--v) * 100%); transform: translateX(-50%); background: var(--o); color: #fff; font: 900 var(--t-annb)/1 var(--aviano); padding: .09rem .14rem; border-radius: .02rem; white-space: nowrap; transition: left .12s var(--ease); }
+.e .flag::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -.06rem; border: .06rem solid transparent; border-top-color: var(--o); border-bottom: 0; }
+.e .pin { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: .12rem; height: .12rem; margin: -.06rem 0 0 -.06rem; border-radius: 50%; background: var(--ink); transition: left .12s var(--ease); }
+.d .ctl { margin-bottom: .16rem; } .c .ctl { margin-bottom: .1rem; }

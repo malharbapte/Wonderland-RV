@@ -22,7 +22,7 @@
     { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads", 1], ["rugged", "Remote, tough tracks"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec." },
     { id: "wants", kind: "pri", q: "What is important to you?", sub: "Tap a level on each one to show how much it matters." },
-    { id: "when", kind: "choice", q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
+    { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
     { id: "next", kind: "choice", q: "What’s the next step you’d like?", opts: [["see", "See one in the flesh", 1], ["price", "Get firm pricing and information"], ["info", "Just send me info"]], last: true }
@@ -129,8 +129,8 @@
     if (q.kind === "choice") {
       var cnt = q.opts.length;
       return '<div class="tabs" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
-        var on = S[q.id] === o[0], wide = cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
-        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + "</span></button>";
+        var on = S[q.id] === o[0], wide = !q.big && cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
+        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + "</span></button>";
       }).join("") + "</div>" + (q.opts.some(function (o) { return o[2]; }) ? '<p class="legend"><i></i>Our suggestion</p>' : "");
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
@@ -143,9 +143,10 @@
         '<div class="lbls">' + z(0, 5, "Compact", "17′09″ – 20′") + z(6, 9, "Mid-size", "20′06″ – 22′") + z(10, NSTOP - 1, "Spacious", "22′06″ – 23′11″") + "</div>";
     }
     if (q.kind === "budget") {
-      var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
-      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Pick a range") + '</span></div>' +
-        '<div class="sp bl" id="blk" aria-label="Budget"><div class="blocks">' + BUDGETS.map(function (b, k) { return '<div class="blk' + (k === i ? " on" : "") + '"><b>' + b[1].replace(" – ", "–") + "</b></div>"; }).join("") + '</div></div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
+      var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), i2 = i > -1 ? i : 1, tk = "", lb = "";
+      BUDGETS.forEach(function (b, k) { var p = k / 3 * 100; tk += '<i class="tk ft" style="left:' + p + '%"></i>'; lb += '<span class="' + (k === 0 ? "e0" : k === 3 ? "e1" : "") + '" style="left:' + p + '%"><b>' + b[1].replace(" – ", "–") + "</b></span>"; });
+      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Drag the slider") + '</span></div>' +
+        '<div class="sp ca' + (i > -1 ? "" : " untouched") + '" id="bsl" style="--v:' + i2 / 3 + '" aria-label="Budget"><div class="road"><i class="trav"></i><span class="van"></span></div>' + tk + '</div><div class="lbls">' + lb + '</div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
     }
     if (q.kind === "pri") {
       var w = S.pri || {};
@@ -242,7 +243,7 @@
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
     var kind = q && q.kind;
-    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
+    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Drag the slider, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);
     nx.disabled = kind === "choice" || kind === "size" || kind === "budget" ? !answered(id) : false;
     nx.innerHTML = (q && q.last ? "See my match" : "Next") + ARROW;
@@ -276,10 +277,10 @@
         $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band]; save(); chrome();
       });
     } else if (q.kind === "budget") {
-      var blk = $("#blk"); if (!blk) return;
-      blk._v = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
-      drag(blk, 4, true, function (i) {
-        blk._v = i; S.budget = BUDGETS[i][0]; clearLater(); $$(".blk", blk).forEach(function (b, k) { b.classList.toggle("on", k === i); });
+      var bsl = $("#bsl"); if (!bsl) return;
+      bsl._v = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget); if (bsl._v < 0) bsl._v = 1;
+      drag(bsl, 4, false, function (i) {
+        bsl._v = i; S.budget = BUDGETS[i][0]; clearLater(); bsl.classList.remove("untouched"); bsl.style.setProperty("--v", i / 3);
         $("#rd").textContent = BUDGETS[i][1]; $("#rd2").textContent = ""; save(); chrome();
       });
     } else if (q.kind === "pri") {
