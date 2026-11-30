@@ -18,10 +18,10 @@
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
     { id: "build", kind: "choice", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build"], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
-    { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the slider to the length that feels right." },
+    { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the caravan along the road to the length that feels right." },
     { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads"], ["rugged", "Remote, tough tracks"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec." },
-    { id: "wants", kind: "pri", q: "What is important to you?", sub: "Slide each one to show how much it matters." },
+    { id: "wants", kind: "pri", q: "What is important to you?", sub: "Tap a level on each one to show how much it matters." },
     { id: "when", kind: "choice", q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
@@ -106,20 +106,22 @@
     if (!answered(id)) return "";
     if (id === "size") return BANDN[S.size] + " · " + ftLabel(S.ft || ftOf(50));
     if (id === "budget") return S.budget === "skip" ? "Not sure yet" : BUDGETS.filter(function (b) { return b[0] === S.budget; })[0][1];
-    if (id === "wants") { var w = S.pri || {}, on = PRI.filter(function (p) { return (w[p[0]] || 0) >= 2; }).map(function (p) { return p[1].split(" for ")[0].replace("Large battery and solar", "Battery and solar").replace("A layout made around my family or trips", "Custom layout").replace("Strength and toughness on rough roads", "Toughness"); }); return on.length ? on.join(", ") : "No strong priorities"; }
+    if (id === "wants") { var w = S.pri || {}, n = PRI.filter(function (p) { return (w[p[0]] || 0) >= 2; }).length; return n ? n + (n === 1 ? " priority" : " priorities") : "None set"; }
     if (id === "tow") return S.tow || "Skipped";
-    return LBL[id + ":" + S[id]];
+    return PANE[id + ":" + S[id]] || LBL[id + ":" + S[id]];
   }
+  var PANE = { "terr:easy": "Sealed roads", "terr:mixed": "Unsealed roads", "terr:rugged": "Remote tracks", "when:m6": "Within 6 months", "when:m12": "6–12 months", "when:m18": "12–18 months", "have:none": "First caravan", "have:yes": "Has one", "have:trade": "Trade-in", "next:see": "See one", "next:price": "Firm pricing", "next:info": "Send info" };
   function pane(activeId) {
-    var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId);
-    return '<aside class="pane"><h2>Your search</h2><div class="segs">' + QID.map(function (id, i) { return '<i class="' + (gate || i < n ? "d" : i === n ? "n" : "") + '"></i>'; }).join("") + "</div>" +
-      '<p class="paneq">' + (gate ? "All ten answered" : "Question " + (n + 1) + " of " + Q.length) + '</p><ol class="rows">' + QID.map(function (id, i) {
-        var done = answered(id) && (gate || i < n), a = done ? ansText(id) : "";
-        return '<li class="row' + (i === n && !gate ? " n" : done ? " d" : "") + '"' + (done && !gate ? ' data-go="' + id + '" tabindex="0" role="button"' : "") + '><span class="no">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="lb">' + SHORT[id] + "</span>" + (a ? '<b class="an">' + esc(a) + "</b>" : "") + "</li>";
-      }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Your caravan is locked until you finish the chat" : "Unlocked") + "</div>" : "") + "</aside>";
+    /* a spec sheet: grey labels, ink answers, dotted leaders. Orange is only progress and the question you are on. */
+    var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId), done = gate ? Q.length : n;
+    return '<aside class="pane"><div class="phead"><h2>Your search</h2><span class="pcount">' + (gate ? "All ten" : (n + 1) + " of " + Q.length) + '</span></div><div class="segs">' + QID.map(function (id, i) { return '<i class="' + (i < done ? "d" : i === n && !gate ? "n" : "") + '"></i>'; }).join("") + '</div><ol class="rows">' + QID.map(function (id, i) {
+      var ok = answered(id) && (gate || i < n), a = ok ? ansText(id) : "";
+      return '<li class="row' + (i === n && !gate ? " n" : ok ? " d" : "") + '"' + (ok && !gate ? ' data-go="' + id + '" tabindex="0" role="button" title="Change this answer"' : "") + '><span class="lb">' + SHORT[id] + '</span><i class="lead"></i><b class="an">' + (a ? esc(a) : "") + "</b></li>";
+    }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Unlocks when the chat is finished" : "Unlocked") + "</div>" : "") + "</aside>";
   }
 
   /* ------------------------------------------------------------------ question views */
+  var VAN = '<svg viewBox="0 0 66 36"><path d="M3 27V13a6 6 0 0 1 6-6h31c8 0 13 5 15 12l5 8z"/><rect class="a" x="12" y="12" width="11" height="8" rx="1.6"/><rect class="a" x="28" y="12" width="11" height="8" rx="1.6"/><circle class="w" cx="31" cy="29" r="5.2"/></svg>';
   function body(q) {
     if (q.kind === "choice") {
       var cnt = q.opts.length;
@@ -130,23 +132,22 @@
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
     if (q.kind === "size") {
-      var v = S.sizeV !== undefined ? S.sizeV : 50, ft = ftOf(v), band = bandOf(ft), p = fromAll(band), touched = S.size !== undefined;
-      var z = function (a, b, name, r) { return '<div class="z" style="left:' + ((a + b) / 2 - FT0) / (FT1 - FT0) * 100 + '%"><b>' + name + "</b>" + r + "</div>"; };
-      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(p) : "Drag the slider") + '</span></div>' +
-        '<div class="sl' + (touched ? "" : " untouched") + '"><input id="slider" type="range" min="0" max="100" step="1" value="' + v + '" aria-label="Caravan length" style="--p:' + v + '%"><div class="zones"><div class="ticks"><i style="left:' + (B1 - FT0) / (FT1 - FT0) * 100 + '%"></i><i style="left:' + (B2 - FT0) / (FT1 - FT0) * 100 + '%"></i></div>' +
-        z(FT0, B1, "Compact", "17′09″ – 20′") + z(B1, B2, "Mid-size", "20′06″ – 22′") + z(B2, FT1, "Spacious", "22′06″ – 24′") + "</div></div>";
+      var v = S.sizeV !== undefined ? S.sizeV : 50, ft = ftOf(v), band = bandOf(ft), touched = S.size !== undefined;
+      var z = function (a, b, name, r) { return '<span style="left:' + ((a + b) / 2 - FT0) / (FT1 - FT0) * 100 + '%"><b>' + name + "</b>" + r + "</span>"; };
+      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(fromAll(band)) : "Drag the caravan along the road") + '</span></div>' +
+        '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div><i class="post" style="left:' + (B1 - FT0) / (FT1 - FT0) * 100 + '%"></i><i class="post" style="left:' + (B2 - FT0) / (FT1 - FT0) * 100 + '%"></i></div>' +
+        '<div class="lbls">' + z(FT0, B1, "Compact", "17′09″ – 20′") + z(B1, B2, "Mid-size", "20′06″ – 22′") + z(B2, FT1, "Spacious", "22′06″ – 24′") + "</div>";
     }
     if (q.kind === "budget") {
-      var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), touched2 = i > -1, vv = touched2 ? i : 1;
-      return '<div class="read"><b id="rd">' + (touched2 ? BUDGETS[vv][1] : "—") + '</b><span id="rd2">' + (touched2 ? "" : "Drag the slider") + '</span></div><p class="hintline">Our caravans start from ' + money(Math.min(fromAll("compact"), fromAll("mid"), fromAll("spacious"))) + ".</p>" +
-        '<div class="sl' + (touched2 ? "" : " untouched") + '"><input id="slider" type="range" min="0" max="3" step="1" value="' + vv + '" aria-label="Budget" style="--p:' + vv / 3 * 100 + '%"><div class="zones">' +
-        BUDGETS.map(function (b, k) { return '<div class="z" style="left:' + k / 3 * 100 + '%;transform:translateX(' + (k === 0 ? "0" : k === 3 ? "-100%" : "-50%") + ')"><b>' + b[1].replace(" – ", "–") + "</b></div>"; }).join("") + '</div></div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
+      var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
+      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Pick a range") + '</span></div><p class="hintline">Our caravans start from ' + money(Math.min(fromAll("compact"), fromAll("mid"), fromAll("spacious"))) + ".</p>" +
+        '<div class="sp bl" id="blk" aria-label="Budget"><div class="blocks">' + BUDGETS.map(function (b, k) { return '<div class="blk' + (k === i ? " on" : "") + '"><b>' + b[1].replace(" – ", "–") + "</b></div>"; }).join("") + '</div></div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
     }
     if (q.kind === "pri") {
       var w = S.pri || {};
-      return '<div class="pri">' + PRI.map(function (p) {
+      return '<div class="pgrid">' + PRI.map(function (p) {
         var lv = w[p[0]] || 0;
-        return '<div class="prow' + (lv >= 2 ? " hot" : "") + '" data-p="' + p[0] + '"><label for="p_' + p[0] + '">' + p[1] + '</label><div class="sl"><input id="p_' + p[0] + '" type="range" min="0" max="3" step="1" value="' + lv + '" style="--p:' + lv / 3 * 100 + '%"></div><span class="v">' + LEVELS[lv] + "</span></div>";
+        return '<div class="pc' + (lv >= 2 ? " hot" : "") + '" data-p="' + p[0] + '"><span class="pl">' + p[1] + '</span><div class="meter" role="group" aria-label="' + esc(p[1]) + '">' + [1, 2, 3].map(function (l) { return '<button type="button" class="seg' + (l <= lv ? " on" : "") + '" data-l="' + l + '" aria-label="' + LEVELS[l] + '"></button>'; }).join("") + '<span class="lv">' + LEVELS[lv] + "</span></div></div>";
       }).join("") + "</div>";
     }
     return "";
@@ -237,7 +238,7 @@
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
     var kind = q && q.kind;
-    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" || kind === "budget" ? "Drag the slider, then press Next." : kind === "pri" ? "Slide each one, then press Next." : kind === "text" ? "Type it in, or skip." : "";
+    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the caravan, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);
     nx.disabled = kind === "choice" || kind === "size" || kind === "budget" ? !answered(id) : false;
     nx.innerHTML = (q && q.last ? "See my match" : "Next") + ARROW;
@@ -263,23 +264,42 @@
   function wireSliders() {
     var q = Q[cur]; if (!q) return;
     if (q.kind === "size") {
-      var s = $("#slider"); if (!s) return;
-      s.addEventListener("input", function () {
-        var v = +s.value, ft = ftOf(v), band = bandOf(ft); S.sizeV = v; S.ft = ft; if (S.size !== band) { S.size = band; clearLater(); } else if (S.size === undefined) S.size = band;
-        s.style.setProperty("--p", v + "%"); s.parentNode.classList.remove("untouched");
+      var road = $("#road"); if (!road) return;
+      road._v = (S.sizeV !== undefined ? S.sizeV : 50) / 100;
+      drag(road, 0, false, function (x) {
+        road._v = x; var v = Math.round(x * 100), ft = ftOf(v), band = bandOf(ft); S.sizeV = v; S.ft = ft; if (S.size !== band) { S.size = band; clearLater(); } else if (S.size === undefined) S.size = band;
+        road.classList.remove("untouched"); road.style.setProperty("--v", x); road.style.setProperty("--s", .78 + x * .5); road.setAttribute("aria-valuetext", ftLabel(ft));
         $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band] + " · from " + money(fromAll(band)); save(); chrome();
       });
     } else if (q.kind === "budget") {
-      var b = $("#slider"); if (!b) return;
-      b.addEventListener("input", function () { var i = +b.value; S.budget = BUDGETS[i][0]; clearLater(); b.style.setProperty("--p", i / 3 * 100 + "%"); b.parentNode.classList.remove("untouched"); $("#rd").textContent = BUDGETS[i][1]; $("#rd2").textContent = ""; save(); chrome(); });
+      var blk = $("#blk"); if (!blk) return;
+      blk._v = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
+      drag(blk, 4, true, function (i) {
+        blk._v = i; S.budget = BUDGETS[i][0]; clearLater(); $$(".blk", blk).forEach(function (b, k) { b.classList.toggle("on", k === i); });
+        $("#rd").textContent = BUDGETS[i][1]; $("#rd2").textContent = ""; save(); chrome();
+      });
     } else if (q.kind === "pri") {
-      $$(".prow input").forEach(function (inp) {
-        inp.addEventListener("input", function () {
-          var id = inp.id.slice(2), lv = +inp.value, row = inp.closest(".prow"); S.pri = S.pri || {}; S.pri[id] = lv; clearLater();
-          inp.style.setProperty("--p", lv / 3 * 100 + "%"); $(".v", row).textContent = LEVELS[lv]; row.classList.toggle("hot", lv >= 2); save();
+      $$(".pc").forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          var sg = e.target.closest(".seg"); if (!sg) return;
+          var id = card.dataset.p, l = +sg.dataset.l; S.pri = S.pri || {}; S.pri[id] = (S.pri[id] === l) ? l - 1 : l; var lv = S.pri[id]; clearLater();
+          $$(".seg", card).forEach(function (x) { x.classList.toggle("on", +x.dataset.l <= lv); }); $(".lv", card).textContent = LEVELS[lv]; card.classList.toggle("hot", lv >= 2); save();
         });
       });
     }
+  }
+  /* pointer and keyboard for a div slider. n = number of stops (0 = continuous); pick = choose the block under the pointer */
+  function drag(el, n, pick, apply) {
+    el.tabIndex = 0; el.setAttribute("role", "slider");
+    var at = function (e) { var r = el.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); return n ? (pick ? Math.min(n - 1, Math.floor(x * n)) : Math.round(x * (n - 1))) : x; }, on = false;
+    el.addEventListener("pointerdown", function (e) { on = true; el.setPointerCapture(e.pointerId); apply(at(e)); });
+    el.addEventListener("pointermove", function (e) { if (on) apply(at(e)); });
+    el.addEventListener("pointerup", function () { on = false; });
+    el.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (!d) return; e.preventDefault();
+      var c = el._v === undefined ? (n ? -1 : .5) : el._v;
+      apply(n ? Math.min(n - 1, Math.max(0, c + d)) : Math.min(1, Math.max(0, c + d * .02)));
+    });
   }
   function choose(k) {
     var id = STEPS[cur];
