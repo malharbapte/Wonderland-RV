@@ -24,7 +24,7 @@
     { id: "build", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build"], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
     { id: "size", q: "What size caravan are you wanting?", opts: [["compact", "Compact", "17′09″ – 20′"], ["mid", "Mid-size", "20′06″ – 22′"], ["spacious", "Spacious", "22′06″ – 24′"]] },
     { id: "terr", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads"], ["rugged", "Remote, tough tracks"]] },
-    { id: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec.", opts: [["skip", "Skip or prefer not to say"], ["b1", "Under $150,000"], ["b2", "$150,000 – $180,000"], ["b3", "$180,000 – $210,000"], ["b4", "$210,000+"]] },
+    { id: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec. Same ranges as our contact form.", opts: [["b1", "$120,000 – $140,000"], ["b2", "$140,000 – $180,000"], ["b3", "$180,000 +"], ["skip", "Not sure yet"]] },
     { id: "wants", q: "Choose what is important to you.", sub: "Choose any that apply.", multi: true, opts: [["power", "Large battery and solar for time off grid"], ["water", "Ample water storage"], ["aussie", "Australian built quality"], ["service", "First class aftersales service"], ["custom", "A layout made around my family or trips"], ["tough", "Strength and toughness on rough roads"]] },
     { id: "when", q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "tow", q: "What is your tow vehicle?", text: true, ph: "e.g. Toyota LandCruiser 300" },
@@ -47,7 +47,7 @@
     mixed:  { score: { hornet: 3, solara: 2, amaroo: 2, xtr: 1 }, why: "Rugged enough for gravel, corrugations and bush camps, week after week." },
     rugged: { score: { xtr: 3, hornet: 2, solara: 1, amaroo: 0 }, why: "Built for remote tracks and long stretches away from anything." }
   };
-  var BUDGET = { b1: 150000, b2: 180000, b3: 210000, b4: Infinity };
+  var BUDGET = { b1: 140000, b2: 180000, b3: Infinity };   /* the contact form's budget ranges */
   var LBL = {};   /* answer id -> label, for the summary */
   Q.forEach(function (q) { (q.opts || []).forEach(function (o) { LBL[q.id + ":" + o[0]] = o[1]; }); });
 
@@ -143,15 +143,14 @@
   function reveal() {
     var m = match(), k = S.model && MODELS[S.model] ? S.model : m.k, M = MODELS[k], fe = M.fe, lays = m.layouts.filter(function (c) { return c.p[k]; });
     if (!lays.length) { k = m.k; M = MODELS[k]; fe = M.fe; lays = m.layouts; }
-    var sc = function (c) { return c.p[k]; }, size = { compact: "Compact", mid: "Mid-size", spacious: "Spacious" }[S.size] || "Mid-size";
+    var sc = function (c) { return c.p[k]; }, lo = Math.min.apply(null, lays.map(function (c) { return c.p[k]; })), size = { compact: "Compact", mid: "Mid-size", spacious: "Spacious" }[S.size] || "Mid-size";
     var why = ["<b>" + LBL["terr:" + S.terr] + ".</b> " + TERR[S.terr || "mixed"].why,
       "<b>" + M.tag + ".</b> " + (k === m.k && m.best ? "The best fit for your answers." : "A close second for your answers, and it offers layouts in your size.")];
     if ((S.wants || []).indexOf("power") > -1) why.push("<b>Time off grid.</b> " + fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter as standard.");
     else why.push("<b>" + size + " " + (S.type === "family" ? "family" : "couples") + ".</b> " + lays.length + (m.n > lays.length ? " of " + m.n : "") + " layout" + (lays.length === 1 ? "" : "s") + " suggested for your size.");
-    if (S.budget && S.budget !== "skip") why.push(m.inBudget ? "<b>Within your budget.</b> Starting prices sit inside " + LBL["budget:" + S.budget].toLowerCase() + "." : "<b>A little over budget.</b> Starting prices are above " + LBL["budget:" + S.budget].toLowerCase() + ", so ask us about the best-value layouts.");
+    if (S.budget && S.budget !== "skip") why.push(m.inBudget ? "<b>Within your budget.</b> Prices start at " + money(lo) + ", inside your " + LBL["budget:" + S.budget] + " range." : "<b>A little over budget.</b> Prices start at " + money(lo) + ", above your " + LBL["budget:" + S.budget] + " range, so ask us about the best-value layouts.");
     var spec = function (ic, v, l) { return '<div class="spec">' + ICON[ic] + "<b>" + v + "</b><span>" + l + "</span></div>"; };
     var pl = plansFor(S.type, S.size), alts = m.others.filter(function (o) { return Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
-    var lo = Math.min.apply(null, lays.map(sc));
     var cta = S.next === "info" ? '<p class="done"><b>Check your inbox.</b> We’ll email you your match and the full specifications.</p><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
       : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing' + ARROW + '</a><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
       : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh' + ARROW + '</a><a class="btn ghost" href="contact.html">Talk to us</a>';
@@ -252,6 +251,11 @@
     go("match");
   });
 
+  if (/[?&]grid\b/.test(location.search)) {   /* design review: the column edges and its thirds */
+    var g = document.createElement("div"); g.className = "guides";
+    [0, 1 / 3, 2 / 3, 1].forEach(function (f) { var i = document.createElement("i"); i.style.left = "calc(10vw + " + f + " * 80vw)"; i.className = f === 0 || f === 1 ? "edge" : ""; g.appendChild(i); });
+    document.body.appendChild(g);
+  }
   window.WLFind = { set: function (o) { S = o; save(); }, go: function (id) { go(id, false); } };   /* handy for previews */
   go((location.hash || "").slice(1) || "type", false);
 })();

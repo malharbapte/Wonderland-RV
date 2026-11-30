@@ -225,3 +225,5 @@ h1.big { font-size: clamp(2rem, 3.2vw, 3.4rem); }
 
 .cta .btn { padding: 0 1.7rem; font-size: .85rem; }
 .stagecard { padding: 3.2rem 2rem 2rem; }
+
+.guides { position: fixed; inset: 0; z-index: 99; pointer-events: none; } .guides i { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(0, 150, 255, .7); } .guides i.edge { border-left-color: rgba(255, 0, 90, .6); }
