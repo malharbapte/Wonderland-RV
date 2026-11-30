@@ -24,26 +24,31 @@ for (const f of ["assets/js/build-data.js", "assets/js/find5.js"]) vm.runInConte
 
 const F = win.WLFind, MODELS = ["amaroo", "hornet", "solara", "xtr"];
 const opts = {
-  type: ["couples", "family"], size: ["compact", "mid", "spacious"], terr: ["easy", "mixed", "rugged"],
-  build: ["alu", "comp", "any", "unsure"], budget: ["b0", "b1", "b2", "b3", "skip", undefined],
-  pri: [{}, { power: 3 }, { water: 3 }, { tough: 3 }, { power: 3, water: 3, tough: 3 }],
+  type: ["couples", "family"], people: ["1", "2", "3", "4", "5"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
+  budget: ["b0", "b1", "b2", "b3", "skip", undefined], nights: ["n0", "n1", "n2", "n3"], off: ["yes", "maybe", "no"], style: ["luxury", "offroad", "essentials"],
 };
 let n = 0, bad = [];
 const fail = (a, why) => bad.push(why + " " + JSON.stringify(a));
-for (const type of opts.type) for (const size of opts.size) for (const terr of opts.terr) for (const build of opts.build)
-  for (const budget of opts.budget) for (const pri of opts.pri) {
-    const a = { type, size, terr, build, budget, pri }; n++;
-    F.set(JSON.parse(JSON.stringify(a)));
-    let m; try { m = F.match(); } catch (e) { fail(a, "threw " + e.message); continue; }
-    if (!m) { fail(a, "no match"); continue; }
+const keys = Object.keys(opts);
+(function walk(i, a) {
+  if (i === keys.length) {
+    n++; F.set(JSON.parse(JSON.stringify(a)));
+    let m; try { m = F.match(); } catch (e) { return fail(a, "threw " + e.message); }
+    if (!m) return fail(a, "no match");
     if (!MODELS.includes(m.k)) fail(a, "unknown model " + m.k);
     if (!m.layouts.length || m.layouts.length > 3) fail(a, "layouts " + m.layouts.length);
+    return;
   }
-// the answers must steer the result: rugged terrain with strong power need should reach the XTR, sealed roads should not
-F.set({ type: "couples", size: "mid", terr: "rugged", build: "any", pri: { power: 3, tough: 3 } });
-if (F.match().k !== "xtr") bad.push("rugged + power + tough should match xtr, got " + F.match().k);
-F.set({ type: "couples", size: "mid", terr: "easy", build: "any", pri: {} });
-if (F.match().k === "xtr") bad.push("sealed roads with no priorities should not match xtr");
+  for (const v of opts[keys[i]]) walk(i + 1, Object.assign({}, a, { [keys[i]]: v }));
+})(0, {});
+// the answers must steer the result
+const base = { type: "couples", people: "2", build: "any", budget: "skip", nights: "n1" };
+F.set({ ...base, terr: "rugged", off: "yes", style: "offroad" });
+if (F.match().k !== "xtr") bad.push("rugged + off grid + full offroading should match xtr, got " + F.match().k);
+F.set({ ...base, terr: "easy", off: "no", style: "essentials" });
+if (F.match().k !== "amaroo") bad.push("near towns + caravan parks + essentials should match amaroo, got " + F.match().k);
+F.set({ ...base, terr: "easy", off: "no", style: "luxury" });
+if (F.match().k !== "solara") bad.push("luxury near towns should match solara, got " + F.match().k);
 
 if (bad.length) { console.error(bad.length + " problems (of " + n + " combinations):\n" + bad.slice(0, 15).join("\n")); process.exit(1); }
 console.log("match.test: " + n + " answer combinations all return a model with 1 to 3 layouts; steering checks pass");
