@@ -1,0 +1,15 @@
+/* Option text samples: Gordita Medium, Regular, Light on the left-hand options. Loaded after find5.css. */
+@font-face { font-family: "Gordita"; src: url("../fonts/Gordita-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Gordita"; src: url("../fonts/Gordita-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
+body.ps { height: auto; overflow: auto; display: block; padding-bottom: .6rem; }
+.ps .head { padding: .5rem 0 .3rem; } .ps .head h1 { font: 900 var(--t-sub)/1.1 var(--aviano); text-transform: uppercase; } .ps .head p { margin-top: .08rem; color: var(--g1); font-size: var(--t-annb); }
+.fv { padding: .3rem 0 .4rem; border-top: 1px solid var(--g4); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.fv > h2 { grid-column: 1 / -1; font: 700 var(--t-annb)/1.2 var(--gordita); color: var(--g1); margin-bottom: .18rem; } .fv > h2 b { color: var(--o); }
+.fv .note { align-self: end; color: var(--g2); font-size: var(--t-annb); max-width: 4.4rem; }
+.fv .set { max-width: 9.6rem; display: grid; gap: .14rem; }
+.fv .set .tabs { margin: 0; }
+/* the left-hand options: weight changes, size goes up a step (.22rem to .25rem; card titles .18rem to .21rem) */
+.fv .tab { font-size: .25rem; font-weight: var(--w); }
+.fv .pl { font-size: max(.21rem, 14px); font-weight: var(--w); }
+.fv.f-med { --w: 500; } .fv.f-reg { --w: 400; } .fv.f-lt { --w: 300; }
+.fv .pcs { display: grid; grid-template-columns: 1fr 1fr; gap: .14rem; }

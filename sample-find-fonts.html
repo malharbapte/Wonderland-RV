@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option text, samples — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=20">
+<link rel="stylesheet" href="assets/css/find-fonts.css?v=1">
+</head>
+<body class="ps">
+<header class="top"><div class="wrap"><a class="top-logo" href="home.html"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a><span class="top-title">Option text: three weights</span></div></header>
+<div class="wrap">
+  <div class="head"><h1>Pick the weight for the options</h1><p>The left-hand options on every step, and the priority card titles. Each is a step larger than before. The right-hand pane stays bold. Tap an option to try it.</p></div>
+  <div id="list"></div>
+</div>
+<script>
+(function () {
+  var V = [["f-med", "A", "Gordita Medium", "Closest to the old bold. Holds up best on the orange fill."],
+           ["f-reg", "B", "Gordita Regular", "The body weight of the site. Calm and even."],
+           ["f-lt", "C", "Gordita Light", "The quietest. Check white text on the orange fill reads well."]];
+  var OPTS = ["See one in the flesh", "Get firm pricing and information", "Just send me info"], PRI = ["Large battery and solar for time off grid", "Ample water storage"];
+  document.getElementById("list").innerHTML = V.map(function (v) {
+    var tabs = OPTS.map(function (o, i) { return '<button class="tab' + (i === 0 ? " rec" : "") + (i === 1 ? " on" : "") + '" type="button"><span>' + o + "</span></button>"; }).join("");
+    var cards = PRI.map(function (p, i) { return '<div class="pc' + (i === 0 ? " hot" : "") + '"><span class="pl">' + p + '</span><div class="meter"><i class="seg on"></i><i class="seg' + (i === 0 ? " on" : "") + '"></i><i class="seg"></i><span class="lv">' + (i === 0 ? "Important" : "Nice to have") + "</span></div></div>"; }).join("");
+    return '<section class="fv ' + v[0] + '"><h2><b>' + v[1] + "</b> " + v[2] + '</h2><div class="set"><div class="tabs stack">' + tabs + '</div><div class="pcs">' + cards + '</div></div><p class="note">' + v[3] + "</p></section>";
+  }).join("");
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".fv .tab"); if (!t) return;
+    t.parentNode.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b === t); });
+  });
+})();
+</script>
+</body>
+</html>
