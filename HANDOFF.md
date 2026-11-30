@@ -46,13 +46,13 @@ Three mechanisms, used together:
    stylesheet before the first `@media`:
 
 ```bash
-python3 -c "
-i=lambda t:t[:t.find('@media')]
-print(i(open('/tmp/before.css').read())==i(open('assets/css/styles.css').read()))"
+node tests/desktop-gate.js          # compares every stylesheet against HEAD
+node tests/desktop-gate.js main     # or against any other git ref
+node tests/match.test.js            # the quiz's matching, all 2,160 answer combinations
 ```
 
-Copy the file to `/tmp` before editing, then compare. If it prints `False` and
-you did not intend a desktop change, you have leaked.
+Run it before committing. It lists any stylesheet whose desktop layer changed
+and exits 1. If you did not intend a desktop change, you have leaked.
 
 **Deliberate desktop changes are allowed when asked for** — say so plainly in
 the commit and in the reply, and list exactly which lines moved. It has happened

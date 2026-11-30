@@ -13,7 +13,7 @@
 
   /* ------------------------------------------------------------------ the ten questions */
   var BUDGETS = [["b0", "$100,000 – $120,000", 120000], ["b1", "$120,000 – $140,000", 140000], ["b2", "$140,000 – $180,000", 180000], ["b3", "$180,000 +", Infinity]];
-  var PRI = [["power", "Large battery and solar for time off grid"], ["water", "Ample water storage"], ["aussie", "Australian built quality"], ["service", "First class aftersales service"], ["custom", "A layout made around my family or trips"], ["tough", "Strength and toughness on rough roads"]];
+  var PRI = [["power", "Large battery and solar for time off grid"], ["water", "Ample water storage"], ["tough", "Strength and toughness on rough roads"]];
   var LEVELS = ["Not important", "Nice to have", "Important", "Essential"];
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
@@ -356,6 +356,6 @@
     [0, 1 / 3, 2 / 3, 1].forEach(function (f) { var i = document.createElement("i"); i.style.left = "calc(50% - 8.12rem + " + f * 16.24 + "rem)"; i.className = f === 0 || f === 1 ? "edge" : ""; g.appendChild(i); });
     document.body.appendChild(g);
   }
-  window.WLFind = { set: function (o) { S = o; save(); }, go: function (id) { go(id, false); } };   /* handy for previews */
+  window.WLFind = { set: function (o) { S = o; save(); }, go: function (id) { go(id, false); }, match: match };   /* handy for previews and tests/match.test.js */
   go((location.hash || "").slice(1) || "type", false);
 })();
