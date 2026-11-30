@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress line, samples — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=27">
+<link rel="stylesheet" href="assets/css/find-progress.css?v=1">
+</head>
+<body class="ps">
+<header class="top"><div class="wrap"><a class="top-logo" href="home.html"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a><span class="top-title">Progress line: three directions</span></div></header>
+<div class="wrap"><div class="head"><h1>Pick a direction for the progress line</h1><p>Each runs edge to edge, directly under the black bar. Use Back and Next to move it through the ten questions.</p></div></div>
+<div id="list"></div>
+<script>
+(function () {
+  var N = 10, V = [["a", "A", "Hairline", "One thin line, orange where you have been."], ["b", "B", "Segments", "Ten sections across the full width. Done is orange, the one you are on is dark."], ["c", "C", "Line with a count", "A slim line with the count hanging off the end of the fill."]];
+  var st = {};
+  function draw(v) {
+    var n = st[v] === undefined ? 5 : st[v], el = document.getElementById("ln-" + v);
+    if (v === "b") el.innerHTML = Array.apply(null, Array(N)).map(function (_, i) { return '<i class="' + (i < n ? "d" : i === n ? "n" : "") + '"></i>'; }).join("");
+    else el.innerHTML = '<i style="width:' + n / N * 100 + '%">' + (v === "c" ? "<b>" + (n + 1) + " of " + N + "</b>" : "") + "</i>";
+  }
+  document.getElementById("list").innerHTML = V.map(function (v) {
+    return '<section class="pv ' + v[0] + '"><div class="wrap"><h2><b>' + v[1] + "</b> " + v[2] + '</h2><p class="note">' + v[3] + '</p></div><div class="fr"><div class="top"><div class="wrap"><a class="top-logo"><img src="assets/img/wonderland-icon-white.png" alt=""></a><span class="top-title">Find your Caravan</span></div></div><div class="ln"><div id="ln-' + v[0] + '"></div></div><div class="area">The question sits here</div></div><div class="wrap"><div class="ctl"><button type="button" data-v="' + v[0] + '" data-d="-1">Back</button><button type="button" data-v="' + v[0] + '" data-d="1">Next</button></div></div></section>';
+  }).join("");
+  V.forEach(function (v) { draw(v[0]); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-d]"); if (!b) return; var v = b.dataset.v, n = st[v] === undefined ? 5 : st[v];
+    st[v] = Math.max(0, Math.min(N, n + +b.dataset.d)); draw(v);
+  });
+})();
+</script>
+</body>
+</html>

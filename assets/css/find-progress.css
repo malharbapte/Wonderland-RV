@@ -1,0 +1,21 @@
+/* Progress line samples: three ways to run progress edge to edge under the black bar. Loaded after find5.css. */
+body.ps { height: auto; overflow: auto; display: block; padding-bottom: .6rem; }
+.ps .head { padding: .5rem 0 .3rem; } .ps .head h1 { font: 900 var(--t-sub)/1.1 var(--aviano); text-transform: uppercase; } .ps .head p { margin-top: .08rem; color: var(--g1); font-size: var(--t-annb); }
+.pv { margin-top: .4rem; border-top: 1px solid var(--g4); padding-top: .2rem; }
+.pv > .wrap > h2 { font: 700 var(--t-annb)/1.2 var(--gordita); color: var(--g1); margin-bottom: .14rem; } .pv > .wrap > h2 b { color: var(--o); } .pv .note { color: var(--g2); font-size: var(--t-annb); margin: .1rem 0 .14rem; }
+.pv .fr { background: #fff; border: 1px solid var(--g4); }
+.pv .fr .top { height: .9rem; }
+.pv .area { height: 1.6rem; display: flex; align-items: center; justify-content: center; color: var(--g3); font-size: var(--t-annb); }
+.pv .ctl { display: flex; gap: .12rem; margin-top: .14rem; } .pv .ctl button { height: .46rem; padding: 0 .24rem; border: 1px solid var(--g3); border-radius: .03rem; background: var(--g5); font: 400 var(--t-annb)/1 var(--gordita); } .pv .ctl button:hover { border-color: var(--o); }
+.ln { position: relative; height: 0; }
+
+/* A. Hairline: one thin line, orange fill on a pale track */
+.a .ln > div { position: absolute; left: 0; right: 0; top: 0; height: .04rem; background: var(--g4); } .a .ln i { display: block; height: 100%; width: 0; background: var(--o); transition: width .5s var(--ease); }
+
+/* B. Segments: ten sections along the full width. Done = orange, the one you are on = dark, the rest pale */
+.b .ln > div { position: absolute; left: 0; right: 0; top: 0; height: .06rem; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; background: #fff; }
+.b .ln i { display: block; background: var(--g4); transition: background .3s; } .b .ln i.d { background: var(--o); } .b .ln i.n { background: var(--g1); }
+
+/* C. Line with a tab: a slim line, and the count hangs under it at the end of the fill */
+.c .ln > div { position: absolute; left: 0; right: 0; top: 0; height: .05rem; background: var(--g4); } .c .ln i { display: block; height: 100%; width: 0; background: var(--o); transition: width .5s var(--ease); position: relative; }
+.c .ln i b { position: absolute; right: 0; top: .05rem; transform: translateX(0); background: var(--o); color: #fff; font: 700 var(--t-cap)/1 var(--gordita); padding: .05rem .1rem; border-radius: 0 0 .03rem .03rem; white-space: nowrap; }
