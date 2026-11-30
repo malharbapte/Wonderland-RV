@@ -46,8 +46,8 @@
   var LBL = {}; Q.forEach(function (q) { (q.opts || []).forEach(function (o) { LBL[q.id + ":" + o[0]] = o[1]; }); });
 
   /* ------------------------------------------------------------------ size slider: 17′09″ to 24′, three bands */
-  var FT0 = 17.75, FT1 = 24, B1 = 20, B2 = 22;
-  function ftOf(v) { return FT0 + v / 100 * (FT1 - FT0); }
+  var FT0 = 18, FT1 = 24, B1 = 20, B2 = 22, NSTOP = 13;   /* 18′ to 24′ in 6″ steps (our layouts run 18′06″ to 23′11″) */
+  function ftOf(i) { return FT0 + i * .5; }
   function ftLabel(ft) { var f = Math.floor(ft), i = Math.round((ft - f) * 12); if (i === 12) { f++; i = 0; } return i ? f + "′" + (i < 10 ? "0" : "") + i + "″" : f + "′"; }
   function bandOf(ft) { return ft <= B1 ? "compact" : ft <= B2 ? "mid" : "spacious"; }
   var BANDN = { compact: "Compact", mid: "Mid-size", spacious: "Spacious" };
@@ -104,7 +104,7 @@
   /* ------------------------------------------------------------------ the journey pane */
   function ansText(id) {
     if (!answered(id)) return "";
-    if (id === "size") return BANDN[S.size] + " · " + ftLabel(S.ft || ftOf(50));
+    if (id === "size") return BANDN[S.size] + " · " + ftLabel(S.ft || ftOf(6));
     if (id === "budget") return S.budget === "skip" ? "Not sure yet" : BUDGETS.filter(function (b) { return b[0] === S.budget; })[0][1];
     if (id === "wants") { var w = S.pri || {}, n = PRI.filter(function (p) { return (w[p[0]] || 0) >= 2; }).length; return n ? n + (n === 1 ? " priority" : " priorities") : "None set"; }
     if (id === "tow") return S.tow || "Skipped";
@@ -132,11 +132,12 @@
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
     if (q.kind === "size") {
-      var v = S.sizeV !== undefined ? S.sizeV : 50, ft = ftOf(v), band = bandOf(ft), touched = S.size !== undefined;
+      var i0 = S.sizeI !== undefined ? S.sizeI : 6, v = i0 / (NSTOP - 1) * 100, ft = ftOf(i0), band = bandOf(ft), touched = S.size !== undefined && S.sizeI !== undefined;
+      var ticks = ""; for (var t = 0; t < NSTOP; t++) ticks += '<i class="tk' + (t % 2 ? "" : " ft") + '" style="left:' + t / (NSTOP - 1) * 100 + '%"></i>';
       var z = function (a, b, name, r) { return '<span style="left:' + ((a + b) / 2 - FT0) / (FT1 - FT0) * 100 + '%"><b>' + name + "</b>" + r + "</span>"; };
       return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(fromAll(band)) : "Drag the slider") + '</span></div>' +
-        '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div><i class="post" style="left:' + (B1 - FT0) / (FT1 - FT0) * 100 + '%"></i><i class="post" style="left:' + (B2 - FT0) / (FT1 - FT0) * 100 + '%"></i></div>' +
-        '<div class="lbls">' + z(FT0, B1, "Compact", "17′09″ – 20′") + z(B1, B2, "Mid-size", "20′06″ – 22′") + z(B2, FT1, "Spacious", "22′06″ – 24′") + "</div>";
+        '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div>' + ticks + '</div>' +
+        '<div class="lbls">' + z(FT0, B1, "Compact", "18′ – 20′") + z(B1, B2, "Mid-size", "20′06″ – 22′") + z(B2, FT1, "Spacious", "22′06″ – 24′") + "</div>";
     }
     if (q.kind === "budget") {
       var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
@@ -265,9 +266,9 @@
     var q = Q[cur]; if (!q) return;
     if (q.kind === "size") {
       var road = $("#road"); if (!road) return;
-      road._v = (S.sizeV !== undefined ? S.sizeV : 50) / 100;
-      drag(road, 0, false, function (x) {
-        road._v = x; var v = Math.round(x * 100), ft = ftOf(v), band = bandOf(ft); S.sizeV = v; S.ft = ft; if (S.size !== band) { S.size = band; clearLater(); } else if (S.size === undefined) S.size = band;
+      road._v = S.sizeI !== undefined ? S.sizeI : 6;
+      drag(road, NSTOP, false, function (i) {
+        var x = i / (NSTOP - 1); road._v = i; var ft = ftOf(i), band = bandOf(ft); S.sizeI = i; S.ft = ft; if (S.size !== band) { S.size = band; clearLater(); } else if (S.size === undefined) S.size = band;
         road.classList.remove("untouched"); road.style.setProperty("--v", x); road.style.setProperty("--s", .78 + x * .5); road.setAttribute("aria-valuetext", ftLabel(ft));
         $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band] + " · from " + money(fromAll(band)); save(); chrome();
       });

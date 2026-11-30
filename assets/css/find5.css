@@ -62,7 +62,8 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .ca { margin-top: .4rem; padding: .16rem 0; }
 .ca .road { position: relative; height: .08rem; border-radius: .04rem; background: var(--g4); }
 .ca .trav { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: .04rem; background: var(--o); }
-.ca .post { position: absolute; top: .26rem; width: 1px; height: .1rem; background: var(--g3); }
+.ca .tk { position: absolute; top: .27rem; width: 1px; height: .07rem; margin-left: -.5px; background: var(--g3); } .ca .tk.ft { height: .13rem; background: var(--g2); }
+.ca .trav { transition: width .12s var(--ease); } .ca .van { transition: left .12s var(--ease), transform .2s var(--ease); }
 .ca .van { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: .38rem; height: .38rem; margin: -.19rem 0 0 -.19rem; border-radius: 50%; background: var(--o); border: .05rem solid #fff; box-shadow: 0 .03rem .1rem rgba(29, 29, 27, .45); transition: transform .2s var(--ease); }
 .ca .van svg { display: none; } .ca:active .van { transform: scale(1.12); } .ca.untouched .van { background: var(--ink); }
 .lbls { position: relative; height: .6rem; margin-top: .12rem; } .lbls span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: var(--t-cap); color: var(--g2); } .lbls span b { display: block; color: var(--ink); font: 700 var(--t-annb) var(--gordita); }
