@@ -142,11 +142,11 @@
         '<div class="lbls">' + z(0, 5, "Compact", "17′09″ – 20′") + z(6, 9, "Mid-size", "20′06″ – 22′") + z(10, NSTOP - 1, "Spacious", "22′06″ – 23′11″") + "</div>";
     }
     if (q.kind === "budget") {
-      var bi = S.budget === "skip" ? 4 : BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), SK = [["b0", "$100–120k"], ["b1", "$120–140k"], ["b2", "$140–180k"], ["b3", "$180k +"], ["skip", "Not sure yet"]];
-      return '<div class="read"><b id="rd">' + (bi > -1 ? (bi === 4 ? "Not sure yet" : BUDGETS[bi][1]) : "—") + '</b><span id="rd2">' + (bi > -1 ? "" : "Pick a range") + '</span></div>' +
-        '<div class="bsc' + (bi === 4 ? " na" : "") + '" id="bsc" role="radiogroup" aria-label="Budget" style="--f:' + (bi > -1 && bi < 4 ? bi / 4 : 0) + '"><div class="bt"><i class="bf"></i></div>' + SK.map(function (s2, k) {
-          return '<label class="bs' + (k < bi && bi < 4 ? " past" : "") + (k === 4 ? " nas" : "") + '" style="--p:' + k / 4 + '"><input type="radio" name="budget" value="' + s2[0] + '"' + (k === bi ? " checked" : "") + '><span>' + s2[1] + "</span></label>";
-        }).join("") + "</div>";
+      var bi = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), SK = [["b0", "$100–120k"], ["b1", "$120–140k"], ["b2", "$140–180k"], ["b3", "$180k +"]];
+      return '<div class="read"><b id="rd">' + (bi > -1 ? BUDGETS[bi][1] : S.budget === "skip" ? "Not sure yet" : "—") + '</b><span id="rd2">' + (bi > -1 || S.budget === "skip" ? "" : "Pick a range") + '</span></div>' +
+        '<div class="bsc" id="bsc" role="radiogroup" aria-label="Budget" style="--f:' + (bi > -1 ? bi / 3 : 0) + '"><div class="bt"><i class="bf"></i></div>' + SK.map(function (s2, k) {
+          return '<label class="bs' + (k < bi ? " past" : "") + '" style="--p:' + k / 3 + '"><input type="radio" name="budget" value="' + s2[0] + '"' + (k === bi ? " checked" : "") + '><span>' + s2[1] + "</span></label>";
+        }).join("") + '</div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
     }
     if (q.kind === "pri") {
       var w = S.pri || {};
@@ -280,11 +280,11 @@
       var bsc = $("#bsc"); if (!bsc) return;
       $$("#bsc input").forEach(function (inp) {
         inp.addEventListener("change", function () {
-          var v = inp.value, k = v === "skip" ? 4 : BUDGETS.map(function (b) { return b[0]; }).indexOf(v);
+          var v = inp.value, k = BUDGETS.map(function (b) { return b[0]; }).indexOf(v);
           S.budget = v; clearLater(); save();
-          bsc.classList.toggle("na", k === 4); bsc.style.setProperty("--f", k < 4 ? k / 4 : 0);
-          $$("#bsc .bs").forEach(function (l, j) { l.classList.toggle("past", j < k && k < 4); });
-          $("#rd").textContent = k === 4 ? "Not sure yet" : BUDGETS[k][1]; $("#rd2").textContent = ""; chrome();
+          bsc.style.setProperty("--f", k / 3);
+          $$("#bsc .bs").forEach(function (l, j) { l.classList.toggle("past", j < k); });
+          $("#rd").textContent = BUDGETS[k][1]; $("#rd2").textContent = ""; chrome();
         });
       });
     } else if (q.kind === "pri") {
