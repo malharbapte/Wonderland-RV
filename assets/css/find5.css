@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; }
 /* the one screen */
 .main { flex: 1; min-height: 0; padding: .4rem 0 .3rem; }
 .main .wrap { height: 100%; }
-.cols { display: grid; grid-template-columns: 2fr 1fr; height: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); height: 100%; }
 .qcol { min-height: 0; padding-right: .5rem; display: flex; flex-direction: column; }
 h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; max-width: 9.6rem; }
 .qsub { margin-top: .12rem; font-size: var(--t-sub); line-height: 1.25; color: var(--g1); max-width: 9.6rem; }
@@ -109,7 +109,7 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .finding { height: 100%; display: grid; place-content: center; text-align: center; gap: .3rem; justify-items: center; }
 .ring { width: .9rem; height: .9rem; border-radius: 50%; border: .09rem solid var(--g4); border-top-color: var(--o); animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
 .finding h2 { font: 900 var(--t-sub)/1.1 var(--aviano); text-transform: uppercase; } .finding p { color: var(--g1); }
-.rv { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto; row-gap: .3rem; height: 100%; }
+.rv { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr auto; row-gap: .3rem; height: 100%; }
 .stage { position: relative; background: var(--ink); border-radius: .04rem; box-shadow: var(--lift); padding: .26rem .32rem .24rem; display: grid; grid-template-rows: auto 1fr auto; min-height: 0; overflow: hidden; }
 .stage .top2 { display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem; } .stage .nm { color: #fff; font: 900 var(--t-heading)/1 var(--aviano); text-transform: uppercase; } .stage .tg { margin-top: .06rem; color: var(--o); font-weight: 700; font-size: var(--t-annb); }
 .badge { background: var(--o); color: #fff; font: 900 var(--t-cap)/1 var(--aviano); text-transform: uppercase; padding: .1rem .14rem; border-radius: .02rem; white-space: nowrap; }

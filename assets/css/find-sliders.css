@@ -1,0 +1,50 @@
+/* Slider concepts for Find your Caravan (sample). Loaded after find5.css, so the site's type system, thirds and one-screen scale are inherited.
+   Three skeletons, not three colour variations: A Road (the caravan travels along a road), B Tape (a measuring tape with a flag), C Blocks (steps that fill, on the column thirds). */
+.sm-main { flex: 1; min-height: 0; padding: .36rem 0 .3rem; }
+.sm-main .wrap { height: 100%; }
+.concepts { display: flex; gap: .12rem; margin-bottom: .26rem; }
+.concepts button { height: .5rem; padding: 0 .26rem; border: 1px solid var(--g3); border-radius: .03rem; background: var(--w); font: 700 var(--t-annb)/1 var(--gordita); transition: all .25s; } .concepts button:hover { border-color: var(--ink); }
+.concepts button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.specimens { display: grid; gap: .3rem; }
+.spec2 h3 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; } .spec2 .live { display: flex; align-items: baseline; gap: .2rem; margin-top: .06rem; } .spec2 .live b { font: 900 var(--t-sub)/1 var(--aviano); } .spec2 .live span { color: var(--g2); font-size: var(--t-annb); }
+.sp { position: relative; margin-top: .2rem; max-width: 9.4rem; touch-action: none; user-select: none; outline: none; cursor: pointer; --v: .5; }
+.sp:focus-visible { outline: 3px solid var(--o); outline-offset: .08rem; }
+.lbls { position: relative; height: .46rem; margin-top: .08rem; } .lbls span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; font-size: var(--t-cap); color: var(--g2); } .lbls span b { display: block; color: var(--ink); font: 700 var(--t-annb) var(--gordita); }
+.lbls span.e0 { transform: none; text-align: left; } .lbls span.e1 { transform: translateX(-100%); text-align: right; }
+.prow2 { display: grid; grid-template-columns: 3.4rem 1fr 1.2rem; align-items: center; column-gap: .24rem; padding: .07rem 0; border-top: 1px solid var(--g4); max-width: 9.4rem; } .prow2:last-child { border-bottom: 1px solid var(--g4); }
+.prow2 label { font: 700 var(--t-annb)/1.25 var(--gordita); } .prow2 .val { text-align: right; font-size: var(--t-annb); color: var(--g2); } .prow2 .val.hot { color: var(--o); font-weight: 700; }
+.prow2 .sp { margin: 0; max-width: none; }
+.nbtn { margin-top: .16rem; height: .5rem; padding: 0 .26rem; border: 1px solid var(--g3); border-radius: .03rem; background: var(--w); font: 700 var(--t-annb)/1 var(--gordita); } .nbtn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* A: Road. The caravan is the thumb; it grows with the size slider. A line icon, not a product photo. */
+.ca .road { position: relative; height: .46rem; border-radius: .23rem; background: var(--g4); }
+.ca .road .trav { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: .23rem; background: var(--o); }
+.ca .road::after { content: ""; position: absolute; left: .2rem; right: .2rem; top: 50%; border-top: 2px dashed #fff; transform: translateY(-1px); }
+.ca .post { position: absolute; top: .5rem; width: 2px; height: .12rem; background: var(--g3); }
+.ca .van { position: absolute; top: 50%; left: calc(var(--v) * 100%); width: calc(.62rem * var(--s, 1)); transform: translate(-50%, -66%); z-index: 2; filter: drop-shadow(0 .04rem .05rem rgba(29, 29, 27, .45)); transition: filter .2s; }
+.ca .van svg { width: 100%; height: auto; display: block; fill: #fff; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .ca .van .w { fill: var(--ink); } .ca .van .a { fill: var(--o); stroke: none; }
+.ca.small .road { height: .22rem; border-radius: .11rem; } .ca.small .road .trav { border-radius: .11rem; } .ca.small .van { width: .4rem; } .ca.small .road::after { border-top-width: 1px; }
+.ca.nop .post { display: none; }
+
+/* B: Tape. A measuring tape with a flag that carries the live value. */
+.cb .tape { position: relative; height: .5rem; border: 1px solid var(--ink); background: var(--w); border-radius: .02rem; overflow: visible; }
+.cb .tape i { position: absolute; bottom: 0; width: 1px; height: .14rem; background: var(--g2); } .cb .tape i.maj { height: .26rem; background: var(--ink); width: 2px; }
+.cb .tape em { position: absolute; top: .04rem; transform: translateX(-50%); font: 700 var(--t-cap)/1 var(--gordita); font-style: normal; color: var(--ink); }
+.cb .fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: rgba(219, 118, 39, .18); }
+.cb .mark { position: absolute; top: -.1rem; bottom: -.1rem; left: calc(var(--v) * 100%); width: 3px; margin-left: -1.5px; background: var(--o); z-index: 2; }
+.cb .flag { position: absolute; bottom: calc(100% + .02rem); left: 50%; transform: translateX(-50%); background: var(--o); color: #fff; font: 900 var(--t-annb)/1 var(--aviano); white-space: nowrap; padding: .06rem .1rem; border-radius: .02rem; box-shadow: 0 .03rem .08rem rgba(29, 29, 27, .3); }
+.cb .flag::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -.05rem; border: .05rem solid transparent; border-top-color: var(--o); }
+.cb.small .tape { height: .3rem; } .cb.small .tape i { height: .1rem; } .cb.small .tape i.maj { height: .18rem; } .cb.small .flag { font-size: var(--t-cap); padding: .04rem .07rem; }
+.cb { padding-top: .26rem; } .cb.small { padding-top: .22rem; }
+
+/* C: Blocks. Steps that fill. Three blocks are exactly the column thirds. */
+.cc .blocks { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: .04rem; }
+.cc .blk { position: relative; height: .6rem; background: var(--g4); display: flex; flex-direction: column; justify-content: center; padding: 0 .16rem; color: var(--ink); transition: background .3s var(--ease), color .3s, transform .3s var(--ease); }
+.cc .blk b { font: 700 var(--t-annb)/1.15 var(--gordita); } .cc .blk span { font-size: var(--t-cap); opacity: .8; }
+.cc .blk.on { background: var(--o); color: #fff; } .cc .blk.cur { background: var(--ink); color: #fff; transform: translateY(-.04rem); box-shadow: 0 .08rem .16rem rgba(29, 29, 27, .3); }
+.cc.small .blk { height: .26rem; padding: 0; } .cc.small .blk b, .cc.small .blk span { display: none; }
+.cc.nop .blk { height: .54rem; }
+.note { align-self: center; background: var(--w); border-radius: .04rem; box-shadow: var(--lift); padding: .3rem .32rem; } .note h2 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; }
+.note dl { margin-top: .16rem; } .note dt { margin-top: .12rem; font: 700 var(--t-annb)/1.2 var(--gordita); color: var(--o); } .note dd { font-size: var(--t-annb); line-height: 1.35; color: var(--g1); }
+
+.prow2:has(.cb.small) { padding-top: .2rem; padding-bottom: .12rem; }
