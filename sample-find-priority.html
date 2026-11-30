@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority cards, samples — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=20">
+<link rel="stylesheet" href="assets/css/find-priority.css?v=1">
+</head>
+<body class="ps">
+<header class="top"><div class="wrap"><a class="top-logo" href="home.html"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a><span class="top-title">Priority cards: four directions</span></div></header>
+<div class="wrap">
+  <div class="head"><h1>Pick a direction for the priority cards</h1><p>A is the change you asked for, now in the quiz. B, C and D are the extra samples. All are live: tap a level on a card.</p></div>
+  <div id="list"></div>
+</div>
+<script>
+(function () {
+  var LEVELS = ["Not important", "Nice to have", "Important", "Essential"];
+  var CARDS = ["Large battery and solar for time off grid", "Ample water storage"];
+  var V = [
+    ["A", "Bars below", "The level is written under the bars. Wider bars, a taller card. This is what is in the quiz now."],
+    ["B", "Four steps", "Four bars, one for each level, every one labelled underneath, Not important included."],
+    ["C", "Rising bars", "The bars climb like signal strength, so the level reads at a glance. Level written underneath."],
+    ["D", "Tall tiles", "Three tiles that carry their own words. The chosen tile fills. Not important sits top right."]
+  ];
+  var st = {};
+  function meter(v, lv) {
+    var s = "", i;
+    if (v === "A" || v === "C") { for (i = 1; i <= 3; i++) s += '<button type="button" class="sg' + (i <= lv ? " on" : "") + '" data-l="' + i + '" aria-label="' + LEVELS[i] + '"></button>'; return '<div class="m ' + v.toLowerCase() + '">' + s + '<span class="lv">' + LEVELS[lv] + "</span></div>"; }
+    if (v === "B") { for (i = 0; i <= 3; i++) s += '<button type="button" class="st' + (i === lv ? " on" : "") + '" data-l="' + i + '"><i></i><span>' + LEVELS[i] + "</span></button>"; return '<div class="m b">' + s + "</div>"; }
+    for (i = 1; i <= 3; i++) s += '<button type="button" class="tl' + (i === lv ? " on" : "") + '" data-l="' + i + '">' + LEVELS[i] + "</button>";
+    return '<div class="m d">' + s + "</div>";
+  }
+  function card(v, c) {
+    var k = v + c, lv = st[k] || 0;
+    return '<div class="cd' + (lv >= 2 ? " hot" : "") + (v === "D" ? " d" : "") + '" data-k="' + k + '" data-v="' + v + '"><span class="t">' + CARDS[c] + "</span>" + (v === "D" ? '<span class="lv0">' + (lv === 0 ? "Not important" : "") + "</span>" : "") + meter(v, lv) + "</div>";
+  }
+  document.getElementById("list").innerHTML = V.map(function (v) {
+    return '<section class="vr"><h2><b>' + v[0] + "</b> " + v[1] + '</h2><div class="grid">' + card(v[0], 0) + card(v[0], 1) + '</div><p class="note">' + v[2] + "</p></section>";
+  }).join("");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-l]"), c = b && b.closest(".cd"); if (!c) return;
+    var k = c.dataset.k, v = c.dataset.v, l = +b.dataset.l, cur = st[k] || 0;
+    st[k] = (v === "B") ? l : (cur === l ? l - 1 : l);
+    c.outerHTML = card(v, +k.slice(1));
+  });
+})();
+</script>
+</body>
+</html>
