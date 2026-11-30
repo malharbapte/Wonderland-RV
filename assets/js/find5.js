@@ -20,7 +20,7 @@
   var STYLE = { luxury: { solara: 2.5, xtr: 1 }, offroad: { xtr: 2, hornet: 1.5 }, essentials: { amaroo: 2 } };
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
-    { id: "build", kind: "choice", q: "What would you like from the way your caravan is built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
+    { id: "build", kind: "choice", flip: true, q: "What would you like from the way your caravan is built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
     { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["1", "Just me"], ["2", "2 people"], ["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },
     { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec.", stops: BUDGETS.map(function (b, i) { return [b[0], b[1], BSHORT[i]]; }), skip: true },
