@@ -138,13 +138,13 @@
       var i0 = S.sizeI !== undefined ? S.sizeI : 7, v = i0 / (NSTOP - 1) * 100, ft = ftOf(i0), band = bandOf(ft), touched = S.size !== undefined && S.sizeI !== undefined;
       var ticks = ""; for (var t = 0; t < NSTOP; t++) ticks += '<i class="tk' + (STOPS[t] % 1 && t > 0 && t < NSTOP - 1 ? "" : " ft") + '" style="left:' + t / (NSTOP - 1) * 100 + '%"></i>';
       var z = function (a, b, name, r) { return '<span style="left:' + (a + b) / 2 / (NSTOP - 1) * 100 + '%"><b>' + name + "</b>" + r + "</span>"; };
-      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] + " · from " + money(fromAll(band)) : "Drag the slider") + '</span></div>' +
+      return '<div class="read"><b id="rd">' + (touched ? ftLabel(ft) : "—") + '</b><span id="rd2">' + (touched ? BANDN[band] : "Drag the slider") + '</span></div>' +
         '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div>' + ticks + '</div>' +
         '<div class="lbls">' + z(0, 5, "Compact", "17′09″ – 20′") + z(6, 9, "Mid-size", "20′06″ – 22′") + z(10, NSTOP - 1, "Spacious", "22′06″ – 23′11″") + "</div>";
     }
     if (q.kind === "budget") {
       var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget);
-      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Pick a range") + '</span></div><p class="hintline">Our caravans start from ' + money(Math.min(fromAll("compact"), fromAll("mid"), fromAll("spacious"))) + ".</p>" +
+      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Pick a range") + '</span></div>' +
         '<div class="sp bl" id="blk" aria-label="Budget"><div class="blocks">' + BUDGETS.map(function (b, k) { return '<div class="blk' + (k === i ? " on" : "") + '"><b>' + b[1].replace(" – ", "–") + "</b></div>"; }).join("") + '</div></div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
     }
     if (q.kind === "pri") {
@@ -273,7 +273,7 @@
       drag(road, NSTOP, false, function (i) {
         var x = i / (NSTOP - 1); road._v = i; var ft = ftOf(i), band = bandOf(ft); S.sizeI = i; S.ft = ft; if (S.size !== band) { S.size = band; clearLater(); } else if (S.size === undefined) S.size = band;
         road.classList.remove("untouched"); road.style.setProperty("--v", x); road.style.setProperty("--s", .78 + x * .5); road.setAttribute("aria-valuetext", ftLabel(ft));
-        $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band] + " · from " + money(fromAll(band)); save(); chrome();
+        $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band]; save(); chrome();
       });
     } else if (q.kind === "budget") {
       var blk = $("#blk"); if (!blk) return;
