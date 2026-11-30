@@ -114,9 +114,9 @@
   function pane(activeId) {
     /* a spec sheet: grey labels, ink answers, dotted leaders. Orange is only progress and the question you are on. */
     var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId), done = gate ? Q.length : n;
-    return '<aside class="pane"><div class="phead"><h2>Your search</h2><span class="pcount">' + (gate ? "All ten" : (n + 1) + " of " + Q.length) + '</span></div><div class="segs">' + QID.map(function (id, i) { return '<i class="' + (i < done ? "d" : i === n && !gate ? "n" : "") + '"></i>'; }).join("") + '</div><ol class="rows">' + QID.map(function (id, i) {
+    return '<aside class="pane"><div class="phead"><h2>Your search</h2><span class="pcount">' + (gate ? "All ten" : (n + 1) + " of " + Q.length) + '</span></div><div class="pbar"><i style="width:' + done / Q.length * 100 + '%"></i></div><ol class="rows">' + QID.map(function (id, i) {
       var ok = answered(id) && (gate || i < n), a = ok ? ansText(id) : "";
-      return '<li class="row' + (i === n && !gate ? " n" : ok ? " d" : "") + '"' + (ok && !gate ? ' data-go="' + id + '" tabindex="0" role="button" title="Change this answer"' : "") + '><span class="lb">' + SHORT[id] + '</span><i class="lead"></i><b class="an">' + (a ? esc(a) : "") + "</b></li>";
+      return '<li class="row' + (i === n && !gate ? " n" : ok ? " d" : "") + '"' + (ok && !gate ? ' data-go="' + id + '" tabindex="0" role="button" title="Change this answer"' : "") + '><span class="lb">' + SHORT[id] + '</span><b class="an">' + (a ? esc(a) : "") + "</b></li>";
     }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Unlocks when the chat is finished" : "Unlocked") + "</div>" : "") + "</aside>";
   }
 

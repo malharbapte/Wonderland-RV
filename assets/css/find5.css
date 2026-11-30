@@ -83,15 +83,17 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .lv { margin-left: .1rem; color: var(--g2); font-size: var(--t-cap); white-space: nowrap; } .pc.hot .lv { color: var(--o); font-weight: 700; }
 
 /* the journey pane (right third) */
-.pane { align-self: start; background: var(--w); border-radius: .04rem; box-shadow: var(--lift); padding: .3rem .32rem .24rem; }
-.phead { display: flex; align-items: baseline; justify-content: space-between; } .pane h2 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; } .pcount { color: var(--g2); font-size: var(--t-cap); }
-.segs { display: flex; gap: .04rem; margin-top: .14rem; } .segs i { flex: 1; height: .05rem; border-radius: .03rem; background: var(--g4); transition: background .4s var(--ease); } .segs i.d { background: var(--o); } .segs i.n { background: var(--g3); }
-.rows { list-style: none; margin-top: .2rem; }
-.row { display: flex; align-items: baseline; gap: .08rem; padding: .068rem 0; font-size: var(--t-annb); line-height: 1.25; color: var(--g3); }
-.row .lb { flex: none; } .row .lead { flex: 1; min-width: .1rem; align-self: flex-end; margin-bottom: .05rem; border-bottom: 1px dotted var(--g4); }
-.row .an { flex: 0 1 auto; max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-align: right; }
-.row.d .lb { color: var(--g1); } .row.d { cursor: pointer; } .row.d:hover .lb, .row.d:hover .an { color: var(--o); }
-.row.n .lb { color: var(--ink); font-weight: 700; } .row.n .lead { border-bottom-color: var(--o); border-bottom-style: solid; }
+/* Ledger: a quiet table. Generous row height, one pale hairline between rows, answers right-aligned in ink. The current row is tinted. */
+.pane { align-self: start; background: var(--w); border-radius: .04rem; box-shadow: var(--lift); padding: .34rem .2rem .2rem; }
+.phead { padding: 0 .16rem; display: flex; align-items: baseline; justify-content: space-between; } .pane h2 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; } .pcount { color: var(--g2); font-size: var(--t-cap); }
+.pbar { height: .04rem; margin: .2rem .16rem 0; border-radius: .02rem; background: var(--g5); overflow: hidden; } .pbar i { display: block; height: 100%; background: var(--o); transition: width .5s var(--ease); }
+.rows { list-style: none; margin-top: .16rem; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem; padding: .125rem .16rem; border-radius: .02rem; font-size: var(--t-annb); line-height: 1.25; color: var(--g3); position: relative; }
+.row + .row::before { content: ""; position: absolute; left: .16rem; right: .16rem; top: 0; border-top: 1px solid var(--g5); }
+.row .lb { flex: none; } .row .an { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-align: right; }
+.row.d .lb { color: var(--g2); } .row.d { cursor: pointer; } .row.d:hover { background: var(--g5); }
+.row.n { background: #fbeee2; } .row.n .lb { color: var(--ink); font-weight: 700; } .row.n::before, .row.n + .row::before { border-top-color: transparent; }
+.row.n::after { content: ""; position: absolute; left: 0; top: .1rem; bottom: .1rem; width: 3px; border-radius: 2px; background: var(--o); }
 .lockline { display: flex; align-items: center; gap: .1rem; margin-top: .14rem; padding: .1rem .14rem; background: var(--ink); color: #fff; border-radius: .03rem; font-size: var(--t-annb); } .lockline svg { width: .22rem; height: .22rem; flex: none; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the details chat */
