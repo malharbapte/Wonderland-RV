@@ -18,7 +18,7 @@
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
     { id: "build", kind: "choice", q: "What construction method are you wanting?", opts: [["alu", "Aluminium frame"], ["comp", "Composite build", 1], ["any", "I don’t mind"], ["unsure", "Not sure yet"]] },
-    { id: "size", kind: "size", q: "What size caravan are you wanting?", sub: "Drag the slider to the length that feels right." },
+    { id: "size", kind: "choice", cols: 3, q: "What size caravan are you wanting?", opts: [["compact", "Compact", 0, "17′09″ – 20′"], ["mid", "Mid-size", 0, "20′06″ – 22′"], ["spacious", "Spacious", 0, "22′06″ – 23′11″"]] },
     { id: "terr", kind: "choice", q: "What terrain are you tackling?", opts: [["easy", "Sealed roads and highways"], ["mixed", "Unsealed and corrugated roads", 1], ["rugged", "Remote, tough tracks"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec." },
     { id: "wants", kind: "pri", q: "What is important to you?", sub: "Tap a level on each one to show how much it matters." },
@@ -107,7 +107,6 @@
   /* ------------------------------------------------------------------ the journey pane */
   function ansText(id) {
     if (!answered(id)) return "";
-    if (id === "size") return BANDN[S.size] + " · " + ftLabel(S.ft || ftOf(6));
     if (id === "budget") return S.budget === "skip" ? "Not sure yet" : BUDGETS.filter(function (b) { return b[0] === S.budget; })[0][1];
     if (id === "wants") { var w = S.pri || {}, n = PRI.filter(function (p) { return (w[p[0]] || 0) >= 2; }).length; return n ? n + (n === 1 ? " priority" : " priorities") : "None set"; }
     if (id === "tow") return S.tow || "Skipped";
@@ -128,9 +127,9 @@
   function body(q) {
     if (q.kind === "choice") {
       var cnt = q.opts.length;
-      return '<div class="tabs" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
+      return '<div class="tabs' + (q.cols ? " c" + q.cols : "") + '" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
         var on = S[q.id] === o[0], wide = !q.big && cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
-        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + "</span></button>";
+        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span></button>";
       }).join("") + "</div>" + (q.opts.some(function (o) { return o[2]; }) ? '<p class="legend"><i></i>Our suggestion</p>' : "");
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
