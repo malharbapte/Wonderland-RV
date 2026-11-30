@@ -25,7 +25,7 @@
     { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
     { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec.", stops: BUDGETS.map(function (b, i) { return [b[0], b[1], BSHORT[i]]; }), skip: true },
     { id: "nights", kind: "nights", q: "How many nights a year will you be away?", sub: "Add up all your trips.", stops: NIGHTS },
-    { id: "off", kind: "choice", q: "Will you mostly stay in free camps and national parks, not caravan parks?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
+    { id: "off", kind: "choice", flip: true, q: "Will you mostly stay in free camps and national parks, not caravan parks?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
     { id: "style", kind: "choice", q: "What do you prefer in a caravan?", opts: [["luxury", "Luxury & Comfort"], ["offroad", "Full Offroading"], ["essentials", "Essentials"]] },
     { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
@@ -142,7 +142,7 @@
       var cnt = q.opts.length;
       return '<div class="tabs' + (q.cols ? " c" + q.cols : cnt === 3 && !q.big ? " stack" : "") + '" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
         var on = S[q.id] === o[0], wide = !q.big && cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
-        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '"><span>' + o[1] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span></button>";
+        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.flip ? " flip" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '">' + (q.flip && o[3] ? "<span>" + o[3] + "</span><small class=\"side\">" + o[1] + "</small>" : "<span>" + o[1] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span>") + "</button>";
       }).join("") + "</div>" + (q.opts.some(function (o) { return o[2]; }) ? '<p class="legend"><i></i>Our suggestion</p>' : "");
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
