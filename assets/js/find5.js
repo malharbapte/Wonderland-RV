@@ -242,7 +242,7 @@
   function chrome() {
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
-    var pn = QID.indexOf(id); $("#progt").textContent = gate ? "All ten" : (pn + 1) + " of " + Q.length; $("#progbar").style.width = (gate ? 100 : pn / Q.length * 100) + "%";
+    var pn = QID.indexOf(id); $("#progbar").style.width = (gate ? 100 : pn / Q.length * 100) + "%";
     var kind = q && q.kind;
     $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);

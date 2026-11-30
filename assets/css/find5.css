@@ -173,3 +173,8 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .bar-l { justify-self: start; display: flex; align-items: center; gap: .5rem; }
 .prog { display: flex; align-items: center; gap: .16rem; } .progtrack { display: block; width: 2.2rem; height: .04rem; border-radius: .02rem; background: var(--g4); overflow: hidden; } .progtrack i { display: block; height: 100%; width: 0; background: var(--o); transition: width .5s var(--ease); } .progt { color: var(--g2); font-size: var(--t-annb); white-space: nowrap; }
 .pnote { margin-top: .14rem; padding: 0 .16rem; color: var(--g2); font-size: var(--t-cap); line-height: 1.4; }
+
+/* progress: one line, edge to edge, directly under the black bar. It eases out slowly so it flows rather than steps. */
+.progline { flex: none; position: relative; height: 0; z-index: 5; }
+.progline > div { position: absolute; left: 0; right: 0; top: 0; height: .05rem; background: var(--g4); }
+.progline i { display: block; height: 100%; width: 0; background: var(--o); transition: width 1.2s cubic-bezier(.22, 1, .36, 1); }
