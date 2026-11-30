@@ -142,10 +142,11 @@
         '<div class="lbls">' + z(0, 5, "Compact", "17′09″ – 20′") + z(6, 9, "Mid-size", "20′06″ – 22′") + z(10, NSTOP - 1, "Spacious", "22′06″ – 23′11″") + "</div>";
     }
     if (q.kind === "budget") {
-      var i = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), i2 = i > -1 ? i : 1, tk = "", lb = "";
-      BUDGETS.forEach(function (b, k) { var p = k / 3 * 100; tk += '<i class="tk ft" style="left:' + p + '%"></i>'; lb += '<span class="' + (k === 0 ? "e0" : k === 3 ? "e1" : "") + '" style="left:' + p + '%"><b>' + b[1].replace(" – ", "–") + "</b></span>"; });
-      return '<div class="read"><b id="rd">' + (i > -1 ? BUDGETS[i][1] : "—") + '</b><span id="rd2">' + (i > -1 ? "" : "Drag the slider") + '</span></div>' +
-        '<div class="sp ca' + (i > -1 ? "" : " untouched") + '" id="bsl" style="--v:' + i2 / 3 + '" aria-label="Budget"><div class="road"><i class="trav"></i><span class="van"></span></div>' + tk + '</div><div class="lbls">' + lb + '</div><button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>';
+      var bi = S.budget === "skip" ? 4 : BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget), SK = [["b0", "$100–120k"], ["b1", "$120–140k"], ["b2", "$140–180k"], ["b3", "$180k +"], ["skip", "Not sure yet"]];
+      return '<div class="read"><b id="rd">' + (bi > -1 ? (bi === 4 ? "Not sure yet" : BUDGETS[bi][1]) : "—") + '</b><span id="rd2">' + (bi > -1 ? "" : "Pick a range") + '</span></div>' +
+        '<div class="bsc' + (bi === 4 ? " na" : "") + '" id="bsc" role="radiogroup" aria-label="Budget" style="--f:' + (bi > -1 && bi < 4 ? bi / 4 : 0) + '"><div class="bt"><i class="bf"></i></div>' + SK.map(function (s2, k) {
+          return '<label class="bs' + (k < bi && bi < 4 ? " past" : "") + (k === 4 ? " nas" : "") + '" style="--p:' + k / 4 + '"><input type="radio" name="budget" value="' + s2[0] + '"' + (k === bi ? " checked" : "") + '><span>' + s2[1] + "</span></label>";
+        }).join("") + "</div>";
     }
     if (q.kind === "pri") {
       var w = S.pri || {};
@@ -242,7 +243,7 @@
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
     var kind = q && q.kind;
-    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Drag the slider, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
+    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);
     nx.disabled = kind === "choice" || kind === "size" || kind === "budget" ? !answered(id) : false;
     nx.innerHTML = (q && q.last ? "See my match" : "Next") + ARROW;
@@ -276,11 +277,15 @@
         $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band]; save(); chrome();
       });
     } else if (q.kind === "budget") {
-      var bsl = $("#bsl"); if (!bsl) return;
-      bsl._v = BUDGETS.map(function (b) { return b[0]; }).indexOf(S.budget); if (bsl._v < 0) bsl._v = 1;
-      drag(bsl, 4, false, function (i) {
-        bsl._v = i; S.budget = BUDGETS[i][0]; clearLater(); bsl.classList.remove("untouched"); bsl.style.setProperty("--v", i / 3);
-        $("#rd").textContent = BUDGETS[i][1]; $("#rd2").textContent = ""; save(); chrome();
+      var bsc = $("#bsc"); if (!bsc) return;
+      $$("#bsc input").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          var v = inp.value, k = v === "skip" ? 4 : BUDGETS.map(function (b) { return b[0]; }).indexOf(v);
+          S.budget = v; clearLater(); save();
+          bsc.classList.toggle("na", k === 4); bsc.style.setProperty("--f", k < 4 ? k / 4 : 0);
+          $$("#bsc .bs").forEach(function (l, j) { l.classList.toggle("past", j < k && k < 4); });
+          $("#rd").textContent = k === 4 ? "Not sure yet" : BUDGETS[k][1]; $("#rd2").textContent = ""; chrome();
+        });
       });
     } else if (q.kind === "pri") {
       $$(".pc").forEach(function (card) {

@@ -152,3 +152,19 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 
 .cols.q { align-items: center; } .cols.q .qcol { padding-bottom: .3rem; }
 .lbls span:last-child { left: 100% !important; transform: translateX(-100%); text-align: right; }
+
+/* Budget scale: the same scale as the Ready for Adventure form. A rail, round stops on it, the amount under each stop, "Not sure yet" as the last stop. */
+.bsc { position: relative; width: 100%; max-width: 9.4rem; height: .86rem; margin-top: .5rem; --f: 0; }
+.bsc .bt { position: absolute; left: 0; right: 0; top: .1rem; height: .1rem; border-radius: .05rem; background: var(--g4); }
+.bsc .bf { position: absolute; left: 0; top: 0; bottom: 0; width: calc(.15rem + (100% - .3rem) * var(--f)); border-radius: .05rem; background: var(--o); transition: width .46s cubic-bezier(.65, 0, .35, 1); }
+.bsc .bs { position: absolute; top: 0; width: 0; left: calc(.15rem + (100% - .3rem) * var(--p)); cursor: pointer; }
+.bsc .bs input { position: absolute; opacity: 0; pointer-events: none; }
+.bsc .bs::before { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: .3rem; height: .3rem; border-radius: 50%; background: var(--g5); border: .015rem solid var(--g3); transition: background .28s, border-color .28s; }
+.bsc .bs:hover::before { border-color: var(--ink); }
+.bsc .bs:has(input:checked)::before, .bsc .bs.past::before { background: var(--o); border-color: var(--o); }
+.bsc .bs:has(input:focus-visible)::before { box-shadow: 0 0 0 2px var(--o); }
+.bsc .bs span { position: absolute; top: .42rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 var(--t-annb)/1.3 var(--gordita); color: var(--g2); transition: color .28s; }
+.bsc .bs:first-of-type span { left: -.15rem; transform: none; } .bsc .bs:last-of-type span { left: .15rem; transform: translateX(-100%); }
+.bsc .bs:has(input:checked) span { color: var(--ink); font-weight: 700; }
+.bsc .bs.nas:has(input:checked)::before { background: var(--g2); border-color: var(--g2); }
+.bsc .bs.nas:has(input:checked) span { color: var(--g2); }
