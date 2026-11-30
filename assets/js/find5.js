@@ -115,11 +115,11 @@
   var PANE = { "terr:easy": "Sealed roads", "terr:mixed": "Unsealed roads", "terr:rugged": "Remote tracks", "when:m6": "Within 6 months", "when:m12": "6–12 months", "when:m18": "12–18 months", "have:none": "First caravan", "have:yes": "Has one", "have:trade": "Trade-in", "next:see": "See one", "next:price": "Firm pricing", "next:info": "Send info" };
   function pane(activeId) {
     /* a spec sheet: grey labels, ink answers, dotted leaders. Orange is only progress and the question you are on. */
-    var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId), done = gate ? Q.length : n;
-    return '<aside class="pane"><div class="phead"><h2>Your search</h2><span class="pcount">' + (gate ? "All ten" : (n + 1) + " of " + Q.length) + '</span></div><div class="pbar"><i style="width:' + done / Q.length * 100 + '%"></i></div><ol class="rows">' + QID.map(function (id, i) {
+    var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId);
+    return '<div class="pcol"><aside class="pane"><div class="phead"><h2>Your choices</h2></div><ol class="rows">' + QID.map(function (id, i) {
       var ok = answered(id) && (gate || i < n), a = ok ? ansText(id) : "";
       return '<li class="row' + (i === n && !gate ? " n" : ok ? " d" : "") + '"' + (ok && !gate ? ' data-go="' + id + '" tabindex="0" role="button" title="Change this answer"' : "") + '><span class="lb">' + SHORT[id] + '</span><b class="an">' + (a ? esc(a) : "") + "</b></li>";
-    }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Unlocks when the chat is finished" : "Unlocked") + "</div>" : "") + "</aside>";
+    }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Unlocks when the chat is finished" : "Unlocked") + "</div>" : "") + "</aside>" + (gate ? "" : '<p class="pnote">Changed your mind? Click any of your choices to update it.</p>') + "</div>";
   }
 
   /* ------------------------------------------------------------------ question views */
@@ -242,6 +242,7 @@
   function chrome() {
     var id = STEPS[cur], q = Q[QID.indexOf(id)], gate = id === "details" || id === "match";
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
+    var pn = QID.indexOf(id); $("#progt").textContent = gate ? "All ten" : (pn + 1) + " of " + Q.length; $("#progbar").style.width = (gate ? 100 : pn / Q.length * 100) + "%";
     var kind = q && q.kind;
     $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" ? "Pick a range, then press Next." : kind === "pri" ? "Tap a level on each, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);

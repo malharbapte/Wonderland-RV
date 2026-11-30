@@ -87,13 +87,13 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 
 /* the journey pane (right third) */
 /* Ledger: a quiet table. Generous row height, one pale hairline between rows, answers right-aligned in ink. The current row is tinted. */
-.pane { align-self: start; margin-top: 1.3rem; height: 6.9rem; display: flex; flex-direction: column; background: var(--g5); border-radius: .04rem; box-shadow: 0 1px 3px rgba(29, 29, 27, .05), 0 .1rem .3rem rgba(29, 29, 27, .06); padding: .34rem .2rem .2rem; }
+.pcol { align-self: start; margin-top: 1.3rem; } .pane { height: 6.9rem; display: flex; flex-direction: column; background: var(--g5); border-radius: .04rem; box-shadow: 0 1px 3px rgba(29, 29, 27, .05), 0 .1rem .3rem rgba(29, 29, 27, .06); padding: .34rem .2rem .2rem; }
 .phead { padding: 0 .16rem; display: flex; align-items: baseline; justify-content: space-between; } .pane h2 { font: 900 var(--t-annt)/1.1 var(--aviano); text-transform: uppercase; } .pcount { color: var(--g2); font-size: var(--t-annb); }
 .pbar { height: .04rem; margin: .2rem .16rem 0; border-radius: .02rem; background: var(--g4); overflow: hidden; } .pbar i { display: block; height: 100%; background: var(--o); transition: width .5s var(--ease); }
 .rows { list-style: none; margin-top: .16rem; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: .2rem; padding: .125rem .16rem; border-radius: .02rem; font-size: var(--t-annb); line-height: 1.25; color: var(--g3); position: relative; }
 .row + .row::before { content: ""; position: absolute; left: .16rem; right: .16rem; top: 0; border-top: 1px solid var(--g4); }
-.row .lb { flex: none; font: 700 var(--t-annt)/1.25 var(--gordita); text-transform: uppercase; letter-spacing: .06em; } .row .an { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-align: right; }
+.row .lb { flex: none; font: 400 var(--t-annb)/1.25 var(--gordita); text-transform: uppercase; letter-spacing: .08em; } .row .an { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-align: right; }
 .row.d .lb { color: var(--g2); } .row.d { cursor: pointer; } .row.d:hover .lb { color: var(--o); }
 .row.n .lb { color: var(--o); }
 .lockline { display: flex; align-items: center; gap: .1rem; margin-top: .14rem; padding: .1rem .14rem; background: var(--ink); color: #fff; border-radius: .03rem; font-size: var(--t-annb); } .lockline svg { width: .22rem; height: .22rem; flex: none; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -168,3 +168,8 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .bsc .bs:has(input:checked) span { color: var(--ink); font-weight: 700; }
 .bsc .bs.nas:has(input:checked)::before { background: var(--g2); border-color: var(--g2); }
 .bsc .bs.nas:has(input:checked) span { color: var(--g2); }
+
+/* progress lives in the footer, beside Back; the note under the choices pane is caption size */
+.bar-l { justify-self: start; display: flex; align-items: center; gap: .5rem; }
+.prog { display: flex; align-items: center; gap: .16rem; } .progtrack { display: block; width: 2.2rem; height: .04rem; border-radius: .02rem; background: var(--g4); overflow: hidden; } .progtrack i { display: block; height: 100%; width: 0; background: var(--o); transition: width .5s var(--ease); } .progt { color: var(--g2); font-size: var(--t-annb); white-space: nowrap; }
+.pnote { margin-top: .14rem; padding: 0 .16rem; color: var(--g2); font-size: var(--t-cap); line-height: 1.4; }
