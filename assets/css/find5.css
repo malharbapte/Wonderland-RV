@@ -165,13 +165,13 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .progline i { display: block; height: 100%; width: 0; background: var(--o); transition: width 1.2s cubic-bezier(.22, 1, .36, 1); }
 
 /* reveal: the supplied layout (1920 x 1028 design, drawn in rem). Hero: picture with a details strip, then the model, price and buttons. Below: the other models, or the layouts. */
-body.revealed .main { padding: .82rem 0 .6rem; }
-.rv { height: 100%; display: grid; grid-template-rows: 5.6rem auto; row-gap: .45rem; }   /* top of the picture at 1.72rem, the cards in the bottom third */
+body.revealed .main { padding: 1.1rem 0 .6rem; }   /* room above the van */
+.rv { height: 100%; display: grid; grid-template-rows: 5.9rem auto; row-gap: .7rem; }   /* the van is the subject: space around it, and low, short cards that do not compete with it */
 .hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .23rem; min-height: 0; } .hero .vl { grid-column: span 2; }   /* the same thirds as the cards: picture and specs take two, the model takes one */
 .vl { display: flex; flex-direction: column; min-height: 0; }
 .pic { flex: 1; min-height: 0; display: grid; place-items: center; }   /* no ground: the van and its own shadow sit on the page, as on the homepage */
 .pic .van { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; animation: drive 1.1s var(--ease) both .1s; } @keyframes drive { from { transform: translateX(-.5rem); opacity: 0; } to { transform: none; opacity: 1; } }
-.dg { flex: none; margin-top: .65rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .03rem; border-radius: .18rem; overflow: hidden; background: #fff; }   /* the specs strip: four cells under the van, ruled by white lines */
+.dg { flex: none; margin-top: .7rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .03rem; border-radius: .18rem; overflow: hidden; background: #fff; }   /* the specs strip: four cells under the van, ruled by white lines */
 .dg > div { background: var(--g5); height: .95rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .dg b { display: block; font: 900 var(--t-btn)/1.1 var(--aviano); } .dg span { margin-top: .08rem; font-size: var(--t-annt); line-height: 1.2; }
 .dg > div { background: var(--g5); height: .98rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .dg b { display: block; font: 900 var(--t-btn)/1.1 var(--aviano); } .dg span { margin-top: .08rem; font-size: var(--t-annt); line-height: 1.2; }
 .info { display: flex; flex-direction: column; min-height: 0; }
@@ -182,16 +182,16 @@ body.revealed .main { padding: .82rem 0 .6rem; }
 .cta { display: grid; gap: .1rem; margin-top: .4rem; } .cta .btn { width: 100%; height: .56rem; padding: 0 .1rem; font-size: var(--t-annb); text-transform: none; } .sent { background: var(--g5); border-left: 3px solid var(--o); padding: .1rem .16rem; color: var(--g1); font-size: var(--t-annb); line-height: 1.3; } .sent b { color: var(--ink); }
 .more { min-height: 0; }
 .mh2 { display: flex; justify-content: space-between; align-items: baseline; } .mh2 h2 { font: 900 var(--t-sub)/1.1 var(--aviano); color: var(--o); }
-.mgrid { margin-top: .18rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .23rem; height: 3.36rem; }
-.mc, .lc { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: 100%; min-height: 0; padding: .17rem .2rem .15rem; border: 1px solid var(--ink); border-radius: .05rem; background: #fff; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.mgrid { margin-top: .18rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .23rem; height: 2.65rem; }
+.mc, .lc { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: 100%; min-height: 0; padding: .14rem .2rem .12rem; border: 1px solid var(--ink); border-radius: .05rem; background: #fff; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease); }
 .mc:hover { border-color: var(--o); transform: translateY(-2px); }
-.mh { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
+.mh { display: flex; align-items: center; gap: .12rem; width: 100%; } .mh .mp { margin: 0 0 0 auto; align-self: center; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
 .bd { background: var(--o); color: #fff; font: 900 var(--t-cap)/1 var(--aviano); text-transform: uppercase; padding: .03rem .07rem; }
 .mt { display: block; margin-top: .02rem; font-size: var(--t-annb); line-height: 1.2; } .ms { display: block; margin-top: .03rem; color: var(--g1); font-size: var(--t-cap); line-height: 1.35; }
-.md { display: block; margin-top: .18rem; font-size: var(--t-body); font-weight: 700; line-height: 1.15; } .md em { font-style: normal; color: var(--o); }
+.md { display: block; margin-top: .12rem; font-size: var(--t-body); font-weight: 700; line-height: 1.15; } .md em { font-style: normal; color: var(--o); }
 .mg { list-style: none; margin-top: .07rem; color: var(--g1); font-size: var(--t-annt); line-height: 1.3; } .mg li b { color: var(--ink); } .ma { display: block; margin-top: .07rem; color: var(--g2); font-size: var(--t-annt); line-height: 1.3; }
 .mp { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: .08rem; } .mp img { width: .29rem; height: .29rem; } .mp b { font: 900 var(--t-sub)/1 var(--aviano); }
-.lp { flex: none; width: 100%; height: 1.5rem; margin-bottom: .06rem; background: #fff; overflow: hidden; } .lp img { width: 100%; height: 100%; object-fit: contain; }
+.lp { flex: none; width: 100%; height: 1.05rem; margin-bottom: .04rem; background: #fff; overflow: hidden; } .lp img { width: 100%; height: 100%; object-fit: contain; }
 
 
 .nw { white-space: nowrap; }   /* a hyphenated word never splits across two lines */

@@ -236,7 +236,7 @@
     var more;
     if (S.lays) {
       more = '<div class="mh2"><h2>Layouts for your ' + M.nm + '</h2><button class="lnk" type="button" data-act="models">See the other models</button></div><div class="mgrid">' + lays.map(function (p) {
-        return '<div class="lc"><span class="lp"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><b class="mn">' + lenOf(p.code) + '</b><span class="mt">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + '</span><span class="ms">' + esc(p.desc || INFO[p.bed].detail) + '</span><span class="mp">' + tag + "<b>" + money(sc(p)) + "</b></span></div>";
+        return '<div class="lc"><span class="lp"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><span class="mh"><b class="mn">' + lenOf(p.code) + '</b><span class="mp">' + tag + "<b>" + money(sc(p)) + '</b></span></span><span class="mt">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + '</span><span class="ms">' + esc(p.desc || INFO[p.bed].detail) + "</span></div>";
       }).join("") + "</div>";
     } else {
       more = '<div class="mh2"><h2>Check-out our other models as well.</h2></div><div class="mgrid">' + others.map(function (o) {
@@ -247,8 +247,8 @@
         var isGain = d > 0, main = isGain ? gain : lose, rest = isGain ? lose : gain;
         if (!main.length && rest.length) { main = rest; rest = []; isGain = !isGain; }
         var head = (d > 0 ? "+ " : "− ") + money(Math.abs(d)) + ", but you <em>" + (isGain ? "Gain" : "Lose") + "</em> :";
-        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
-          (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ").replace(/ (\S+)$/, "&nbsp;$1") + "</span>" : "") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + "</b></span></button>";
+        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + '</b></span></span><span class="mt">' + O.tag + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
+          (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ").replace(/ (\S+)$/, "&nbsp;$1") + "</span>" : "") + "</button>";
       }).join("") + "</div>";
     }
     var spec = function (v, l) { return "<div><b>" + v + "</b><span>" + l + "</span></div>"; };
