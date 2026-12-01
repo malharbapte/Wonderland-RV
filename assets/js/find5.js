@@ -236,7 +236,7 @@
     var more;
     if (S.lays) {
       more = '<div class="mh2"><h2>Layouts for your ' + M.nm + '</h2><button class="lnk" type="button" data-act="models">See the other models</button></div><div class="mgrid">' + lays.map(function (p) {
-        return '<div class="lc"><span class="lp"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><span class="lr"><span class="lt"><b class="mn">' + lenOf(p.code) + '</b><span class="mt">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + '</span><span class="ms">' + esc(p.desc || INFO[p.bed].detail) + '</span></span><span class="mp">' + tag + "<b>" + money(sc(p)) + "</b></span></span></div>";
+        return '<div class="lc"><span class="lp"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><span class="lr"><span class="lt"><b class="mn">' + lenOf(p.code) + '</b><span class="mt">' + esc(p.code) + '</span><span class="mt">' + esc(INFO[p.bed].name) + '</span><span class="ms">' + bind(esc(p.desc || INFO[p.bed].detail)) + '</span></span><span class="mp">' + tag + "<b>" + money(sc(p)) + "</b></span></span></div>";
       }).join("") + "</div>";
     } else {
       more = '<div class="mh2"><h2>Check-out our other models as well.</h2></div><div class="mgrid">' + others.map(function (o) {

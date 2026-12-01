@@ -185,7 +185,7 @@ body.revealed .main { padding: 1.3rem 0 .6rem; }   /* room above the van */
 .mgrid { margin-top: .18rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .23rem; height: 2.65rem; }
 .mc { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: 100%; min-height: 0; padding: .14rem .2rem .12rem; border: 1px solid var(--ink); border-radius: .05rem; background: #fff; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease); }
 /* layout card: soft grey like the specs strip, the plan on the left, the details in a column on the right */
-.lc { display: grid; grid-template-columns: 1.1fr 1fr; gap: .14rem; height: 100%; min-height: 0; padding: .1rem .22rem .1rem .1rem; background: var(--g5); border-radius: .18rem; overflow: hidden; text-align: left; }
+.lc { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: .1rem; height: 100%; min-height: 0; padding: .12rem .2rem .12rem .14rem; background: var(--g5); border-radius: .18rem; overflow: hidden; text-align: left; }
 .mc:hover { border-color: var(--o); transform: translateY(-2px); }
 .mh { display: flex; align-items: center; gap: .12rem; width: 100%; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
 .lr { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-top: .05rem; } .lt { display: flex; flex-direction: column; min-width: 0; } .lr .mp { margin: 0; align-self: flex-end; }
