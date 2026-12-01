@@ -24,7 +24,7 @@ for (const f of ["assets/js/build-data.js", "assets/js/find5.js"]) vm.runInConte
 
 const F = win.WLFind, MODELS = ["amaroo", "hornet", "solara", "xtr"];
 const opts = {
-  type: ["couples", "family"], people: ["1", "2", "3", "4", "5"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
+  type: ["couples", "family"], people: ["3", "4", "5"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
   nights: ["n0", "n1", "n2", "n3"], off: ["yes", "maybe", "no"], style: ["luxury", "offroad", "essentials"],
 };
 let n = 0, bad = [];
@@ -43,6 +43,10 @@ const keys = Object.keys(opts);
 })(0, {});
 // the answers must steer the result
 const base = { type: "couples", people: "2", build: "any", nights: "n1" };
+// a couples layout skips the people step, so a stale people answer must not change the result
+F.set({ ...base, terr: "mixed", off: "maybe", style: "luxury" }); const c0 = JSON.stringify(F.match());
+F.set({ ...base, terr: "mixed", off: "maybe", style: "luxury", people: "5" });
+if (JSON.stringify(F.match()) !== c0) bad.push("couples result changed with a stale people answer");
 F.set({ ...base, terr: "rugged", off: "yes", style: "offroad" });
 if (F.match().k !== "xtr") bad.push("rugged + off grid + full offroading should match xtr, got " + F.match().k);
 F.set({ ...base, terr: "easy", off: "no", style: "essentials" });

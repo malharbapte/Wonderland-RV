@@ -18,7 +18,7 @@
   var STYLE = { luxury: { solara: 2.5, xtr: 1 }, offroad: { xtr: 2, hornet: 1.5 }, essentials: { amaroo: 2 } };
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
-    { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["1", "Just me"], ["2", "2 people"], ["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },
+    { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },   /* family layouts only: a couples layout skips this step */
     { id: "nights", kind: "nights", q: "How many nights a year will you be away?", sub: "Add up all your trips.", stops: NIGHTS },
     { id: "off", kind: "choice", flip: true, q: "Will you mostly stay in free camps and national parks, not caravan parks?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
     { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
@@ -63,7 +63,7 @@
   function lenOf(code) { var m = String(code).match(/^(\d\d)(\d\d)/); return m ? (m[2] === "00" ? m[1] + "′" : m[1] + "′" + m[2] + "″") : ""; }
   /* size comes from the people count; the longest nights stop moves it up one band */
   function sz() {
-    var b = { "1": 0, "2": 0, "3": 1, "4": 2, "5": 2 }[S.people]; if (b === undefined) b = 1;
+    var b = { "2": 0, "3": 1, "4": 2, "5": 2 }[S.type === "couples" ? "2" : S.people]; if (b === undefined) b = 1;
     if (S.nights === NIGHTS[NIGHTS.length - 1][0] && b < 2) b++;
     return ["compact", "mid", "spacious"][b];
   }
@@ -104,6 +104,7 @@
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   var STEPS = QID.concat(["details", "match"]);
   function answered(id) {
+    if (id === "people" && S.type === "couples") return true;
     if (id === "tow") return S.tow !== undefined;
     if (id === "details") return !!S.lead; if (id === "match") return !!(S.lead && S.seen);
     return S[id] !== undefined;
@@ -122,8 +123,8 @@
   var PANE = { "build:comp": "Composite", "build:alu": "Aluminium frame", "build:any": "You choose", "terr:easy": "Near towns", "terr:mixed": "Away from towns", "terr:rugged": "Remote", "off:yes": "Free camps", "off:maybe": "A bit of both", "off:no": "Caravan parks", "when:m6": "Within 6 months", "when:m12": "6–12 months", "when:m18": "12–18 months", "have:none": "First caravan", "have:yes": "Has one", "have:trade": "Trade-in", "next:see": "See one", "next:price": "Firm pricing", "next:info": "Send info" };
   function pane(activeId) {
     /* a spec sheet: grey labels, ink answers, dotted leaders. Orange is only progress and the question you are on. */
-    var gate = activeId === "details" || activeId === "match", n = QID.indexOf(activeId);
-    return '<div class="pcol"><aside class="pane"><div class="phead"><h2>Your choices</h2></div><ol class="rows">' + QID.map(function (id, i) {
+    var gate = activeId === "details" || activeId === "match", ids = QID.filter(function (id) { return !(id === "people" && S.type === "couples"); }), n = ids.indexOf(activeId);
+    return '<div class="pcol"><aside class="pane"><div class="phead"><h2>Your choices</h2></div><ol class="rows">' + ids.map(function (id, i) {
       var ok = answered(id) && (gate || i < n), a = ok ? ansText(id) : "";
       return '<li class="row' + (i === n && !gate ? " n" : ok ? " d" : "") + '"' + (ok && !gate ? ' data-go="' + id + '" tabindex="0" role="button" title="Change this answer"' : "") + '><span class="lb">' + SHORT[id] + '</span><b class="an">' + (a ? esc(a) : "") + "</b></li>";
     }).join("") + "</ol>" + (gate ? '<div class="lockline">' + LOCK + (activeId === "details" ? "Unlocks when the chat is finished" : "Unlocked") + "</div>" : "") + "</aside>" + (gate ? "" : '<p class="pnote">Changed your mind? Click any of your choices to update it.</p>') + "</div>";
@@ -257,6 +258,7 @@
   }
   function go(id, push) {
     var i = STEPS.indexOf(id); if (i < 0) i = 0; if (i > reach()) i = reach();
+    if (STEPS[i] === "people" && S.type === "couples") i += i > cur ? 1 : -1;   /* couples skip the people step, in both directions */
     clearTimeout(busy); clearTimeout(chatTimer); cur = i;
     if (push !== false && location.hash !== "#" + STEPS[i]) history.pushState(null, "", "#" + STEPS[i]);
     render();
