@@ -6,6 +6,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var bind = function (s) { return s.replace(/ (\S+)$/, "&nbsp;$1"); };   /* the last two words wrap together: no single word on a line */
   var money = function (n) { return "$" + Math.round(n).toLocaleString("en-AU"); };
   var PLANS = window.WL_PLANS, INFO = window.WL_BED_INFO;
   var ARROW = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>', CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -20,14 +21,14 @@
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
     { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },   /* family layouts only: a couples layout skips this step */
     { id: "nights", kind: "nights", q: "How many nights a year will you be away?", sub: "Add up all your trips.", stops: NIGHTS },
-    { id: "off", kind: "choice", flip: true, q: "Will you mostly stay in free camps and national parks, not caravan parks?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
+    { id: "off", kind: "choice", flip: true, q: "Will you mostly camp off grid?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
     { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
     { id: "style", kind: "choice", q: "What do you prefer in a caravan?", opts: [["luxury", "Luxury & Comfort"], ["offroad", "Full Offroading"], ["essentials", "Essentials"]] },
-    { id: "build", kind: "choice", flip: true, q: "What would you like from the way your caravan is built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
+    { id: "build", kind: "choice", flip: true, q: "How would you like your caravan built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
     { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
-    { id: "next", kind: "choice", q: "What’s the next step you’d like?", opts: [["see", "See one in the flesh", 1], ["price", "Get firm pricing and information"], ["info", "Just send me info"]], last: true }
+    { id: "next", kind: "choice", q: "What’s the next step you’d like?", right: true, opts: [["see", "See one in the flesh", 1, "Factory tour"], ["price", "Get firm pricing and information", 0, "Enquiry + brochure download"], ["info", "Just send me info", 0, "Standard: details and info by email"]], last: true }
   ];
   var QID = Q.map(function (q) { return q.id; });
   var SHORT = { type: "Type", build: "Construction", people: "Travelling", terr: "From towns", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
@@ -137,7 +138,7 @@
       var cnt = q.opts.length;
       return '<div class="tabs' + (q.cols ? " c" + q.cols : cnt === 3 && !q.big ? " stack" : "") + '" id="opts" role="radiogroup">' + q.opts.map(function (o, i) {
         var on = S[q.id] === o[0], wide = !q.big && cnt % 2 === 1 && i === cnt - 1 && cnt > 3;
-        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.flip ? " flip" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '">' + (q.flip && o[3] ? "<span>" + o[3] + "</span><small class=\"side\">" + o[1] + "</small>" : "<span>" + o[1] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span>") + "</button>";
+        return '<button class="tab' + (on ? " on" : "") + (wide ? " wide" : "") + (q.flip || q.right ? " flip" : "") + (q.big ? (i === 0 ? " big" : " sm") : "") + (o[2] ? " rec" : "") + '" type="button" data-k="' + o[0] + '" aria-pressed="' + on + '">' + (q.right && o[3] ? "<span>" + o[1] + "</span><small class=\"side\">" + o[3] + "</small>" : q.flip && o[3] ? "<span>" + o[3] + "</span><small class=\"side\">" + o[1] + "</small>" : "<span>" + o[1] + (o[3] ? "<small>" + o[3] + "</small>" : "") + "</span>") + "</button>";
       }).join("") + "</div>" + (q.opts.some(function (o) { return o[2]; }) ? '<p class="legend"><i></i>Our suggestion</p>' : "");
     }
     if (q.kind === "text") return '<input class="txt" id="tow" type="text" maxlength="120" placeholder="' + q.ph + '" value="' + esc(S.tow || "") + '" autocomplete="off"><br><button class="lnk skip" type="button" data-act="skip">Skip this question</button>';
@@ -159,7 +160,7 @@
     return "";
   }
   function question(q) {
-    return '<div class="cols q"><section class="qcol"><h1 class="q">' + q.q + "</h1>" + (q.sub ? '<p class="qsub">' + q.sub + "</p>" : "") + '<div class="body">' + body(q) + "</div></section>" + pane(q.id) + "</div>";
+    return '<div class="cols q"><section class="qcol"><h1 class="q">' + bind(q.q) + "</h1>" + (q.sub ? '<p class="qsub">' + q.sub + "</p>" : "") + '<div class="body">' + body(q) + "</div></section>" + pane(q.id) + "</div>";
   }
 
   /* ------------------------------------------------------------------ the details chat */

@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 .main .wrap { height: 100%; }
 .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); height: 100%; }
 .qcol { min-height: 0; padding-right: .5rem; display: flex; flex-direction: column; }
-h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; max-width: 9.6rem; }
+h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; max-width: 9.6rem; text-wrap: balance; }
 .qsub { margin-top: .12rem; font-size: var(--t-sub); line-height: 1.25; color: var(--g1); max-width: 9.6rem; }
 .body { margin-top: .36rem; min-height: 0; }
 
