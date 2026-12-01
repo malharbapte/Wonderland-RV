@@ -28,7 +28,7 @@
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
     { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
-    { id: "next", kind: "choice", q: "What’s the next step you’d like?", right: true, opts: [["see", "See one in the flesh", 1, "Factory tour"], ["price", "Get firm pricing and information", 0, "Enquiry + brochure download"], ["info", "Just send me info", 0, "Standard: details and info by email"]], last: true }
+    { id: "next", kind: "choice", q: "What’s the next step you’d like?", right: true, opts: [["see", "See one in the flesh", 1, "Factory tour"], ["price", "Get firm pricing and information", 0, "Enquiry + brochure download"], ["info", "Just send me info", 0, "Details & info by email"]], last: true }
   ];
   var QID = Q.map(function (q) { return q.id; });
   var SHORT = { type: "Type", build: "Construction", people: "Travelling", terr: "From towns", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
