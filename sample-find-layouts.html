@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Layout cards, three directions — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=47">
+<link rel="stylesheet" href="assets/css/find-lay.css?v=2">
+</head>
+<body class="revealed">
+<header class="top"><div class="wrap">
+  <a class="top-logo" href="home.html" aria-label="Wonderland RV, home"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a>
+  <span class="top-title">Layout cards</span>
+  <div class="sw" id="sw"></div>
+</div></header>
+<main class="main"><div class="wrap" id="view"></div></main>
+<script>
+(function () {
+  var tag = '<img src="assets/img/price-tag.png" alt="">';
+  var L = [["1806Q-M-L", "Queen", "Bedside tables, both sides", "$151,176"], ["1806Q1-M-L", "Queen", "Chest road side, table door side", "$153,621"], ["1806K-M-L", "King", "Bedside table, door side", "$155,860"]];
+  var plan = function (c) { return '<img src="assets/img/build/plans/' + c + '.webp" alt="Floorplan ' + c + '">'; };
+  var price = function (p) { return '<span class="mp">' + tag + "<b>" + p + "</b></span>"; };
+  function A(l) { return '<div class="lcA"><span class="p">' + plan(l[0]) + '</span><div class="t"><b class="mn">18′06″</b><span class="mt">' + l[0] + " · " + l[1] + '</span><span class="ms">' + l[2] + "</span>" + price(l[3]) + "</div></div>"; }
+  function B(l) { return '<div class="lcB"><span class="p">' + plan(l[0]) + '</span><div class="r"><div class="t"><b class="mn">18′06″</b><span class="mt">' + l[0] + " · " + l[1] + '</span><span class="ms">' + l[2] + "</span></div>" + price(l[3]) + "</div></div>"; }
+  var spec = function (v, s) { return "<div><b>" + v + "</b><span>" + s + "</span></div>"; };
+  var hero = '<div class="hero"><div class="vl"><div class="pic"><img class="van" src="assets/img/home/range/hornet-side.webp?v=11" alt="Hornet"></div><div class="dg">' + spec("800W", "Solar") + spec("400AH", "Lithium") + spec("2600W", "Inverter") + spec("200L", "Fresh Water") + '</div></div>' +
+    '<div class="info"><p class="pre">Your caravan is</p><h1 class="nm">Hornet</h1><p class="tg">Rugged Offroad</p><ul class="why"><li>Rugged enough for gravel, corrugations and bush camps, week after week.</li><li>The best fit for your answers.</li><li>3 of 21 layouts suggested for your size.</li></ul><div class="price"><small>Starting from</small><div class="pr">' + tag + '<b>$151,176</b></div><em>incl. GST, for your suggested layouts</em></div><div class="cta"><a class="btn" href="#">Get firm pricing</a><button class="btn ghost" type="button">See the other models</button></div></div></div>';
+  var V = { a: ["A", "Plan beside details", "mgrid va", A, "<b>A.</b> The plan sits on the left and gets the most room, the details on the right, price bottom right. Outlined like the model cards."],
+            b: ["B", "Soft cards", "mgrid vb", B, "<b>B.</b> No outlines. Soft grey cards with the same rounded corners as the specs strip, the plan large on top, details and price on one row underneath."],
+            c: ["C", "One strip", "mgrid vc", B, "<b>C.</b> The three layouts as one strip of cells ruled by white lines, matching the specs strip above it."] };
+  function render() {
+    var k = (location.hash || "#a").slice(1); if (!V[k]) k = "a";
+    document.getElementById("sw").innerHTML = Object.keys(V).map(function (x) { return '<button type="button" data-v="' + x + '" aria-pressed="' + (x === k) + '"><b>' + V[x][0] + "</b>" + V[x][1] + "</button>"; }).join("");
+    document.getElementById("view").innerHTML = '<div class="rv">' + hero + '<div class="more"><div class="mh2"><h2>Layouts for your Hornet</h2><button class="lnk" type="button">See the other models</button></div><div class="' + V[k][2] + '">' + L.map(V[k][3]).join("") + '</div></div></div><p class="lnote">' + V[k][4] + "</p>";
+  }
+  document.addEventListener("click", function (e) { var v = e.target.closest("[data-v]"); if (v) location.hash = v.dataset.v; });
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>
