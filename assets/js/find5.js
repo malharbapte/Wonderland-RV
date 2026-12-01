@@ -221,16 +221,17 @@
     var m = match(), k = S.model && MODELS[S.model] ? S.model : m.k, M = MODELS[k], fe = M.fe, lays = m.layouts.filter(function (c) { return c.p[k]; });
     if (!lays.length) { k = m.k; M = MODELS[k]; fe = M.fe; lays = m.layouts; }
     var sc = function (c) { return c.p[k]; }, lo = Math.min.apply(null, lays.map(sc)), w = need();
-    var why = ["<b>" + LBL["terr:" + S.terr] + ".</b> " + TERR[S.terr || "mixed"].why, "<b>" + M.tag + ".</b> " + (k === m.k && m.best ? "The best fit for your answers." : "A close second for your answers, and it offers layouts in your size.")];
-    if ((w.power || 0) >= 2) why.push("<b>Time off grid.</b> " + fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter.");
-    else if ((w.water || 0) >= 2) why.push("<b>Water for long stays.</b> " + fe.water + " as standard.");
-    else why.push("<b>" + BANDN[sz()] + " " + (S.type === "family" ? "family" : "couples") + ".</b> " + lays.length + (m.n > lays.length ? " of " + m.n : "") + " layouts suggested for your size.");
+    var why = [TERR[S.terr || "mixed"].why, k === m.k && m.best ? "The best fit for your answers." : "A close second for your answers, and it offers layouts in your size."];
+    if ((w.power || 0) >= 2) why.push(fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter for time off grid.");
+    else if ((w.water || 0) >= 2) why.push(fe.water + " of fresh water as standard, for long stays.");
+    else why.push(lays.length + (m.n > lays.length ? " of " + m.n : "") + " layouts suggested for your size.");
     var KEYS = [["solar", "Solar"], ["batt", "Lithium"], ["inv", "Inverter"], ["water", "Fresh water"]];
     var num = function (s) { return String(s).match(/\d+/g).reduce(function (x, y) { return x + +y; }, 0); };
     var tag = '<img src="assets/img/price-tag.png" alt="">', chip = function (b) { return ' <span class="mb">' + b + "</span>"; };
-    var cta = S.next === "info" ? '<p class="sent"><b>Check your inbox.</b> We’ll email your match and the full specifications.</p><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
-      : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing</a><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
-      : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh</a><a class="btn ghost" href="contact.html">Talk to us</a>';
+    var exp = '<button class="btn ghost" type="button" data-act="' + (S.lays ? "models" : "lays") + '">' + (S.lays ? "See the other models" : "Explore layouts") + "</button>";
+    var cta = (S.next === "info" ? '<p class="sent"><b>Check your inbox.</b> We’ll email your match and the full specifications.</p>'
+      : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing</a>'
+      : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh</a>') + exp;
     var pl = plansFor(S.type, sz()), others = PREF.filter(function (o) { return o !== k && Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
     var more;
     if (S.lays) {
@@ -252,7 +253,7 @@
     }
     var spec = function (v, l) { return "<div><b>" + v + "</b><span>" + l + "</span></div>"; };
     return '<div class="rv"><div class="hero"><div class="pic"><img class="van" src="assets/img/build/model-' + k + '.webp" alt="' + M.nm + '">' +
-      '<div class="det"><div class="dh"><span>Caravan Details</span>' + (S.lays ? "" : '<button class="lnk" type="button" data-act="lays">Explore layouts</button>') + '</div><div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div></div>" +
+      '<div class="det"><div class="dh"><span>Caravan Details</span></div><div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div></div>" +
       '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
       '<div class="price"><small>Starting from</small><div class="pr">' + tag + "<b>" + money(lo) + "</b></div><em>incl. GST, for your suggested layouts</em></div><div class=\"cta\">" + cta + "</div></div></div>" +
       '<div class="more">' + more + "</div></div>";

@@ -170,9 +170,9 @@ body.revealed .main { padding: .32rem 0 .72rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 2.07fr) minmax(0, 1fr); column-gap: .31rem; min-height: 0; }
 .pic { position: relative; background: var(--g4); min-height: 0; display: grid; place-items: center; padding: .2rem .3rem .95rem; overflow: hidden; }
 .pic .van { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 .12rem .12rem rgba(29, 29, 27, .35)); animation: drive 1.1s var(--ease) both .1s; } @keyframes drive { from { transform: translateX(-.5rem); opacity: 0; } to { transform: none; opacity: 1; } }
-.det { position: absolute; right: .14rem; bottom: .17rem; width: 5.21rem; background: var(--ink); color: #fff; padding: .1rem .12rem; }
+.det { position: absolute; left: .14rem; bottom: .17rem; width: 5.21rem; background: var(--ink); color: #fff; padding: .1rem .12rem; }
 .det .dh { display: flex; justify-content: space-between; align-items: baseline; color: var(--g3); font-size: var(--t-cap); } .det .lnk { color: #fff; font-size: var(--t-cap); }
-.dg { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: .06rem; } .dg b { display: block; font: 900 var(--t-annb)/1.1 var(--aviano); } .dg span { color: var(--g3); font-size: var(--t-cap); }
+.dg { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: .06rem; text-align: center; } .dg b { display: block; font: 900 var(--t-annb)/1.1 var(--aviano); } .dg span { color: var(--g3); font-size: var(--t-cap); }
 .info { display: flex; flex-direction: column; min-height: 0; }
 .pre { font-size: var(--t-annb); line-height: 1.2; } .info .nm { margin-top: .02rem; font: 900 var(--t-heading)/1 var(--aviano); text-transform: uppercase; } .info .tg { margin-top: .08rem; font-size: var(--t-sub); line-height: 1.2; }
 .info .mb { display: inline-block; margin-left: .12rem; padding: .02rem .1rem; border: 1px solid var(--o); border-radius: .02rem; font: 700 var(--t-cap)/1.5 var(--gordita); vertical-align: middle; }
