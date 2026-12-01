@@ -6,7 +6,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var bind = function (s) { return s.replace(/ (\S+)$/, "&nbsp;$1"); };   /* the last two words wrap together: no single word on a line */
+  var bind = function (s) { return s.replace(/(\w+-\w+)/g, '<span class="nw">$1</span>').replace(/ (\S+)$/, "&nbsp;$1"); };   /* the last two words wrap together: no single word on a line */
   var money = function (n) { return "$" + Math.round(n).toLocaleString("en-AU"); };
   var PLANS = window.WL_PLANS, INFO = window.WL_BED_INFO;
   var ARROW = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>', CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -247,13 +247,13 @@
         var isGain = d > 0, main = isGain ? gain : lose, rest = isGain ? lose : gain;
         if (!main.length && rest.length) { main = rest; rest = []; isGain = !isGain; }
         var head = (d > 0 ? "+ " : "− ") + money(Math.abs(d)) + ", but you <em>" + (isGain ? "Gain" : "Lose") + "</em> :";
-        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="ms">' + SUM[o] + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
-          (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ") + "</span>" : "") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + "</b></span></button>";
+        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="ms">' + bind(SUM[o]) + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
+          (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ").replace(/ (\S+)$/, "&nbsp;$1") + "</span>" : "") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + "</b></span></button>";
       }).join("") + "</div>";
     }
     var spec = function (v, l) { return "<div><b>" + v + "</b><span>" + l + "</span></div>"; };
     return '<div class="rv"><div class="hero"><div class="pic"><img class="van" src="assets/img/home/range/' + k + '-side.webp?v=11" alt="' + M.nm + '">' +
-      '<div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div>" +    '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
+      '<div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div>" +    '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + bind(x) + "</li>"; }).join("") + "</ul>" +
       '<div class="price"><small>Starting from</small><div class="pr">' + tag + "<b>" + money(lo) + "</b></div><em>incl. GST, for your suggested layouts</em></div><div class=\"cta\">" + cta + "</div></div></div>" +
       '<div class="more">' + more + "</div></div>";
   }

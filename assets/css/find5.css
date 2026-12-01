@@ -189,3 +189,6 @@ body.revealed .main { padding: .32rem 0 .72rem; }
 .mg { list-style: none; margin-top: .03rem; color: var(--g1); font-size: var(--t-cap); line-height: 1.4; } .mg li b { color: var(--ink); } .ma { display: block; margin-top: .03rem; color: var(--g2); font-size: var(--t-cap); line-height: 1.3; }
 .mp { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: .08rem; } .mp img { width: .29rem; height: .29rem; } .mp b { font: 900 var(--t-sub)/1 var(--aviano); }
 .lp { flex: none; width: 100%; height: 1.5rem; margin-bottom: .06rem; background: #fff; overflow: hidden; } .lp img { width: 100%; height: 100%; object-fit: contain; }
+
+
+.nw { white-space: nowrap; }   /* a hyphenated word never splits across two lines */

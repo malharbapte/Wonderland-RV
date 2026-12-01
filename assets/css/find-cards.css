@@ -1,0 +1,17 @@
+/* Model card spec lines at different sizes. Uses the quiz's tokens (find5.css). */
+body.cs .main { padding: .32rem 0 .3rem; }
+.sw { margin-left: auto; display: flex; gap: .1rem; }
+.sw button { padding: .08rem .2rem; border: 1px solid #55554f; color: #fff; font: 700 var(--t-annb)/1 var(--gordita); border-radius: .02rem; transition: background .3s, border-color .3s; }
+.sw button b { font: 900 var(--t-annb)/1 var(--aviano); margin-right: .08rem; color: var(--o); } .sw button:hover { border-color: #fff; }
+.sw button[aria-pressed="true"] { background: var(--o); border-color: var(--o); } .sw button[aria-pressed="true"] b { color: #fff; }
+.cnote { margin-top: .3rem; max-width: 12rem; color: var(--g1); font-size: var(--t-annb); line-height: 1.35; } .cnote b { color: var(--ink); }
+.sz1 .mg, .sz1 .ma { font-size: var(--t-annb); } .sz1 .md { font-size: var(--t-annt); }
+.sz2 .mg, .sz2 .ma { font-size: var(--t-annt); } .sz2 .md { font-size: var(--t-body); }
+.sz3 .mg, .sz3 .ma { font-size: var(--t-body); } .sz3 .md { font-size: var(--t-btn); }
+
+/* spacing at the larger sizes: tighter line height, steady gaps, still easy to read */
+.sz1 .mg, .sz2 .mg, .sz3 .mg, .sz1 .ma, .sz2 .ma, .sz3 .ma { line-height: 1.3; }
+.sz1 .mg, .sz2 .mg, .sz3 .mg { margin-top: .05rem; } .sz1 .ma, .sz2 .ma, .sz3 .ma { margin-top: .06rem; }
+.sz1 .md, .sz2 .md, .sz3 .md { margin-top: .12rem; line-height: 1.15; }
+.sz1 .mc, .sz2 .mc, .sz3 .mc { padding: .15rem .2rem .13rem; }
+.sz1 .ms, .sz2 .ms, .sz3 .ms { margin-top: .04rem; line-height: 1.3; }
