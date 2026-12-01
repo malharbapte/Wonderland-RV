@@ -165,8 +165,8 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .progline i { display: block; height: 100%; width: 0; background: var(--o); transition: width 1.2s cubic-bezier(.22, 1, .36, 1); }
 
 /* reveal: the supplied layout (1920 x 1028 design, drawn in rem). Hero: picture with a details strip, then the model, price and buttons. Below: the other models, or the layouts. */
-body.revealed .main { padding: 1.2rem 0 .6rem; }   /* room above the van */
-.rv { height: 100%; display: grid; grid-template-rows: 5.9rem auto; row-gap: .9rem; }   /* the van is the subject: space around it, and low, short cards that do not compete with it */
+body.revealed .main { padding: 1.3rem 0 .6rem; }   /* room above the van */
+.rv { height: 100%; display: grid; grid-template-rows: 5.9rem auto; row-gap: .3rem; }   /* the van is the subject: space around it. The cards sit in the bottom third of the screen (from 8.27rem of 12.4rem down) */
 .hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .23rem; min-height: 0; } .hero .vl { grid-column: span 2; }   /* the same thirds as the cards: picture and specs take two, the model takes one */
 .vl { display: flex; flex-direction: column; min-height: 0; }
 .pic { flex: 1; min-height: 0; display: grid; place-items: center; }   /* no ground: the van and its own shadow sit on the page, as on the homepage */
@@ -182,7 +182,7 @@ body.revealed .main { padding: 1.2rem 0 .6rem; }   /* room above the van */
 .cta { display: grid; gap: .1rem; margin-top: .4rem; } .cta .btn { width: 100%; height: .56rem; padding: 0 .1rem; font-size: var(--t-annb); text-transform: none; } .sent { background: var(--g5); border-left: 3px solid var(--o); padding: .1rem .16rem; color: var(--g1); font-size: var(--t-annb); line-height: 1.3; } .sent b { color: var(--ink); }
 .more { min-height: 0; }
 .mh2 { display: flex; justify-content: space-between; align-items: baseline; } .mh2 h2 { font: 900 var(--t-sub)/1.1 var(--aviano); color: var(--o); }
-.mgrid { margin-top: .18rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .23rem; height: 2.3rem; }
+.mgrid { margin-top: .18rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .23rem; height: 2.65rem; }
 .mc, .lc { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; height: 100%; min-height: 0; padding: .14rem .2rem .12rem; border: 1px solid var(--ink); border-radius: .05rem; background: #fff; overflow: hidden; transition: border-color .3s var(--ease), transform .3s var(--ease); }
 .mc:hover { border-color: var(--o); transform: translateY(-2px); }
 .mh { display: flex; align-items: center; gap: .12rem; width: 100%; } .mh .mp { margin: 0 0 0 auto; align-self: center; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
