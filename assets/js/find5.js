@@ -230,8 +230,8 @@
     var tag = '<img src="assets/img/price-tag.png" alt="">', chip = function (b) { return ' <span class="mb">' + b + "</span>"; };
     var exp = '<button class="btn ghost" type="button" data-act="' + (S.lays ? "models" : "lays") + '">' + (S.lays ? "See the other models" : "Explore layouts") + "</button>";
     var cta = (S.next === "info" ? '<p class="sent"><b>Check your inbox.</b> We’ll email your match and the full specifications.</p>'
-      : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing</a>'
-      : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh</a>') + exp;
+      : S.next === "price" ? '<a class="btn" href="compact.html">Get firm pricing</a>'
+      : '<a class="btn" href="compact.html">See one in the flesh</a>') + exp;
     var pl = plansFor(S.type, sz()), others = PREF.filter(function (o) { return o !== k && Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
     var more;
     if (S.lays) {
