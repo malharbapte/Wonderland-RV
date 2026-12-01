@@ -221,7 +221,7 @@
     var m = match(), k = S.model && MODELS[S.model] ? S.model : m.k, M = MODELS[k], fe = M.fe, lays = m.layouts.filter(function (c) { return c.p[k]; });
     if (!lays.length) { k = m.k; M = MODELS[k]; fe = M.fe; lays = m.layouts; }
     var sc = function (c) { return c.p[k]; }, lo = Math.min.apply(null, lays.map(sc)), w = need();
-    var why = [TERR[S.terr || "mixed"].why, k === m.k && m.best ? "The best fit for your answers." : "A close second for your answers, and it offers layouts in your size."];
+    var why = [SUM[k], k === m.k && m.best ? "The best fit for your answers." : "A close second for your answers, and it offers layouts in your size."];
     if ((w.power || 0) >= 2) why.push(fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter for time off grid.");
     else if ((w.water || 0) >= 2) why.push(fe.water + " of fresh water as standard, for long stays.");
     else why.push(lays.length + (m.n > lays.length ? " of " + m.n : "") + " layouts suggested for your size.");
