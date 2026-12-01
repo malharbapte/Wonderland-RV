@@ -25,7 +25,7 @@ for (const f of ["assets/js/build-data.js", "assets/js/find5.js"]) vm.runInConte
 const F = win.WLFind, MODELS = ["amaroo", "hornet", "solara", "xtr"];
 const opts = {
   type: ["couples", "family"], people: ["1", "2", "3", "4", "5"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
-  budget: ["b0", "b1", "b2", "b3", "skip", undefined], nights: ["n0", "n1", "n2", "n3"], off: ["yes", "maybe", "no"], style: ["luxury", "offroad", "essentials"],
+  nights: ["n0", "n1", "n2", "n3"], off: ["yes", "maybe", "no"], style: ["luxury", "offroad", "essentials"],
 };
 let n = 0, bad = [];
 const fail = (a, why) => bad.push(why + " " + JSON.stringify(a));
@@ -42,7 +42,7 @@ const keys = Object.keys(opts);
   for (const v of opts[keys[i]]) walk(i + 1, Object.assign({}, a, { [keys[i]]: v }));
 })(0, {});
 // the answers must steer the result
-const base = { type: "couples", people: "2", build: "any", budget: "skip", nights: "n1" };
+const base = { type: "couples", people: "2", build: "any", nights: "n1" };
 F.set({ ...base, terr: "rugged", off: "yes", style: "offroad" });
 if (F.match().k !== "xtr") bad.push("rugged + off grid + full offroading should match xtr, got " + F.match().k);
 F.set({ ...base, terr: "easy", off: "no", style: "essentials" });

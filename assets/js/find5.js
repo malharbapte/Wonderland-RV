@@ -1,5 +1,5 @@
 /* Find your Caravan (desktop), sample 2: a static one-screen interface.
-   Titanium's ten questions, adapted. Size, budget and "what matters" are sliders. The details gate is a chat. The caravan is revealed after the chat, with layouts.
+   Titanium's ten questions, adapted. Nights away is a slider. There is no budget question: the price shows on the reveal, with a lower-cost option. The details gate is a chat. The caravan is revealed after the chat, with layouts.
    Data comes from build-data.js (the live configurator, read 2026-10-12). The model is matched from the answers, among models that offer layouts in the chosen type and size. */
 (function () {
   if (window.innerWidth < 901) return;
@@ -12,36 +12,34 @@
   var LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 
   /* ------------------------------------------------------------------ the ten questions */
-  var BUDGETS = [["b0", "$100,000 – $120,000", 120000], ["b1", "$120,000 – $140,000", 140000], ["b2", "$140,000 – $180,000", 180000], ["b3", "$180,000 +", Infinity]];
-  var BSHORT = ["$100–120k", "$120–140k", "$140–180k", "$180k +"];
-  /* nights away a year: the stop scale, like the budget. The last stop also moves the size up a band (long stays want room). */
+  /* nights away a year: a stop scale. The last stop also moves the size up a band (long stays want room). */
   var NIGHTS = [["n0", "Under 14 nights a year", "Under 14"], ["n1", "14–42 nights a year", "14–42"], ["n2", "43–90 nights a year", "43–90"], ["n3", "90+ nights a year", "90+"]];
   /* how the style answer leans the model. Luxury leans Solara then XTR: to be confirmed with the product team. */
   var STYLE = { luxury: { solara: 2.5, xtr: 1 }, offroad: { xtr: 2, hornet: 1.5 }, essentials: { amaroo: 2 } };
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
-    { id: "build", kind: "choice", flip: true, q: "What would you like from the way your caravan is built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
     { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["1", "Just me"], ["2", "2 people"], ["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },
-    { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
-    { id: "budget", kind: "budget", q: "What is your budget?", sub: "A guide only. Every build is priced to spec.", stops: BUDGETS.map(function (b, i) { return [b[0], b[1], BSHORT[i]]; }), skip: true },
     { id: "nights", kind: "nights", q: "How many nights a year will you be away?", sub: "Add up all your trips.", stops: NIGHTS },
     { id: "off", kind: "choice", flip: true, q: "Will you mostly stay in free camps and national parks, not caravan parks?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
+    { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
     { id: "style", kind: "choice", q: "What do you prefer in a caravan?", opts: [["luxury", "Luxury & Comfort"], ["offroad", "Full Offroading"], ["essentials", "Essentials"]] },
-    { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
+    { id: "build", kind: "choice", flip: true, q: "What would you like from the way your caravan is built?", sub: "Not sure? That’s fine, we’ll pick for you.", opts: [["comp", "Better insulated, with no timber to rot", 1, "Composite build"], ["alu", "A traditional, proven build", 0, "Aluminium frame"], ["any", "I’m not sure, you choose for me"]] },
     { id: "tow", kind: "text", q: "What is your tow vehicle?", ph: "e.g. Toyota LandCruiser 300" },
     { id: "have", kind: "choice", q: "Do you have a caravan already?", opts: [["none", "No, this is my first"], ["yes", "Yes"], ["trade", "Yes, with one to trade"]] },
+    { id: "when", kind: "choice", big: true, q: "When would you like to build your caravan?", opts: [["asap", "As soon as possible"], ["m6", "Within the next 6 months"], ["m12", "6–12 months"], ["m18", "12–18 months"], ["m18p", "18+ months"]] },
     { id: "next", kind: "choice", q: "What’s the next step you’d like?", opts: [["see", "See one in the flesh", 1], ["price", "Get firm pricing and information"], ["info", "Just send me info"]], last: true }
   ];
   var QID = Q.map(function (q) { return q.id; });
-  var SHORT = { type: "Type", build: "Construction", people: "Travelling", terr: "From towns", budget: "Budget", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
+  var SHORT = { type: "Type", build: "Construction", people: "Travelling", terr: "From towns", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
   var STATES = ["VIC", "NSW", "QLD", "SA", "WA", "TAS", "NT", "ACT", "Outside Australia"];
   var HEARD = ["Google", "Social media", "YouTube", "Radio", "Friend or referral", "TV", "Billboard", "Magazine", "Ambassador", "Wonderland event or show", "Other"];
   var MODELS = {
-    amaroo: { nm: "Amaroo", tag: "Classic off-road",   fe: { solar: "600W",  batt: "300Ah", inv: "2000W",  water: "200L" } },
-    hornet: { nm: "Hornet", tag: "Rugged off-road",    fe: { solar: "800W",  batt: "400Ah", inv: "2600W",  water: "200L + 90L drinking" } },
-    solara: { nm: "Solara", tag: "Composite off-road", fe: { solar: "1000W", batt: "400Ah", inv: "3000VA", water: "200L + 90L drinking" } },
-    xtr:    { nm: "XTR",    tag: "Extreme off-road",   fe: { solar: "1000W", batt: "900Ah", inv: "5000VA", water: "200L + 90L drinking" } }
+    amaroo: { nm: "Amaroo", tag: "Classic off-road",   bd: [], fe: { solar: "600W",  batt: "300Ah", inv: "2000W",  water: "200L" } },
+    hornet: { nm: "Hornet", tag: "Rugged off-road",    bd: [], fe: { solar: "800W",  batt: "400Ah", inv: "2600W",  water: "200L + 90L drinking" } },
+    solara: { nm: "Solara", tag: "Composite off-road", bd: ["Full composite"], fe: { solar: "1000W", batt: "400Ah", inv: "3000VA", water: "200L + 90L drinking" } },
+    xtr:    { nm: "XTR",    tag: "Extreme off-road",   bd: ["Flagship"], fe: { solar: "1000W", batt: "900Ah", inv: "5000VA", water: "200L + 90L drinking" } }
   };
+  var LOSS = { "Full composite": "Full composite build" };   /* what a badge means when a lower-cost model does not have it */
   var PREF = ["amaroo", "hornet", "solara", "xtr"];
   var TERR = {
     easy:   { score: { amaroo: 3, solara: 2, hornet: 1, xtr: 0 }, why: "Comfortable on sealed roads and well-made dirt, with off-road strength in reserve." },
@@ -73,9 +71,8 @@
   function need() { return { power: { yes: 3, maybe: 1.5, no: 0 }[S.off] || 0, water: Math.max(0, NIGHTS.map(function (n) { return n[0]; }).indexOf(S.nights)) }; }
   function minPrice(k, size) { var pl = plansFor(S.type, size || sz()), lo = Infinity; Object.keys(pl).forEach(function (c) { if (pl[c].p[k]) lo = Math.min(lo, pl[c].p[k]); }); return lo; }
   function fromAll(size) { var lo = Infinity; PREF.forEach(function (k) { lo = Math.min(lo, minPrice(k, size)); }); return lo; }
-  function budgetCap() { var b = BUDGETS.filter(function (x) { return x[0] === S.budget; })[0]; return b ? b[2] : null; }
   function score() {
-    var sc = {}, t = TERR[S.terr || "mixed"].score, w = need(), cap = budgetCap();
+    var sc = {}, t = TERR[S.terr || "mixed"].score, w = need();
     PREF.forEach(function (k) {
       var s = t[k] || 0;
       if (S.type === "couples" && k === "solara") s += 1;
@@ -83,7 +80,6 @@
       s += (w.power || 0) * { xtr: .7, hornet: .4, solara: .4, amaroo: 0 }[k];
       if (k !== "amaroo") s += (w.water || 0) * .35;
       s += (STYLE[S.style] || {})[k] || 0;
-      if (cap && cap !== Infinity && minPrice(k) > cap) s -= 4;
       sc[k] = s;
     });
     return sc;
@@ -97,8 +93,7 @@
       list.sort(function (a, b) { return a.p[r[i].k] - b.p[r[i].k] || a.code.localeCompare(b.code, undefined, { numeric: true }); });
       var seen = {}, pick = [];
       list.forEach(function (p) { var key = S.type === "family" ? p.bunks : p.bed; if (!seen[key] && pick.length < 3) { seen[key] = 1; pick.push(p); } });
-      var cap = budgetCap(), inBudget = !cap || cap === Infinity || list[0].p[r[i].k] <= cap;
-      return { k: r[i].k, best: i === 0, layouts: pick, n: list.length, inBudget: inBudget, others: r.filter(function (x, j) { return j !== i; }).map(function (x) { return x.k; }) };
+      return { k: r[i].k, best: i === 0, layouts: pick, n: list.length, others: r.filter(function (x, j) { return j !== i; }).map(function (x) { return x.k; }) };
     }
     return null;
   }
@@ -115,12 +110,11 @@
   }
   function reach() { for (var i = 0; i < STEPS.length; i++) if (!answered(STEPS[i]) && STEPS[i] !== "match") return i; return STEPS.length - 1; }
   var cur = 0, busy = null, chatTimer = null;
-  var clearLater = function () { delete S.lead; delete S.seen; delete S.model; S.chat = null; };
+  var clearLater = function () { delete S.lead; delete S.seen; delete S.model; delete S.lays; S.chat = null; };
 
   /* ------------------------------------------------------------------ the journey pane */
   function ansText(id) {
     if (!answered(id)) return "";
-    if (id === "budget") return S.budget === "skip" ? "Not sure yet" : BUDGETS.filter(function (b) { return b[0] === S.budget; })[0][1];
     if (id === "nights") return NIGHTS.filter(function (n) { return n[0] === S.nights; })[0][2] + " nights";
     if (id === "tow") return S.tow || "Skipped";
     return PANE[id + ":" + S[id]] || LBL[id + ":" + S[id]];
@@ -154,12 +148,12 @@
         '<div class="sp ca' + (touched ? "" : " untouched") + '" id="road" style="--v:' + v / 100 + ';--s:' + (.78 + v / 100 * .5) + '" aria-label="Caravan length" aria-valuetext="' + ftLabel(ft) + '"><div class="road"><i class="trav"></i><span class="van">' + VAN + '</span></div>' + ticks + '</div>' +
         '<div class="lbls">' + z(0, 5, "Compact", "17′09″ – 20′") + z(6, 9, "Mid-size", "20′06″ – 22′") + z(10, NSTOP - 1, "Spacious", "22′06″ – 23′11″") + "</div>";
     }
-    if (q.kind === "budget" || q.kind === "nights") {   /* a stop scale: stops are [key, long label, short label] */
+    if (q.kind === "nights") {   /* a stop scale: stops are [key, long label, short label] */
       var st = q.stops, bi = st.map(function (b) { return b[0]; }).indexOf(S[q.id]), top = st.length - 1;
-      return '<div class="read"><b id="rd">' + (bi > -1 ? st[bi][1] : S[q.id] === "skip" ? "Not sure yet" : "—") + '</b><span id="rd2">' + (bi > -1 || S[q.id] === "skip" ? "" : "Pick a range") + '</span></div>' +
+      return '<div class="read"><b id="rd">' + (bi > -1 ? st[bi][1] : "—") + '</b><span id="rd2">' + (bi > -1 ? "" : "Pick a range") + '</span></div>' +
         '<div class="bsc" id="bsc" role="radiogroup" aria-label="' + esc(q.q) + '" style="--f:' + (bi > -1 ? bi / top : 0) + '"><div class="bt"><i class="bf"></i></div>' + st.map(function (s2, k) {
           return '<label class="bs' + (k < bi ? " past" : "") + '" style="--p:' + k / top + '"><input type="radio" name="' + q.id + '" value="' + s2[0] + '"' + (k === bi ? " checked" : "") + '><span>' + s2[2] + "</span></label>";
-        }).join("") + '</div>' + (q.skip ? '<button class="skipbtn" type="button" data-act="notsure">Not sure yet</button>' : "");
+        }).join("") + '</div>';
     }
     return "";
   }
@@ -229,19 +223,24 @@
     if ((w.power || 0) >= 2) why.push("<b>Time off grid.</b> " + fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter.");
     else if ((w.water || 0) >= 2) why.push("<b>Water for long stays.</b> " + fe.water + " as standard.");
     else why.push("<b>" + BANDN[sz()] + " " + (S.type === "family" ? "family" : "couples") + ".</b> " + lays.length + (m.n > lays.length ? " of " + m.n : "") + " layouts suggested for your size.");
-    if (S.budget && S.budget !== "skip") { var bl = BUDGETS.filter(function (b) { return b[0] === S.budget; })[0][1]; why.push(m.inBudget ? "<b>Within your budget.</b> Prices start at " + money(lo) + ", inside your " + bl + " range." : "<b>Above your budget.</b> Prices start at " + money(lo) + ", over your " + bl + " range. Ask us about the best-value layouts."); }
     var spec = function (v, l) { return '<div class="spec"><b>' + v + "</b><span>" + l + "</span></div>"; };
     var cta = S.next === "info" ? '<p class="sent"><b>Check your inbox.</b> We’ll email your match and the full specifications.</p><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
       : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing' + ARROW + '</a><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
       : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh' + ARROW + '</a><a class="btn ghost" href="contact.html">Talk to us</a>';
+    var cheaper = PREF.filter(function (o) { return o !== k && minPrice(o) < lo; }).sort(function (a, b) { return minPrice(b) - minPrice(a); })[0], low = "";
+    if (cheaper) {
+      var C = MODELS[cheaper], gone = [["solar", "Solar"], ["batt", "Lithium"], ["inv", "Inverter"], ["water", "Fresh water"]].filter(function (x) { return C.fe[x[0]] !== fe[x[0]]; }).map(function (x) { return "<li><b>" + x[1] + "</b> " + esc(fe[x[0]]) + " → " + esc(C.fe[x[0]]) + "</li>"; });
+      M.bd.forEach(function (b) { if (C.bd.indexOf(b) < 0 && LOSS[b]) gone.push("<li>" + LOSS[b] + "</li>"); });
+      low = '<div class="lose"><small>A lower-cost option</small><div class="lh"><b>' + C.nm + "</b><span>from " + money(minPrice(cheaper)) + "</span></div><p>" + money(lo - minPrice(cheaper)) + " less. You would give up:</p><ul>" + gone.join("") + '</ul><button class="lnk" type="button" data-m="' + cheaper + '">See the ' + C.nm + "</button></div>";
+    }
     var pl = plansFor(S.type, sz()), alts = m.others.filter(function (o) { return Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
-    return '<div class="rv"><div class="stage"><div class="top2"><div><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + '</p></div><span class="badge">' + (k === m.k && m.best ? "Your best match" : "Also a great fit") + '</span></div>' +
+    return '<div class="rv"><div class="stage"><div class="top2"><div><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(function (b) { return ' <span class="mb">' + b + '</span>'; }).join('') + '</p></div><span class="badge">' + (k === m.k && m.best ? "Your best match" : "Also a great fit") + '</span></div>' +
       '<img class="van" src="assets/img/build/model-' + k + '.webp" alt="' + M.nm + '"><div class="specs">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div>" +
-      '<div class="side"><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><div class="price"><small>Starting from</small><b>' + money(lo) + '</b><em>incl. GST, for your suggested layouts</em></div>' +
-      '<div class="cta">' + cta + '</div>' + (alts.length ? '<div class="alts">Also consider ' + alts.map(function (a) { return '<button type="button" data-m="' + a + '">' + MODELS[a].nm + "</button>"; }).join("") + ' <button type="button" data-act="again">Start again</button></div>' : '<div class="alts"><button type="button" data-act="again">Start again</button></div>') + "</div>" +
-      '<div class="lays">' + lays.map(function (p) {
+      '<div class="side"><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><div class="price"><small>Starting from</small><b>' + money(lo) + '</b><em>incl. GST</em></div>' + low +
+      '<div class="cta">' + (S.lays ? "" : '<button class="btn ghost" type="button" data-act="lays">Explore layouts</button>') + cta + '</div>' + (alts.length ? '<div class="alts">Also consider ' + alts.map(function (a) { return '<button type="button" data-m="' + a + '">' + MODELS[a].nm + "</button>"; }).join("") + ' <button type="button" data-act="again">Start again</button></div>' : '<div class="alts"><button type="button" data-act="again">Start again</button></div>') + "</div>" +
+      (S.lays ? '<div class="lays">' + lays.map(function (p) {
         return '<div class="cell"><div class="lay"><span class="pic"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><div><h3>' + lenOf(p.code) + '</h3><span class="code">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + "</span><p>" + esc(p.desc || INFO[p.bed].detail) + '</p><p class="from">From <b>' + money(sc(p)) + "</b></p></div></div></div>";
-      }).join("") + "</div></div>";
+      }).join("") + "</div>" : "") + "</div>";
   }
 
   /* ------------------------------------------------------------------ chrome and navigation */
@@ -250,9 +249,9 @@
     $("#back").classList.toggle("hide", cur === 0 || id === "match");
     var pn = QID.indexOf(id); $("#progbar").style.width = (gate ? 100 : pn / Q.length * 100) + "%";
     var kind = q && q.kind;
-    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "budget" || kind === "nights" ? "Pick a range, then press Next." : kind === "text" ? "Type it in, or skip." : "";
+    $("#hint").textContent = id === "details" ? "We only use your details to reveal your match and follow up." : kind === "size" ? "Drag the slider, then press Next." : kind === "nights" ? "Pick a range, then press Next." : kind === "text" ? "Type it in, or skip." : "";
     var nx = $("#next"); nx.classList.toggle("hide", gate);
-    nx.disabled = kind === "choice" || kind === "size" || kind === "budget" || kind === "nights" ? !answered(id) : false;
+    nx.disabled = kind === "choice" || kind === "size" || kind === "nights" ? !answered(id) : false;
     nx.innerHTML = (q && q.last ? "See my match" : "Next") + ARROW;
     document.body.classList.toggle("revealed", id === "match");
   }
@@ -283,7 +282,7 @@
         road.classList.remove("untouched"); road.style.setProperty("--v", x); road.style.setProperty("--s", .78 + x * .5); road.setAttribute("aria-valuetext", ftLabel(ft));
         $("#rd").textContent = ftLabel(ft); $("#rd2").textContent = BANDN[band]; save(); chrome();
       });
-    } else if (q.kind === "budget" || q.kind === "nights") {
+    } else if (q.kind === "nights") {
       var bsc = $("#bsc"); if (!bsc) return;
       $$("#bsc input").forEach(function (inp) {
         inp.addEventListener("change", function () {
@@ -330,9 +329,9 @@
     if (t.dataset.go) { go(t.dataset.go); return; }
     if (t.dataset.chip !== undefined) { if (S.chat && CH[S.chat.i]) chatAnswer(t.dataset.chip); return; }
     if (t.dataset.m) { S.model = t.dataset.m; save(); $("#view").innerHTML = reveal(); return; }
+    if (t.dataset.act === "lays") { S.lays = true; save(); $("#view").innerHTML = reveal(); return; }
     if (t.dataset.act === "again") { S = {}; save(); go("type"); return; }
     if (t.dataset.act === "skip") { S.tow = ""; clearLater(); save(); go(STEPS[cur + 1]); return; }
-    if (t.dataset.act === "notsure") { S.budget = "skip"; clearLater(); save(); go(STEPS[cur + 1]); return; }
     if (t.dataset.k && $("#opts") && $("#opts").contains(t)) choose(t.dataset.k);
   });
   document.addEventListener("submit", function (e) {
