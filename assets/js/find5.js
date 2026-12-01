@@ -171,11 +171,10 @@
     { k: "phone", q: function () { return "And a mobile number, in case we need to reach you?"; }, type: "tel", ph: "Mobile number", ok: function (v) { return v.replace(/[^\d]/g, "").length >= 8 ? "" : "I need at least 8 digits."; } },
     { k: "state", q: function () { return "Which state are you in?"; }, chips: STATES },
     { k: "post", q: function () { return "What’s your postcode?"; }, type: "text", ph: "Postcode", ok: function (v) { return /^\d{4}$/.test(v.trim()) || (S.chat.v.state === "Outside Australia" && v.trim()) ? "" : "Postcodes are four digits."; } },
-    { k: "heard", q: function () { return "How did you hear about Wonderland?"; }, chips: HEARD },
-    { k: "mkt", q: function () { return "Happy for us to email you updates and offers?"; }, chips: ["Yes please", "No thanks"] }
+    { k: "heard", q: function () { return "How did you hear about Wonderland?"; }, chips: HEARD }
   ];
   function details() {
-    return '<div class="cols"><section class="chatcol"><div class="chathead"><h1>We’ve found your caravan</h1><p>Chat to unlock it. It takes under a minute.</p></div><div class="thread" id="thread"></div><div class="reply" id="reply"></div></section>' + pane("details") + "</div>";
+    return '<div class="cols"><section class="chatcol"><div class="chathead"><h1>We’ve found your caravan</h1><p>Chat to unlock it. It takes under a minute.</p></div><div class="thread" id="thread"></div><div class="reply" id="reply"></div><label class="mk"><input type="checkbox" id="mkt"' + (S.mkt === false ? "" : " checked") + '> Email me updates and offers</label></section>' + pane("details") + "</div>";
   }
   function addMsg(who, text, typing) {
     var t = $("#thread"); if (!t) return null;
@@ -201,7 +200,8 @@
   }
   function chatAnswer(val) {
     var c = S.chat, step = CH[c.i];
-    c.v[step.k] = val; addMsg("me", val); c.i++; save();
+    c.v[step.k] = val; addMsg("me", val); c.i++;
+    c.v.mkt = S.mkt === false ? "No thanks" : "Yes please"; save();
     if (c.i >= CH.length) {
       $("#reply").innerHTML = ""; var m = addMsg("bot", "", true);
       chatTimer = setTimeout(function () {
@@ -336,6 +336,7 @@
     if (t.dataset.act === "skip") { S.tow = ""; clearLater(); save(); go(STEPS[cur + 1]); return; }
     if (t.dataset.k && $("#opts") && $("#opts").contains(t)) choose(t.dataset.k);
   });
+  document.addEventListener("change", function (e) { if (e.target.id === "mkt") { S.mkt = e.target.checked; save(); } });
   document.addEventListener("submit", function (e) {
     var f = e.target.closest("#sendf"); if (!f) return; e.preventDefault();
     var step = CH[S.chat.i], v = $("#cin").value, msg = step.ok ? step.ok(v) : "";

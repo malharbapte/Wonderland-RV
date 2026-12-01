@@ -35,7 +35,7 @@ img { display: block; max-width: 100%; }
 .main { flex: 1; min-height: 0; padding: .4rem 0 .3rem; }
 .main .wrap { height: 100%; }
 .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); height: 100%; }
-.qcol { min-height: 0; padding-right: .5rem; display: flex; flex-direction: column; }
+.qcol { min-height: 0; padding-right: 1rem; display: flex; flex-direction: column; }
 h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; max-width: 9.6rem; text-wrap: balance; }
 .qsub { margin-top: .12rem; font-size: var(--t-sub); line-height: 1.25; color: var(--g1); max-width: 9.6rem; }
 .body { margin-top: .36rem; min-height: 0; }
@@ -97,10 +97,10 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .row .lb { flex: none; font: 400 var(--t-annb)/1.25 var(--gordita); text-transform: uppercase; letter-spacing: .08em; } .row .an { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 700; text-align: right; }
 .row.d .lb { color: var(--g2); } .row.d { cursor: pointer; } .row.d:hover .lb { color: var(--o); }
 .row.n .lb { color: var(--o); }
-.lockline { display: flex; align-items: center; gap: .1rem; margin-top: .14rem; padding: .1rem .14rem; background: var(--ink); color: #fff; border-radius: .03rem; font-size: var(--t-annb); } .lockline svg { width: .22rem; height: .22rem; flex: none; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lockline { display: flex; align-items: center; gap: .1rem; margin-top: .14rem; padding: .2rem .16rem; background: var(--ink); color: #fff; border-radius: .03rem; font-size: var(--t-annb); } .lockline svg { width: .36rem; height: .36rem; flex: none; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the details chat */
-.chatcol { padding-right: .5rem; display: flex; flex-direction: column; min-height: 0; height: 100%; padding-top: 1.3rem; }
+.chatcol { padding-right: 1rem; display: flex; flex-direction: column; min-height: 0; height: 100%; padding-top: 1.3rem; }
 .chathead h1 { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; } .chathead p { margin-top: .1rem; color: var(--g1); font-size: var(--t-sub); line-height: 1.25; }
 .thread { flex: 1; min-height: 0; margin-top: .22rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .14rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
 .msg { display: flex; gap: .14rem; max-width: 7.6rem; animation: msg .35s var(--ease) both; } @keyframes msg { from { opacity: 0; transform: translateY(.1rem); } to { opacity: 1; transform: none; } }
@@ -188,3 +188,6 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 .lose p { margin-top: .04rem; color: var(--g1); font-size: var(--t-annb); line-height: 1.3; }
 .lose ul { list-style: none; margin-top: .03rem; display: grid; gap: .02rem; color: var(--g1); font-size: var(--t-annb); line-height: 1.3; } .lose li b { color: var(--ink); font-weight: 700; }
 .lose .lnk { margin-top: .07rem; }
+
+/* tickbox under the chat: ticked unless the visitor unticks it */
+.mk { flex: none; display: flex; align-items: center; gap: .12rem; margin-top: .14rem; color: var(--g1); font-size: var(--t-annb); cursor: pointer; } .mk input { width: .2rem; height: .2rem; accent-color: var(--o); cursor: pointer; }
