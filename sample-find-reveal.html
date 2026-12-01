@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reveal screen, three directions — Wonderland RV</title>
+<link rel="icon" href="assets/img/wonderland-rv-logo.png">
+<link rel="stylesheet" href="assets/css/find5.css?v=31">
+<link rel="stylesheet" href="assets/css/find-reveal.css?v=2">
+</head>
+<body class="rs">
+<header class="top"><div class="wrap">
+  <a class="top-logo" href="home.html" aria-label="Wonderland RV, home"><img src="assets/img/wonderland-icon-white.png" alt="Wonderland RV"></a>
+  <span class="top-title">Reveal screen</span>
+  <div class="sw" id="sw"></div>
+</div></header>
+<main class="main"><div class="wrap" id="view"></div></main>
+<script>
+(function () {
+  /* Hornet is the match; Amaroo is the lower-cost option; XTR is the step up. Family layout, spacious. Prices are the real starting prices from the configurator data. */
+  var D = {
+    hornet: { nm: "Hornet", tag: "Rugged off-road", bd: [], price: 170985, fe: { solar: "800W", batt: "400Ah", inv: "2600W", water: "200L + 90L drinking" } },
+    amaroo: { nm: "Amaroo", tag: "Classic off-road", bd: [], price: 150140, fe: { solar: "600W", batt: "300Ah", inv: "2000W", water: "200L" } },
+    xtr: { nm: "XTR", tag: "Extreme off-road", bd: ["Flagship"], price: 215120, fe: { solar: "1000W", batt: "900Ah", inv: "5000VA", water: "200L + 90L drinking" } }
+  };
+  var ORDER = ["hornet", "amaroo", "xtr"], KEYS = [["solar", "Solar"], ["batt", "Lithium"], ["inv", "Inverter"], ["water", "Fresh water"]];
+  var WHY = [["A few hours from services.", "Rugged enough for gravel, corrugations and bush camps, week after week."], ["Rugged off-road.", "The best fit for your answers."], ["Water for long stays.", "200L + 90L drinking as standard."]];
+  var ARROW = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+  var money = function (n) { return "$" + Math.round(n).toLocaleString("en-AU"); };
+  var diff = function (a, b) { return KEYS.filter(function (k) { return D[a].fe[k[0]] !== D[b].fe[k[0]]; }).map(function (k) { return "<li><b>" + k[1] + "</b> " + D[a].fe[k[0]] + " → " + D[b].fe[k[0]] + "</li>"; }).join(""); };
+  var delta = function (k) { var d = D[k].price - D.hornet.price; return money(Math.abs(d)) + (d < 0 ? " less" : " more"); };
+  var badges = function (k) { return D[k].bd.map(function (b) { return ' <span class="mb">' + b + "</span>"; }).join(""); };
+  var van = function (k) { return '<img class="van" src="assets/img/build/model-' + k + '.webp" alt="' + D[k].nm + '">'; };
+  var why = '<ul class="why">' + WHY.map(function (w) { return "<li><b>" + w[0] + "</b> " + w[1] + "</li>"; }).join("") + "</ul>";
+  var spec = function (k) { return KEYS.map(function (s) { return '<div class="spec"><b>' + D[k].fe[s[0]].split(" ")[0] + "</b><span>" + s[1] + "</span></div>"; }).join(""); };
+
+  function A() {
+    var cards = ORDER.map(function (k) {
+      var on = k === "hornet";
+      return '<button type="button" class="cc' + (on ? " on" : "") + '"><span class="t"><b>' + D[k].nm + "</b><span>from " + money(D[k].price) + "</span></span>" +
+        (on ? '<span class="dl on">Your best match</span><ul class="gv"><li>' + D.hornet.tag + "</li><li>Priced for your layouts</li></ul>"
+            : '<span class="dl dn">' + delta(k) + (k === "amaroo" ? ". You would give up:" : ". You would gain:") + '</span><ul class="gv">' + diff("hornet", k) + "</ul>") + "</button>";
+    }).join("");
+    return '<div class="rv"><div class="stage"><div class="top2"><div><h1 class="nm">Hornet</h1><p class="tg">' + D.hornet.tag + '</p></div><span class="badge">Your best match</span></div>' + van("hornet") + '<div class="specs">' + spec("hornet") + "</div></div>" +
+      '<div class="side">' + why + '<div class="price"><small>Starting from</small><b>' + money(D.hornet.price) + '</b><em>incl. GST</em></div><div class="cta"><a class="btn" href="#">Get firm pricing' + ARROW + '</a><button class="btn ghost" type="button">Explore layouts</button></div></div>' +
+      '<div class="cmp"><h3>Compare with your match</h3><div class="cards">' + cards + "</div></div></div>";
+  }
+
+  var sel = "hornet";
+  function B() {
+    var tabs = ORDER.map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (k === sel) + '"><b>' + D[k].nm + "</b><small>" + (k === "hornet" ? "Your best match" : delta(k)) + "</small></button>"; }).join("");
+    var M = D[sel], vs = sel === "hornet" ? "" : '<div class="vs"><small>Compared with your Hornet</small><p class="dl">' + delta(sel) + (sel === "amaroo" ? ". You would give up:" : ". You would gain:") + '</p><ul class="gv">' + diff("hornet", sel) + "</ul></div>";
+    return '<div class="rvB"><div class="pn"><div class="mt">' + tabs + "</div>" + van(sel) + '<div class="sp4">' + KEYS.map(function (s) { return "<div><b>" + M.fe[s[0]].split(" ")[0] + "</b><span>" + s[1] + "</span></div>"; }).join("") + "</div></div>" +
+      '<div class="rt"><div><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + badges(sel) + '</p></div><div class="pr"><b>' + money(M.price) + "</b><span>starting from, incl. GST</span></div>" + why + vs +
+      '<div class="cta"><a class="btn" href="#">Get firm pricing' + ARROW + '</a><button class="btn ghost" type="button">Explore layouts</button></div></div></div>';
+  }
+
+  function C() {
+    return '<div class="rvC"><div class="hd"><div><h1 class="nm">Hornet</h1><p class="tg">' + D.hornet.tag + '</p></div><div class="pr"><small>Starting from</small><b>' + money(D.hornet.price) + "</b><span>incl. GST</span></div></div>" + van("hornet") +
+      '<div class="chips">' + WHY.map(function (w) { return "<span><b>" + w[0].replace(/\.$/, "") + "</b></span>"; }).join("") + "</div>" +
+      '<div><div class="low"><span>Lower-cost option: <b>Amaroo</b> from ' + money(D.amaroo.price) + ", " + delta("amaroo") + '. Gives up solar 800W → 600W, lithium 400Ah → 300Ah and inverter 2600W → 2000W.</span><button class="lnk" type="button">See the Amaroo</button></div>' +
+      '<div class="ft" style="margin-top:.12rem"><div class="spec4">' + KEYS.map(function (s) { return "<div><b>" + D.hornet.fe[s[0]].split(" ")[0] + "</b><span>" + s[1] + "</span></div>"; }).join("") + '</div><div class="acts"><button class="btn ghost" type="button">Explore layouts</button><a class="btn" href="#">Get firm pricing' + ARROW + "</a></div></div></div></div>";
+  }
+
+  var V = { a: ["A", "Compare strip", A], b: ["B", "Model tabs", B], c: ["C", "One poster", C] };
+  function render() {
+    var k = (location.hash || "#a").slice(1); if (!V[k]) k = "a";
+    document.getElementById("sw").innerHTML = Object.keys(V).map(function (x) { return '<button type="button" data-v="' + x + '" aria-pressed="' + (x === k) + '"><b>' + V[x][0] + "</b>" + V[x][1] + "</button>"; }).join("");
+    document.getElementById("view").innerHTML = V[k][2]();
+  }
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest("[data-v]"), m = e.target.closest("[data-m]");
+    if (v) { sel = "hornet"; location.hash = v.dataset.v; }
+    else if (m) { sel = m.dataset.m; render(); var i = document.querySelector(".rvB .van"); if (i) i.style.animation = "none"; }   /* a tab switch swaps the van in place, no drive-in */
+  });
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>

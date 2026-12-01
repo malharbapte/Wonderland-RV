@@ -172,8 +172,7 @@
     { k: "state", q: function () { return "Which state are you in?"; }, chips: STATES },
     { k: "post", q: function () { return "What’s your postcode?"; }, type: "text", ph: "Postcode", ok: function (v) { return /^\d{4}$/.test(v.trim()) || (S.chat.v.state === "Outside Australia" && v.trim()) ? "" : "Postcodes are four digits."; } },
     { k: "heard", q: function () { return "How did you hear about Wonderland?"; }, chips: HEARD },
-    { k: "mkt", q: function () { return "Happy for us to email you updates and offers?"; }, chips: ["Yes please", "No thanks"] },
-    { k: "terms", q: function () { return "Last one. Do you accept the terms and conditions and the privacy policy?"; }, chips: ["I accept"] }
+    { k: "mkt", q: function () { return "Happy for us to email you updates and offers?"; }, chips: ["Yes please", "No thanks"] }
   ];
   function details() {
     return '<div class="cols"><section class="chatcol"><div class="chathead"><h1>We’ve found your caravan</h1><p>Chat to unlock it. It takes under a minute.</p></div><div class="thread" id="thread"></div><div class="reply" id="reply"></div></section>' + pane("details") + "</div>";
