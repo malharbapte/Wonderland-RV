@@ -188,7 +188,7 @@ body.revealed .main { padding: 1.3rem 0 .6rem; }   /* room above the van */
 .lc { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: .1rem; height: 100%; min-height: 0; padding: .12rem .2rem .12rem .14rem; background: var(--g5); border-radius: .18rem; overflow: hidden; text-align: left; }
 .mc:hover { border-color: var(--o); transform: translateY(-2px); }
 .mh { display: flex; align-items: center; gap: .12rem; width: 100%; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
-.lr { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-top: .05rem; } .lt { display: flex; flex-direction: column; min-width: 0; } .lr .mp { margin: 0; align-self: flex-end; }
+.lr { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-top: .05rem; } .lt { display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; } .lr .mp { margin: 0; align-self: flex-end; }
 .bd { background: var(--o); color: #fff; font: 900 var(--t-cap)/1 var(--aviano); text-transform: uppercase; padding: .03rem .07rem; }
 .mt { display: block; margin-top: .02rem; font-size: var(--t-annb); line-height: 1.2; } .ms { display: block; margin-top: .03rem; color: var(--g1); font-size: var(--t-cap); line-height: 1.35; }
 .md { display: block; margin-top: .14rem; font-size: var(--t-annb); font-weight: 700; line-height: 1.2; } .md em { font-style: normal; color: var(--o); }
