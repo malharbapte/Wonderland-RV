@@ -371,5 +371,12 @@
     document.body.appendChild(g);
   }
   window.WLFind = { set: function (o) { S = o; save(); }, go: function (id) { go(id, false); }, match: match };   /* handy for previews and tests/match.test.js */
+  /* ?preview jumps straight to the reveal with a sample set of answers, so it can be looked at without the quiz. Optional: &type=family and &model=amaroo|hornet|solara|xtr */
+  if (/[?&]preview\b/.test(location.search)) {
+    var qp = function (k) { var m = location.search.match(new RegExp("[?&]" + k + "=([a-z]+)")); return m ? m[1] : ""; };
+    S = { type: qp("type") === "family" ? "family" : "couples", people: "4", nights: "n1", off: "maybe", terr: "mixed", style: "offroad", build: "any", tow: "Toyota LandCruiser 300", have: "none", when: "m6", next: "price", lead: true, seen: true };
+    if (MODELS[qp("model")]) S.model = qp("model");
+    save(); if (!location.hash) history.replaceState(null, "", location.search + "#match");
+  }
   go((location.hash || "").slice(1) || "type", false);
 })();
