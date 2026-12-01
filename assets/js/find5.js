@@ -247,7 +247,7 @@
         var isGain = d > 0, main = isGain ? gain : lose, rest = isGain ? lose : gain;
         if (!main.length && rest.length) { main = rest; rest = []; isGain = !isGain; }
         var head = (d > 0 ? "+ " : "− ") + money(Math.abs(d)) + ", but you <em>" + (isGain ? "Gain" : "Lose") + "</em> :";
-        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="ms">' + bind(SUM[o]) + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
+        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
           (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ").replace(/ (\S+)$/, "&nbsp;$1") + "</span>" : "") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + "</b></span></button>";
       }).join("") + "</div>";
     }
@@ -340,13 +340,14 @@
   }
 
   /* ------------------------------------------------------------------ events */
+  var still = function () { var v = $(".pic .van"); if (v) v.style.animation = "none"; };   /* swapping the cards below must not make the van drive in again */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-k],[data-go],[data-m],[data-act],[data-chip]"); if (!t) return;
     if (t.dataset.go) { go(t.dataset.go); return; }
     if (t.dataset.chip !== undefined) { if (S.chat && CH[S.chat.i]) chatAnswer(t.dataset.chip); return; }
     if (t.dataset.m) { S.model = t.dataset.m; save(); $("#view").innerHTML = reveal(); return; }
-    if (t.dataset.act === "models") { S.lays = false; save(); $("#view").innerHTML = reveal(); return; }
-    if (t.dataset.act === "lays") { S.lays = true; save(); $("#view").innerHTML = reveal(); return; }
+    if (t.dataset.act === "models") { S.lays = false; save(); $("#view").innerHTML = reveal(); still(); return; }
+    if (t.dataset.act === "lays") { S.lays = true; save(); $("#view").innerHTML = reveal(); still(); return; }
     if (t.dataset.act === "again") { S = {}; save(); go("type"); return; }
     if (t.dataset.act === "skip") { S.tow = ""; clearLater(); save(); go(STEPS[cur + 1]); return; }
     if (t.dataset.k && $("#opts") && $("#opts").contains(t)) choose(t.dataset.k);
