@@ -35,18 +35,19 @@
   var STATES = ["VIC", "NSW", "QLD", "SA", "WA", "TAS", "NT", "ACT", "Outside Australia"];
   var HEARD = ["Google", "Social media", "YouTube", "Radio", "Friend or referral", "TV", "Billboard", "Magazine", "Ambassador", "Wonderland event or show", "Other"];
   var MODELS = {
-    amaroo: { nm: "Amaroo", tag: "Classic off-road",   bd: [], fe: { solar: "600W",  batt: "300Ah", inv: "2000W",  water: "200L" } },
-    hornet: { nm: "Hornet", tag: "Rugged off-road",    bd: [], fe: { solar: "800W",  batt: "400Ah", inv: "2600W",  water: "200L + 90L drinking" } },
-    solara: { nm: "Solara", tag: "Composite off-road", bd: ["Full composite"], fe: { solar: "1000W", batt: "400Ah", inv: "3000VA", water: "200L + 90L drinking" } },
-    xtr:    { nm: "XTR",    tag: "Extreme off-road",   bd: ["Flagship"], fe: { solar: "1000W", batt: "900Ah", inv: "5000VA", water: "200L + 90L drinking" } }
+    amaroo: { nm: "Amaroo", tag: "Classic Offroad",   bd: [], fe: { solar: "600W",  batt: "300Ah", inv: "2000W",  water: "200L" } },
+    hornet: { nm: "Hornet", tag: "Rugged Offroad",    bd: [], fe: { solar: "800W",  batt: "400Ah", inv: "2600W",  water: "200L + 90L drinking" } },
+    solara: { nm: "Solara", tag: "Composite Offroad", bd: ["Full composite"], fe: { solar: "1000W", batt: "400Ah", inv: "3000VA", water: "200L + 90L drinking" } },
+    xtr:    { nm: "XTR",    tag: "Extreme Offroad",   bd: ["Flagship"], fe: { solar: "1000W", batt: "900Ah", inv: "5000VA", water: "200L + 90L drinking" } }
   };
-  var LOSS = { "Full composite": "Full composite build" };   /* what a badge means when a lower-cost model does not have it */
+  var BDTXT = { "Full composite": "Full composite build", "Flagship": "Flagship specification" };   /* what a badge means when two models are compared */
   var PREF = ["amaroo", "hornet", "solara", "xtr"];
   var TERR = {
     easy:   { score: { amaroo: 3, solara: 2, hornet: 1, xtr: 0 }, why: "Comfortable on sealed roads and well-made dirt, with off-road strength in reserve." },
     mixed:  { score: { hornet: 3, solara: 2, amaroo: 2, xtr: 1 }, why: "Rugged enough for gravel, corrugations and bush camps, week after week." },
     rugged: { score: { xtr: 3, hornet: 2, solara: 1, amaroo: 0 }, why: "Built for remote tracks and long stretches away from anything." }
   };
+  var SUM = { amaroo: TERR.easy.why, hornet: TERR.mixed.why, solara: "Our full composite build. Better insulated, with no timber to rot.", xtr: TERR.rugged.why };
   var LBL = {}; Q.forEach(function (q) { (q.opts || []).forEach(function (o) { LBL[q.id + ":" + o[0]] = o[1]; }); });
 
   /* ------------------------------------------------------------------ size slider: 17′09″ to 24′, three bands */
@@ -224,24 +225,37 @@
     if ((w.power || 0) >= 2) why.push("<b>Time off grid.</b> " + fe.solar + " of solar, " + fe.batt + " of lithium and a " + fe.inv + " inverter.");
     else if ((w.water || 0) >= 2) why.push("<b>Water for long stays.</b> " + fe.water + " as standard.");
     else why.push("<b>" + BANDN[sz()] + " " + (S.type === "family" ? "family" : "couples") + ".</b> " + lays.length + (m.n > lays.length ? " of " + m.n : "") + " layouts suggested for your size.");
-    var spec = function (v, l) { return '<div class="spec"><b>' + v + "</b><span>" + l + "</span></div>"; };
+    var KEYS = [["solar", "Solar"], ["batt", "Lithium"], ["inv", "Inverter"], ["water", "Fresh water"]];
+    var num = function (s) { return String(s).match(/\d+/g).reduce(function (x, y) { return x + +y; }, 0); };
+    var tag = '<img src="assets/img/price-tag.png" alt="">', chip = function (b) { return ' <span class="mb">' + b + "</span>"; };
     var cta = S.next === "info" ? '<p class="sent"><b>Check your inbox.</b> We’ll email your match and the full specifications.</p><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
-      : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing' + ARROW + '</a><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
-      : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh' + ARROW + '</a><a class="btn ghost" href="contact.html">Talk to us</a>';
-    var cheaper = PREF.filter(function (o) { return o !== k && minPrice(o) < lo; }).sort(function (a, b) { return minPrice(b) - minPrice(a); })[0], low = "";
-    if (cheaper) {
-      var C = MODELS[cheaper], gone = [["solar", "Solar"], ["batt", "Lithium"], ["inv", "Inverter"], ["water", "Fresh water"]].filter(function (x) { return C.fe[x[0]] !== fe[x[0]]; }).map(function (x) { return "<li><b>" + x[1] + "</b> " + esc(fe[x[0]]) + " → " + esc(C.fe[x[0]]) + "</li>"; });
-      M.bd.forEach(function (b) { if (C.bd.indexOf(b) < 0 && LOSS[b]) gone.push("<li>" + LOSS[b] + "</li>"); });
-      low = '<div class="lose"><small>A lower-cost option</small><div class="lh"><b>' + C.nm + "</b><span>from " + money(minPrice(cheaper)) + "</span></div><p>" + money(lo - minPrice(cheaper)) + " less. You would give up:</p><ul>" + gone.join("") + '</ul><button class="lnk" type="button" data-m="' + cheaper + '">See the ' + C.nm + "</button></div>";
+      : S.next === "price" ? '<a class="btn" href="contact.html">Get firm pricing</a><a class="btn ghost" href="wonderland-experience.html#dealers">Find a dealer</a>'
+      : '<a class="btn" href="wonderland-experience.html#dealers">See one in the flesh</a><a class="btn ghost" href="contact.html">Talk to us</a>';
+    var pl = plansFor(S.type, sz()), others = PREF.filter(function (o) { return o !== k && Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
+    var more;
+    if (S.lays) {
+      more = '<div class="mh2"><h2>Layouts for your ' + M.nm + '</h2><button class="lnk" type="button" data-act="models">See the other models</button></div><div class="mgrid">' + lays.map(function (p) {
+        return '<div class="lc"><span class="lp"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><b class="mn">' + lenOf(p.code) + '</b><span class="mt">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + '</span><span class="ms">' + esc(p.desc || INFO[p.bed].detail) + '</span><span class="mp">' + tag + "<b>" + money(sc(p)) + "</b></span></div>";
+      }).join("") + "</div>";
+    } else {
+      more = '<div class="mh2"><h2>Check-out our other models as well.</h2></div><div class="mgrid">' + others.map(function (o) {
+        var O = MODELS[o], d = minPrice(o) - lo, gain = [], lose = [];
+        KEYS.forEach(function (x) { var p = num(O.fe[x[0]]), q = num(fe[x[0]]), line = "<li><b>" + x[1] + "</b> " + esc(fe[x[0]]) + " → " + esc(O.fe[x[0]]) + "</li>"; if (p > q) gain.push(line); else if (p < q) lose.push(line); });
+        O.bd.forEach(function (b) { if (M.bd.indexOf(b) < 0) gain.push("<li>" + BDTXT[b] + "</li>"); });
+        M.bd.forEach(function (b) { if (O.bd.indexOf(b) < 0) lose.push("<li>" + BDTXT[b] + "</li>"); });
+        var isGain = d > 0, main = isGain ? gain : lose, rest = isGain ? lose : gain;
+        if (!main.length && rest.length) { main = rest; rest = []; isGain = !isGain; }
+        var head = (d > 0 ? "+ " : "− ") + money(Math.abs(d)) + ", but you <em>" + (isGain ? "Gain" : "Lose") + "</em> :";
+        return '<button class="mc" type="button" data-m="' + o + '"><span class="mh"><b class="mn">' + O.nm + "</b>" + O.bd.map(function (b) { return '<span class="bd">' + b + "</span>"; }).join("") + '</span><span class="mt">' + O.tag + '</span><span class="ms">' + SUM[o] + '</span><span class="md">' + head + '</span><ul class="mg">' + main.join("") + "</ul>" +
+          (rest.length ? '<span class="ma">You would also ' + (isGain ? "lose" : "gain") + ": " + rest.map(function (x) { return x.replace(/<[^>]+>/g, ""); }).join("; ") + "</span>" : "") + '<span class="mp">' + tag + "<b>" + money(minPrice(o)) + "</b></span></button>";
+      }).join("") + "</div>";
     }
-    var pl = plansFor(S.type, sz()), alts = m.others.filter(function (o) { return Object.keys(pl).some(function (c) { return pl[c].p[o]; }); });
-    return '<div class="rv"><div class="stage"><div class="top2"><div><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(function (b) { return ' <span class="mb">' + b + '</span>'; }).join('') + '</p></div><span class="badge">' + (k === m.k && m.best ? "Your best match" : "Also a great fit") + '</span></div>' +
-      '<img class="van" src="assets/img/build/model-' + k + '.webp" alt="' + M.nm + '"><div class="specs">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div>" +
-      '<div class="side"><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><div class="price"><small>Starting from</small><b>' + money(lo) + '</b><em>incl. GST</em></div>' + low +
-      '<div class="cta">' + (S.lays ? "" : '<button class="btn ghost" type="button" data-act="lays">Explore layouts</button>') + cta + '</div>' + (alts.length ? '<div class="alts">Also consider ' + alts.map(function (a) { return '<button type="button" data-m="' + a + '">' + MODELS[a].nm + "</button>"; }).join("") + ' <button type="button" data-act="again">Start again</button></div>' : '<div class="alts"><button type="button" data-act="again">Start again</button></div>') + "</div>" +
-      (S.lays ? '<div class="lays">' + lays.map(function (p) {
-        return '<div class="cell"><div class="lay"><span class="pic"><img src="assets/img/build/plans/' + p.code + '.webp" alt="Floorplan ' + esc(p.code) + '"></span><div><h3>' + lenOf(p.code) + '</h3><span class="code">' + esc(p.code) + " · " + esc(INFO[p.bed].name) + "</span><p>" + esc(p.desc || INFO[p.bed].detail) + '</p><p class="from">From <b>' + money(sc(p)) + "</b></p></div></div></div>";
-      }).join("") + "</div>" : "") + "</div>";
+    var spec = function (v, l) { return "<div><b>" + v + "</b><span>" + l + "</span></div>"; };
+    return '<div class="rv"><div class="hero"><div class="pic"><img class="van" src="assets/img/build/model-' + k + '.webp" alt="' + M.nm + '">' +
+      '<div class="det"><div class="dh"><span>Caravan Details</span>' + (S.lays ? "" : '<button class="lnk" type="button" data-act="lays">Explore layouts</button>') + '</div><div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div></div>" +
+      '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
+      '<div class="price"><small>Starting from</small><div class="pr">' + tag + "<b>" + money(lo) + "</b></div><em>incl. GST, for your suggested layouts</em></div><div class=\"cta\">" + cta + "</div></div></div>" +
+      '<div class="more">' + more + "</div></div>";
   }
 
   /* ------------------------------------------------------------------ chrome and navigation */
@@ -331,6 +345,7 @@
     if (t.dataset.go) { go(t.dataset.go); return; }
     if (t.dataset.chip !== undefined) { if (S.chat && CH[S.chat.i]) chatAnswer(t.dataset.chip); return; }
     if (t.dataset.m) { S.model = t.dataset.m; save(); $("#view").innerHTML = reveal(); return; }
+    if (t.dataset.act === "models") { S.lays = false; save(); $("#view").innerHTML = reveal(); return; }
     if (t.dataset.act === "lays") { S.lays = true; save(); $("#view").innerHTML = reveal(); return; }
     if (t.dataset.act === "again") { S = {}; save(); go("type"); return; }
     if (t.dataset.act === "skip") { S.tow = ""; clearLater(); save(); go(STEPS[cur + 1]); return; }
