@@ -24,7 +24,7 @@ for (const f of ["assets/js/build-data.js", "assets/js/find5.js"]) vm.runInConte
 
 const F = win.WLFind, MODELS = ["amaroo", "hornet", "solara", "xtr"];
 const opts = {
-  type: ["couples", "family"], people: ["3", "4", "5"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
+  type: ["couples", "family"], people: ["3", "4", "5"], size: ["compact", "mid", "spacious"], terr: ["easy", "mixed", "rugged"], build: ["alu", "comp", "any"],
   nights: ["n0", "n1", "n2", "n3"], off: ["yes", "maybe", "no"], style: ["luxury", "offroad", "essentials"],
 };
 let n = 0, bad = [];
@@ -43,6 +43,10 @@ const keys = Object.keys(opts);
 })(0, {});
 // the answers must steer the result
 const base = { type: "couples", people: "2", build: "any", nights: "n1" };
+// the size the customer picks decides which layouts come back
+F.set({ type: "couples", size: "compact", terr: "mixed", off: "maybe", style: "luxury", build: "any", nights: "n1" }); const lc = F.match().layouts.map(l => l.code).join();
+F.set({ type: "couples", size: "spacious", terr: "mixed", off: "maybe", style: "luxury", build: "any", nights: "n1" }); const ls = F.match().layouts.map(l => l.code).join();
+if (lc === ls) bad.push("compact and spacious should return different layouts");
 // a couples layout skips the people step, so a stale people answer must not change the result
 F.set({ ...base, terr: "mixed", off: "maybe", style: "luxury" }); const c0 = JSON.stringify(F.match());
 F.set({ ...base, terr: "mixed", off: "maybe", style: "luxury", people: "5" });

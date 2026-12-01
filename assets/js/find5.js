@@ -20,6 +20,7 @@
   var Q = [
     { id: "type", kind: "choice", q: "What sort of caravan are you looking for?", opts: [["couples", "Couples layout"], ["family", "Family layout"]] },
     { id: "people", kind: "choice", q: "How many people are travelling?", opts: [["3", "3 people"], ["4", "4 people"], ["5", "5 or more"]] },   /* family layouts only: a couples layout skips this step */
+    { id: "size", kind: "choice", right: true, q: "How big would you like your caravan?", opts: [["compact", "Compact", 0, "17′09″ – 20′"], ["mid", "Roomy", 0, "20′06″ – 22′"], ["spacious", "Spacious", 0, "22′06″ – 23′11″"]] },
     { id: "nights", kind: "nights", q: "How many nights a year will you be away?", sub: "Add up all your trips.", stops: NIGHTS },
     { id: "off", kind: "choice", flip: true, q: "Will you mostly camp off grid?", opts: [["yes", "Yes", 0, "Free camps and national parks"], ["maybe", "Maybe", 0, "A bit of both"], ["no", "No", 0, "Caravan parks with power"]] },
     { id: "terr", kind: "choice", q: "How far from towns do you like to go?", opts: [["easy", "Never far from a town"], ["mixed", "A few hours from services", 1], ["rugged", "Remote, days from anything"]] },
@@ -31,7 +32,7 @@
     { id: "next", kind: "choice", q: "What’s the next step you’d like?", right: true, opts: [["see", "See one in the flesh", 1, "Factory tour"], ["price", "Get firm pricing and information", 0, "Enquiry + brochure download"], ["info", "Just send me info", 0, "Details & info by email"]], last: true }
   ];
   var QID = Q.map(function (q) { return q.id; });
-  var SHORT = { type: "Type", build: "Construction", people: "Travelling", terr: "From towns", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
+  var SHORT = { type: "Type", build: "Construction", people: "Travelling", size: "Size", terr: "From towns", nights: "Nights away", off: "Off grid", style: "Style", when: "Timing", tow: "Tow vehicle", have: "Current caravan", next: "Next step" };
   var STATES = ["VIC", "NSW", "QLD", "SA", "WA", "TAS", "NT", "ACT", "Outside Australia"];
   var HEARD = ["Google", "Social media", "YouTube", "Radio", "Friend or referral", "TV", "Billboard", "Magazine", "Ambassador", "Wonderland event or show", "Other"];
   var MODELS = {
@@ -63,8 +64,9 @@
   /* ------------------------------------------------------------------ data helpers */
   var plansFor = function (type, size) { return PLANS[(type || "couples") + "|" + (size || "mid")] || {}; };
   function lenOf(code) { var m = String(code).match(/^(\d\d)(\d\d)/); return m ? (m[2] === "00" ? m[1] + "′" : m[1] + "′" + m[2] + "″") : ""; }
-  /* size comes from the people count; the longest nights stop moves it up one band */
+  /* the size the customer chose; if there is no answer (an old saved session), it comes from the people count, and the longest nights stop moves it up one band */
   function sz() {
+    if (["compact", "mid", "spacious"].indexOf(S.size) > -1) return S.size;
     var b = { "2": 0, "3": 1, "4": 2, "5": 2 }[S.type === "couples" ? "2" : S.people]; if (b === undefined) b = 1;
     if (S.nights === NIGHTS[NIGHTS.length - 1][0] && b < 2) b++;
     return ["compact", "mid", "spacious"][b];
@@ -375,7 +377,7 @@
   /* ?preview jumps straight to the reveal with a sample set of answers, so it can be looked at without the quiz. Optional: &type=family and &model=amaroo|hornet|solara|xtr */
   if (/[?&]preview\b/.test(location.search)) {
     var qp = function (k) { var m = location.search.match(new RegExp("[?&]" + k + "=([a-z]+)")); return m ? m[1] : ""; };
-    S = { type: qp("type") === "family" ? "family" : "couples", people: "4", nights: "n1", off: "maybe", terr: "mixed", style: "offroad", build: "any", tow: "Toyota LandCruiser 300", have: "none", when: "m6", next: "price", lead: true, seen: true };
+    S = { type: qp("type") === "family" ? "family" : "couples", people: "4", size: "mid", nights: "n1", off: "maybe", terr: "mixed", style: "offroad", build: "any", tow: "Toyota LandCruiser 300", have: "none", when: "m6", next: "price", lead: true, seen: true };
     if (MODELS[qp("model")]) S.model = qp("model");
     save(); if (!location.hash) history.replaceState(null, "", location.search + "#match");
   }
