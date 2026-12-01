@@ -252,8 +252,8 @@
       }).join("") + "</div>";
     }
     var spec = function (v, l) { return "<div><b>" + v + "</b><span>" + l + "</span></div>"; };
-    return '<div class="rv"><div class="hero"><div class="pic"><img class="van" src="assets/img/home/range/' + k + '-side.webp?v=11" alt="' + M.nm + '">' +
-      '<div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh water") + "</div></div>" +    '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + bind(x) + "</li>"; }).join("") + "</ul>" +
+    return '<div class="rv"><div class="hero"><div class="vl"><div class="pic"><img class="van" src="assets/img/home/range/' + k + '-side.webp?v=11" alt="' + M.nm + '"></div>' +
+      '<div class="dg">' + spec(fe.solar, "Solar") + spec(fe.batt, "Lithium") + spec(fe.inv, "Inverter") + spec(fe.water.split(" ")[0], "Fresh Water") + "</div></div>" +    '<div class="info"><p class="pre">' + (k === m.k && m.best ? "Your caravan is" : "Also a great fit") + '</p><h1 class="nm">' + M.nm + '</h1><p class="tg">' + M.tag + M.bd.map(chip).join("") + '</p><ul class="why">' + why.map(function (x) { return "<li>" + bind(x) + "</li>"; }).join("") + "</ul>" +
       '<div class="price"><small>Starting from</small><div class="pr">' + tag + "<b>" + money(lo) + "</b></div><em>incl. GST, for your suggested layouts</em></div><div class=\"cta\">" + cta + "</div></div></div>" +
       '<div class="more">' + more + "</div></div>";
   }

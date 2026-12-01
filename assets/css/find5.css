@@ -168,9 +168,11 @@ h1.q { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase;
 body.revealed .main { padding: .32rem 0 .72rem; }
 .rv { height: 100%; display: grid; grid-template-rows: 5.77rem auto; row-gap: .36rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 2.07fr) minmax(0, 1fr); column-gap: .31rem; min-height: 0; }
-.pic { position: relative; min-height: 0; display: grid; place-items: center; padding: 0 0 .95rem; }   /* no ground: the van and its own shadow sit on the page, as on the homepage */
+.vl { display: flex; flex-direction: column; min-height: 0; }
+.pic { flex: 1; min-height: 0; display: grid; place-items: center; }   /* no ground: the van and its own shadow sit on the page, as on the homepage */
 .pic .van { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; animation: drive 1.1s var(--ease) both .1s; } @keyframes drive { from { transform: translateX(-.5rem); opacity: 0; } to { transform: none; opacity: 1; } }
-.dg { position: absolute; left: .1rem; bottom: .12rem; padding: .1rem .22rem; border: 1px solid var(--o); border-radius: .04rem; background: transparent; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: .28rem; text-align: center; } .dg b { display: block; font: 900 var(--t-annb)/1.1 var(--aviano); } .dg span { color: var(--g2); font-size: var(--t-cap); }
+.dg { flex: none; margin-top: .43rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .03rem; border-radius: .18rem; overflow: hidden; background: #fff; }   /* the specs strip: four cells under the van, ruled by white lines */
+.dg > div { background: var(--g5); height: .98rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .dg b { display: block; font: 900 var(--t-btn)/1.1 var(--aviano); } .dg span { margin-top: .08rem; font-size: var(--t-annt); line-height: 1.2; }
 .info { display: flex; flex-direction: column; min-height: 0; }
 .pre { font-size: var(--t-annb); line-height: 1.2; } .info .nm { margin-top: .02rem; font: 900 var(--t-heading)/1 var(--aviano); text-transform: uppercase; } .info .tg { margin-top: .08rem; font-size: var(--t-sub); line-height: 1.2; }
 .info .mb { display: inline-block; margin-left: .12rem; padding: .02rem .1rem; border: 1px solid var(--o); border-radius: .02rem; font: 700 var(--t-cap)/1.5 var(--gordita); vertical-align: middle; }
@@ -185,8 +187,8 @@ body.revealed .main { padding: .32rem 0 .72rem; }
 .mh { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; } .mn { font: 900 var(--t-btn)/1.1 var(--aviano); }
 .bd { background: var(--o); color: #fff; font: 900 var(--t-cap)/1 var(--aviano); text-transform: uppercase; padding: .03rem .07rem; }
 .mt { display: block; margin-top: .02rem; font-size: var(--t-annb); line-height: 1.2; } .ms { display: block; margin-top: .03rem; color: var(--g1); font-size: var(--t-cap); line-height: 1.35; }
-.md { display: block; margin-top: .14rem; font-size: var(--t-annb); font-weight: 700; line-height: 1.2; } .md em { font-style: normal; color: var(--o); }
-.mg { list-style: none; margin-top: .03rem; color: var(--g1); font-size: var(--t-cap); line-height: 1.4; } .mg li b { color: var(--ink); } .ma { display: block; margin-top: .03rem; color: var(--g2); font-size: var(--t-cap); line-height: 1.3; }
+.md { display: block; margin-top: .26rem; font-size: var(--t-body); font-weight: 700; line-height: 1.15; } .md em { font-style: normal; color: var(--o); }
+.mg { list-style: none; margin-top: .07rem; color: var(--g1); font-size: var(--t-annt); line-height: 1.3; } .mg li b { color: var(--ink); } .ma { display: block; margin-top: .07rem; color: var(--g2); font-size: var(--t-annt); line-height: 1.3; }
 .mp { margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: .08rem; } .mp img { width: .29rem; height: .29rem; } .mp b { font: 900 var(--t-sub)/1 var(--aviano); }
 .lp { flex: none; width: 100%; height: 1.5rem; margin-bottom: .06rem; background: #fff; overflow: hidden; } .lp img { width: 100%; height: 100%; object-fit: contain; }
 
