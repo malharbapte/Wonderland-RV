@@ -43,6 +43,8 @@ a { color: var(--ink); text-underline-offset: .18em; } a:hover { color: var(--o)
 .dp-head { padding: var(--sp2) var(--pad); border-bottom: 1px solid var(--g4); } .dp-head img { height: 44px; width: auto; margin: 0 auto; } @media (min-width: 901px) { .dp-head img { height: 0.5rem; } }
 
 main { padding-bottom: var(--sp5); }
+/* photo bands between sections, full width, as on the site's other pages */
+.dp-band { margin-top: var(--sp5); aspect-ratio: 16 / 9; overflow: hidden; background: var(--g5); } .dp-band img { width: 100%; height: 100%; object-fit: cover; } @media (min-width: 901px) { .dp-band { aspect-ratio: 3 / 1; } }
 .dp-col { width: min(100% - 2 * var(--pad), var(--col-text)); margin: 0 auto; }
 .dp-wide { width: min(100% - 2 * var(--pad), var(--col-wide)); margin: 0 auto; }
 section { padding-top: var(--sp5); }
@@ -115,7 +117,7 @@ h1::after { content: ""; display: block; width: 64px; height: 4px; background: v
 .dp-foot { margin-top: var(--sp5); padding: var(--sp3) var(--pad); border-top: 1px solid var(--g4); text-align: center; font-size: var(--t-cap); line-height: 1.6; color: var(--g2); }
 
 @media print {
-  .dp-draft, .skip, .btn { display: none !important; }
+  .dp-draft, .skip, .btn, .dp-band { display: none !important; }
   section { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2, .dp-promise p { font-size: 15pt; }
   .dp-layers li, .dp-steps li, .dp-terms { break-inside: avoid; } a { color: var(--ink); }
 }
