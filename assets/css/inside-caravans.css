@@ -1,7 +1,7 @@
 /* "Inside our caravans": a row of tall reels above the FAQs, the chosen one wider and playing. White band, light-grey (#F8F8F7) specs column. DESKTOP ONLY.
    assets/js/inside-caravans.js builds it. */
 @media (min-width: 901px) {
-.ins { --bg: #fff; --card: #F8F8F7; --line: #cfcdc8; --fg: var(--ink); --dim: #6b6158;
+.ins { --bg: #F8F2EC; --card: #F8F8F7; --line: #cfcdc8; --fg: var(--ink); --dim: #6b6158;
   width: 100vw; margin-left: calc(50% - 50vw); box-sizing: border-box; background: var(--bg); color: var(--fg); padding: 1.2rem 0 0.9rem; overflow: hidden; position: relative; }
 .ins-title { width: var(--col); margin: 0 auto 0.24rem; font-family: var(--aviano); font-weight: 900; font-size: 0.56rem; line-height: 0.455rem; letter-spacing: -0.02em; color: var(--fg); }
 .ins-lede { width: var(--col); margin: 0 auto 0.5rem; font-family: var(--gordita); font-size: var(--t-body); line-height: var(--lh-body); color: #3f3a35; }
@@ -125,7 +125,7 @@
 /* ======================= PHONE: swipe rail + specs bottom sheet (rem is a flat 16px here, so sizes are px) ======================= */
 @media (max-width: 900px) {
 .ins-spec, .ins-bar, .ins-mode, .ins-post, .ins-cap { display: none; }
-.ins { display: block; width: 100%; margin-left: 0; box-sizing: border-box; background: #F8F8F7; color: var(--ink); padding: 40px 0 34px; overflow: hidden; }
+.ins { display: block; width: 100%; margin-left: 0; box-sizing: border-box; background: #F8F2EC; color: var(--ink); padding: 40px 0 34px; overflow: hidden; }
 .ins-title { margin: 0; padding: 0 24px; font-family: var(--aviano); font-weight: 900; font-size: var(--t-heading); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 .ins-lede { margin: 10px 0 0; padding: 0 24px; font-family: var(--gordita); font-size: var(--t-body); line-height: var(--lh-body); color: #3f3a35; }
 .ins-rail { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 26px 18vw 6px; }
