@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=16">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=18">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -38,10 +38,10 @@
     <div class="hd"><h2 id="h-wrong">If something goes wrong</h2><p class="meta"><span class="tc ad">Added</span></p></div>
     <div class="bd">
       <div class="steps cf">
-        <details name="steps" open><summary><span class="n">1</span><b>You tell us</b></summary><p>Phone or email the Wonderland RV team and tell us your dealer cannot complete your order.</p></details>
-        <details name="steps"><summary><span class="n">2</span><b>We check your order</b></summary><p>We look for your order in our registrations.</p></details>
-        <details name="steps"><summary><span class="n">3</span><b>We build your van</b></summary><p>We build it and deliver it at the price you agreed.</p></details>
-        <details name="steps"><summary><span class="n">4</span><b>Your deposit is credited</b></summary><p>We credit your deposit, up to the cap.</p></details>
+        <details open><summary><span class="n">1</span><b>You tell us</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>Phone or email the Wonderland RV team and tell us your dealer cannot complete your order.</p></div></details>
+        <details><summary><span class="n">2</span><b>We check your order</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>We look for your order in our registrations.</p></div></details>
+        <details><summary><span class="n">3</span><b>We build your van</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>We build it and deliver it at the price you agreed.</p></div></details>
+        <details><summary><span class="n">4</span><b>Your deposit is credited</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>We credit your deposit, up to the cap.</p></div></details>
       </div>
     </div>
   </section>
@@ -56,16 +56,13 @@
 
   <div class="screen s-info">
   <section class="sec dp split" aria-labelledby="h-how">
-    <div class="hd"><h2 id="h-how">How it works</h2></div>
+    <div class="hd"><h2 id="h-how">How it works</h2><p class="meta"><span class="tc ad">Added</span></p><!-- the money steps below are the added part --></div>
     <div class="bd">
       <p class="lead cf">Every dealer order is registered with Wonderland RV within 5 days of the deposit.</p>
       <p class="cf">Registration means your order is on our books as well as your dealer's. If your dealer cannot complete it, we already know your order, your price and your deposit.</p>
       <p data-added class="cf">To check your order is registered, ask your dealer for the registration confirmation, or contact us directly.<span class="tc ad">Added</span><!-- TO CONFIRM: the real way to check --></p>
     </div>
-  </section>
-  <section class="sec dp stack" aria-labelledby="h-money" data-added>
-    <div class="hd"><h2 id="h-money">How your money moves</h2><p class="meta"><span class="tc ad">Added</span></p></div>
-    <ol class="money cf">
+    <ol class="money cf" data-added>
       <li><b>Your deposit</b><span>This is the money the promise covers, up to the cap.</span></li>
       <li><b>While we build</b><span>No build payments until practical completion.</span></li>
       <li><b>Completion and delivery</b><span>You pay the balance when your van is complete and delivered.</span></li>
@@ -180,6 +177,68 @@
 (function () { var d = [].slice.call(document.querySelectorAll("details")), was = [];
   window.addEventListener("beforeprint", function () { was = d.map(function (x) { return x.open; }); d.forEach(function (x) { x.open = true; }); });
   window.addEventListener("afterprint", function () { d.forEach(function (x, i) { x.open = was[i]; }); }); })();
+</script>
+<script>
+/* the four steps open and close softly, the same way as the Wonderlander FAQs (ambassador.js): one frame loop, 560ms sine ease, text fades a beat behind, the clicked row is held still, opening one folds the other. Still native <details>, instant for reduced motion. */
+(function () {
+  var list = document.querySelector(".steps");
+  if (!list) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var D = 560;
+  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+  var items = [].slice.call(list.querySelectorAll("details")).map(function (d) {
+    return { d: d, b: d.querySelector(".st-body"), s: d.querySelector("summary"), h: 0, from: 0, to: 0, t0: 0, on: false, opening: false };
+  });
+  var anchor = null, looping = false;
+  function kids(it) { return [].slice.call(it.b.children); }
+  function fade(it, opening) {
+    kids(it).forEach(function (k) {
+      if (k._fade) k._fade.cancel();
+      k._fade = opening
+        ? k.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: D * 0.8, delay: D * 0.18, easing: "cubic-bezier(.25,.1,.25,1)", fill: "backwards" })
+        : k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.45, easing: "ease-out", fill: "forwards" });
+    });
+  }
+  function settle(it) {
+    it.on = false; clearTimeout(it.dog);
+    it.b.style.height = ""; it.b.style.overflow = "";
+    it.d.classList.remove("is-opening", "is-closing");
+    if (!it.opening) { it.d.open = false; kids(it).forEach(function (k) { if (k._fade) { k._fade.cancel(); k._fade = null; } }); }
+  }
+  function start(it, opening) {
+    var b = it.b, cur = it.on ? it.h : (it.d.open ? b.getBoundingClientRect().height : 0);
+    if (opening) it.d.open = true;
+    b.style.overflow = "hidden"; b.style.height = cur + "px";
+    it.from = cur; it.h = cur; it.to = opening ? b.scrollHeight : 0;
+    it.t0 = performance.now(); it.on = true; it.opening = opening;
+    it.d.classList.toggle("is-opening", opening); it.d.classList.toggle("is-closing", !opening);
+    fade(it, opening);
+    clearTimeout(it.dog); it.dog = setTimeout(function () { if (it.on) settle(it); }, D + 250);
+    if (!looping) { looping = true; requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    var top = anchor ? anchor.getBoundingClientRect().top : 0, busy = false;
+    items.forEach(function (it) {
+      if (!it.on) return;
+      var p = Math.min(1, Math.max(0, (now - it.t0) / D));
+      it.h = it.from + (it.to - it.from) * ease(p);
+      it.b.style.height = it.h.toFixed(2) + "px";
+      if (p >= 1) settle(it); else busy = true;
+    });
+    if (anchor) { var drift = anchor.getBoundingClientRect().top - top; if (Math.abs(drift) > 0.1) window.scrollBy({ top: drift, behavior: "instant" }); }
+    if (busy) requestAnimationFrame(tick); else { looping = false; anchor = null; }
+  }
+  items.forEach(function (it) {
+    it.s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !it.d.open || it.d.classList.contains("is-closing");
+      if (calm) { items.forEach(function (o) { if (o !== it && opening) o.d.open = false; }); it.d.open = opening; return; }
+      anchor = it.s;
+      if (opening) items.forEach(function (o) { if (o !== it && o.d.open && !o.d.classList.contains("is-closing")) start(o, false); });
+      start(it, opening);
+    });
+  });
+})();
 </script>
 </body>
 </html>
