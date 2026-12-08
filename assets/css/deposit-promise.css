@@ -137,10 +137,23 @@ p + p { margin-top: var(--sp2); }
   .fill .band img { position: absolute; inset: 0; height: 100%; }
 }
 
+/* hero: the photo runs edge to edge under the logo bar, with the title and intro set in white on it. The tint is flat, no gradient. */
+.hero { position: relative; min-height: 520px; background: #1d1d1b; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); }
+.hero-in { position: absolute; inset: 0; z-index: 1; padding-top: var(--sp5); }
+.hero h1 { color: #fff; }
+.hero p { margin-top: var(--sp2); max-width: 100%; font: 400 var(--t-sub)/1.3 var(--gordita); color: #fff; text-wrap: balance; }
+@media (min-width: 901px) { .hero { min-height: 8rem; } .hero p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); } .screen.s-top { padding: 0; } }
+/* section 2: a grey pane from edge to edge */
+.s-grey { background: var(--g5); padding-bottom: var(--sp5); }
+.s-grey .promise { background: var(--w); }
+main .s-grey .cf.cf, main .s-grey .cf.cf * { color: #74746f; }
+
 /* open items (not confirmed by the directors, accountant or lawyer yet): light grey text. Removed text goes back to normal when signed off. */
 main .cf.cf, main .cf.cf * { color: var(--cf); }
 @media print {
-  .dp-draft, .skip, .btn, .band, .fill { display: none !important; } .screen { min-height: 0 !important; padding: 0 !important; display: block !important; }
+  .dp-draft, .skip, .btn, .band, .fill { display: none !important; } .hero { min-height: 0; background: none; } .hero-img, .hero::after { display: none; } .hero-in { position: static; } .hero h1, .hero p { color: #000; } .screen { min-height: 0 !important; padding: 0 !important; display: block !important; }
   .sec { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2 { font-size: 18pt; } .promise p { font-size: 15pt; }
   .layers li, .steps li, .terms { break-inside: avoid; } a { color: var(--ink); }
 }
