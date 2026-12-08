@@ -166,7 +166,8 @@ main .steps.cf.cf .n { color: var(--o); }
 .steps summary b { font: 700 var(--t-sub)/1.2 var(--gordita); }
 .steps details > p { margin: 0; padding: 0 0 var(--sp3) calc(var(--num-w) + var(--sp3)); max-width: 680px; font-size: var(--t-annb); line-height: 1.5; }
 /* section 2: the promise as a pull quote with the site quote mark */
-.pq { margin: 0; }
-.pq .qm { display: block; width: 44px; height: auto; fill: var(--o); margin-bottom: var(--sp2); }
-@media (min-width: 901px) { .pq .qm { width: 0.6rem; } .pq p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); } }
+.pq { margin: 0; position: relative; }
+.pq .qm { display: block; width: 52px; height: auto; fill: var(--o); margin-bottom: var(--sp2); }
+/* desktop: the homepage geometry. Mark is 3.7x the text size and hangs up and left, its bottom-right corner meeting the first letter's top-left corner (0.15rem overlap). */
+@media (min-width: 901px) { .pq { margin-top: 0.8rem; } .pq .qm { position: absolute; right: calc(100% - 0.15rem); bottom: 100%; width: 1.18rem; margin: 0; } .pq p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); } }
 .pq p { margin: 0; font: italic 500 var(--t-sub)/1.4 var(--gordita); text-wrap: balance; }
