@@ -185,7 +185,7 @@ main .steps.cf.cf .n { color: var(--o); }
 /* the sign stays orange inside an open item */
 main .steps.cf.cf .sg { color: var(--o); }
 /* how it works and how your money moves are one section: the money steps run full width under the copy */
-.split > .money { grid-column: 1 / -1; margin-top: var(--sp4); }
+.split > .money { grid-column: 1 / -1; margin-top: var(--sp5); }
 
 /* money step icons: Streamline Core Line (14px grid), one stroke weight for all three, 6.25% of the grid like the site's 1.5px on 24px */
 .money .ic { display: block; width: 40px; height: 40px; margin-bottom: var(--sp2); }
