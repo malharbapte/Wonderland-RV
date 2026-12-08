@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Three layers: diagram and accordion sample</title><link rel="stylesheet" href="assets/css/deposit-promise.css?v=33"><style>.wrap{padding:var(--sp5) 0}.lab{font:700 var(--t-annb)/1.4 var(--gordita);width:var(--col);max-width:100%;margin:0 auto var(--sp4)}.lab span{color:var(--o);margin-right:.5em}
+.dg{margin-top:var(--sp4);max-width:4.8rem}.dg svg{display:block;width:100%;height:auto;overflow:visible}
+.dg .ly{transform-box:fill-box;transform-origin:50% 50%;transition:transform .56s cubic-bezier(.37,0,.63,1)}
+.dg polygon{fill:#fff;stroke:#DB7627;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .56s,stroke-width .56s}
+.dg text{font:900 20px "Aviano Sans",sans-serif;fill:#DB7627;opacity:.6;transition:opacity .56s}
+.dg .ly.on{transform:scale(1.14)}.dg .ly.on polygon{fill:#FBEBDD;stroke-width:3.5}.dg .ly.on text{opacity:1}
+.dg .dash line{stroke:#DB7627;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.steps summary b{font-size:var(--t-annt)}
+main .steps .n{color:var(--ink)}main .steps details:last-child .n{color:var(--o)}
+main .steps p.cf{color:var(--cf)}</style></head><body><main class="wrap"><p class="lab"><span>Sample</span>Leaning layers in the left third, orange strokes. Click a layer on the right: its shape grows and fills; the dotted line joins the layers.</p><section class="sec dp split" aria-labelledby="h-l"><div class="hd"><h2 id="h-l">Your three layers of protection</h2><figure class="dg"><svg viewBox="0 0 300 290" role="img" aria-label="Three layers, the open one is enlarged" xmlns="http://www.w3.org/2000/svg"><g class="dash"><line x1="112" y1="78" x2="112" y2="108"/><line x1="112" y1="176" x2="112" y2="206"/></g><g class="ly" data-i="0"><polygon points="110,14 280,14 210,74 40,74"/><text x="80" y="62">1</text></g><g class="ly" data-i="1"><polygon points="110,112 280,112 210,172 40,172"/><text x="80" y="160">2</text></g><g class="ly" data-i="2"><polygon points="110,210 280,210 210,270 40,270"/><text x="80" y="258">3</text></g></svg></figure></div><div class="bd"><div class="steps"><details open><summary><span class="n">1</span><b>No build payments until practical completion</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></div></details><details><summary><span class="n">2</span><b>State dealer protections</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.</p></div></details><details><summary><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></div></details></div></div></section></main><script>(function () {
+  var list = document.querySelector(".steps");
+  if (!list) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var D = 560;
+  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+  var items = [].slice.call(list.querySelectorAll("details")).map(function (d) {
+    return { d: d, b: d.querySelector(".st-body"), s: d.querySelector("summary"), h: 0, from: 0, to: 0, t0: 0, on: false, opening: false };
+  });
+  var anchor = null, looping = false;
+  function kids(it) { return [].slice.call(it.b.children); }
+  function fade(it, opening) {
+    kids(it).forEach(function (k) {
+      if (k._fade) k._fade.cancel();
+      k._fade = opening
+        ? k.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: D * 0.8, delay: D * 0.18, easing: "cubic-bezier(.25,.1,.25,1)", fill: "backwards" })
+        : k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.45, easing: "ease-out", fill: "forwards" });
+    });
+  }
+  function settle(it) {
+    it.on = false; clearTimeout(it.dog);
+    it.b.style.height = ""; it.b.style.overflow = "";
+    it.d.classList.remove("is-opening", "is-closing");
+    if (!it.opening) { it.d.open = false; kids(it).forEach(function (k) { if (k._fade) { k._fade.cancel(); k._fade = null; } }); }
+  }
+  function start(it, opening) {
+    var b = it.b, cur = it.on ? it.h : (it.d.open ? b.getBoundingClientRect().height : 0);
+    if (opening) it.d.open = true;
+    b.style.overflow = "hidden"; b.style.height = cur + "px";
+    it.from = cur; it.h = cur; it.to = opening ? b.scrollHeight : 0;
+    it.t0 = performance.now(); it.on = true; it.opening = opening;
+    it.d.classList.toggle("is-opening", opening); it.d.classList.toggle("is-closing", !opening);
+    fade(it, opening);
+    clearTimeout(it.dog); it.dog = setTimeout(function () { if (it.on) settle(it); }, D + 250);
+    if (!looping) { looping = true; requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    var top = anchor ? anchor.getBoundingClientRect().top : 0, busy = false;
+    items.forEach(function (it) {
+      if (!it.on) return;
+      var p = Math.min(1, Math.max(0, (now - it.t0) / D));
+      it.h = it.from + (it.to - it.from) * ease(p);
+      it.b.style.height = it.h.toFixed(2) + "px";
+      if (p >= 1) settle(it); else busy = true;
+    });
+    if (anchor) { var drift = anchor.getBoundingClientRect().top - top; if (Math.abs(drift) > 0.1) window.scrollBy({ top: drift, behavior: "instant" }); }
+    if (busy) requestAnimationFrame(tick); else { looping = false; anchor = null; }
+  }
+  items.forEach(function (it) {
+    it.s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !it.d.open || it.d.classList.contains("is-closing");
+      if (calm) { items.forEach(function (o) { if (o !== it && opening) o.d.open = false; }); it.d.open = opening; return; }
+      anchor = it.s;
+      if (opening) items.forEach(function (o) { if (o !== it && o.d.open && !o.d.classList.contains("is-closing")) start(o, false); });
+      start(it, opening);
+    });
+  });
+})();(function(){var fig=document.querySelector(".dg"),ly=[].slice.call(fig.querySelectorAll(".ly")),ds=[].slice.call(document.querySelectorAll(".steps details"));
+function sync(){ds.forEach(function(d,i){ly[i].classList.toggle("on",d.open&&!d.classList.contains("is-closing"));});}
+ds.forEach(function(d){d.querySelector("summary").addEventListener("click",function(){setTimeout(sync,0);});});sync();})();</script></body></html>
