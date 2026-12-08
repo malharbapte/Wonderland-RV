@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=5">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=6">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -24,24 +24,22 @@
 
 <main id="main">
 
-  <!-- 5.1 heading, 5.2 intro: heading over two thirds, intro in the last third -->
+  <!-- Each .screen is one screen tall on a desktop: its content fits the window, and a photo band (.fill) takes whatever height is left. On a phone the screens just stack. -->
+  <div class="screen s-top">
+  <div class="dp fill hero-img"><div class="band" data-filler><img src="assets/img/home/why-band.jpg" width="2600" height="879" alt="" loading="lazy" style="object-position:50% 55%"></div></div>
   <div class="dp-top dp split">
     <div class="hd"><h1>Wonderland RV Deposit Promise</h1></div>
     <div class="bd"><p>We are a family business, and we have been building caravans since 2014. We are here for the long haul. If something goes wrong with your dealer, we build your van either way.</p></div>
   </div>
+  </div>
 
-  <!-- 5.3 the promise -->
+  <div class="screen has-band">
   <section class="sec dp" aria-labelledby="h-promise">
     <h2 id="h-promise" class="sr">The promise</h2>
     <div class="promise">
       <p class="cf">If an authorised Wonderland RV dealer cannot complete your order, Wonderland RV builds and delivers your van at the agreed retail price and credits your deposit, up to 10% of the order value.</p>
     </div>
   </section>
-
-  <!-- FILLER photo band: a stand-in from the site's own photography, to be swapped for chosen real photos -->
-  <div class="dp"><div class="band" data-filler><img src="assets/img/home/why-band.jpg" width="2600" height="879" alt="" loading="lazy" style="object-position:50% 50%"></div></div>
-
-  <!-- 5.4 ADDED: what happens if something goes wrong -->
   <section class="sec dp split" aria-labelledby="h-wrong" data-added>
     <div class="hd"><h2 id="h-wrong">If something goes wrong</h2><p class="meta"><span class="tc ad">Added</span></p></div>
     <div class="bd">
@@ -53,8 +51,10 @@
       </ol>
     </div>
   </section>
+  <div class="dp fill"><div class="band" data-filler><img src="assets/img/hero-contact.jpg" width="2000" height="740" alt="" loading="lazy" style="object-position:50% 50%"></div></div>
+  </div>
 
-  <!-- 5.5 how it works -->
+  <div class="screen">
   <section class="sec dp split" aria-labelledby="h-how">
     <div class="hd"><h2 id="h-how">How it works</h2></div>
     <div class="bd">
@@ -63,8 +63,6 @@
       <p data-added class="cf">To check your order is registered, ask your dealer for the registration confirmation, or contact us directly.<span class="tc ad">Added</span><!-- TO CONFIRM: the real way to check --></p>
     </div>
   </section>
-
-  <!-- 5.6 ADDED: how your money moves. Hide this whole block if the stages cannot be confirmed. -->
   <section class="sec dp stack" aria-labelledby="h-money" data-added>
     <div class="hd"><h2 id="h-money">How your money moves</h2><p class="meta"><span class="tc ad">Added</span></p></div>
     <ol class="money cf">
@@ -73,11 +71,9 @@
       <li><b>Completion and delivery</b><span>You pay the balance when your van is complete and delivered.</span></li>
     </ol>
   </section>
+  </div>
 
-  <!-- FILLER photo band -->
-  <div class="dp"><div class="band" data-filler><img src="assets/img/hero-contact.jpg" width="2000" height="740" alt="" loading="lazy" style="object-position:50% 50%"></div></div>
-
-  <!-- 5.7 three layers: one card per third -->
+  <div class="screen has-band">
   <section class="sec dp stack" aria-labelledby="h-layers">
     <div class="hd"><h2 id="h-layers">Your three layers of protection</h2></div>
     <ol class="layers">
@@ -86,11 +82,10 @@
       <li class="ours"><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></li>
     </ol>
   </section>
+  <div class="dp fill"><div class="band" data-filler><img src="assets/img/home/why2-arid.jpg" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 35%"></div></div>
+  </div>
 
-  <!-- FILLER photo band -->
-  <div class="dp"><div class="band" data-filler><img src="assets/img/home/why2-arid.jpg" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 35%"></div></div>
-
-  <!-- 5.8 the directors' signatures: one third each, inside the right two thirds -->
+  <div class="screen">
   <section class="sec dp split" aria-labelledby="h-sign">
     <div class="hd"><h2 id="h-sign">From the directors</h2><!-- TO CONFIRM: names, signature files, photo --></div>
     <div class="bd">
@@ -101,8 +96,9 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 5.9 ADDED: proof we are real. Only a real photo; skip the block if there is none. Photo takes two thirds, words one. -->
+  <div class="screen">
   <section class="sec dp stack proof" aria-labelledby="h-real" data-added>
     <div class="hd"><h2 id="h-real">Where your van is built</h2><p class="meta"><span class="tc ad">Added</span></p></div>
     <div class="row">
@@ -114,8 +110,9 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 5.10 ADDED: sample certificate: the page in the first third, words in the other two -->
+  <div class="screen">
   <section class="sec dp" aria-labelledby="h-cert" data-added>
     <div class="certrow">
       <div class="cert" aria-hidden="true"><h3>Wonderland RV Deposit Promise</h3><i class="l"></i><i class="l"></i><i class="l"></i><i class="l s"></i><i></i><i></i><i class="s"></i><div class="sg"><i></i><i></i></div><small>Sample</small></div>
@@ -125,8 +122,9 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 5.11 what is and is not covered -->
+  <div class="screen">
   <section class="sec dp split" aria-labelledby="h-cover">
     <div class="hd"><h2 id="h-cover">What is and is not covered</h2></div>
     <div class="bd">
@@ -138,8 +136,6 @@
       <p style="margin-top:var(--sp2)">The full detail is in the terms below.</p>
     </div>
   </section>
-
-  <!-- 5.12 terms: an accordion, never in the main text -->
   <section class="sec dp split" aria-labelledby="h-terms">
     <div class="hd"><h2 id="h-terms">Terms</h2></div>
     <div class="bd">
@@ -149,11 +145,10 @@
       </details>
     </div>
   </section>
+  </div>
 
-  <!-- FILLER photo band -->
-  <div class="dp"><div class="band" data-filler><img src="assets/img/where-to-next.jpg" width="2600" height="1171" alt="" loading="lazy" style="object-position:50% 55%"></div></div>
-
-  <!-- 5.13 contact -->
+  <div class="screen s-end has-band">
+  <div class="dp fill"><div class="band" data-filler><img src="assets/img/where-to-next.jpg" width="2600" height="1171" alt="" loading="lazy" style="object-position:50% 55%"></div></div>
   <section class="sec dp split contact" aria-labelledby="h-contact">
     <div class="hd"><h2 id="h-contact">Who to call</h2><!-- TO CONFIRM: number and email --></div>
     <div class="bd">
@@ -161,6 +156,7 @@
       <p class="cf"><a href="tel:+61386920032">(03) 8692 0032</a><br><a href="mailto:sales@wonderlandrv.com.au">sales@wonderlandrv.com.au</a></p>
     </div>
   </section>
+  </div>
 
 </main>
 
@@ -170,6 +166,11 @@
 <script src="assets/js/events-popup.js?v=6"></script>
 <script src="assets/js/ft-calendar.js?v=5"></script>
 <script src="assets/js/factory-tour-popup.js?v=8"></script>
+<script>
+/* the first screen is one window tall: tell the CSS how tall the draft banner and logo bar are. Without JS it assumes 110px. */
+(function () { function f() { var t = 0; [".dp-draft", ".dp-head"].forEach(function (q) { var e = document.querySelector(q); if (e) t += e.offsetHeight; }); document.documentElement.style.setProperty("--top-h", t + "px"); }
+  f(); window.addEventListener("resize", f); window.addEventListener("load", f); })();
+</script>
 <script>
 /* a closed accordion prints nothing: open it for the print and put it back after */
 (function () { var d = [].slice.call(document.querySelectorAll("details")), was = [];

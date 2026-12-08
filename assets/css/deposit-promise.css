@@ -51,7 +51,6 @@ p > .tc:first-of-type { margin-left: .4em; }
 main { padding-bottom: var(--sp5); }
 .sec { padding-top: var(--sp5); }
 h1, main h2 { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; text-wrap: balance; }
-h1::after { content: ""; display: block; width: 64px; height: 4px; background: var(--o); margin-top: var(--sp2); } @media (min-width: 901px) { h1::after { width: 0.7rem; height: 0.05rem; } }
 p + p { margin-top: var(--sp2); }
 /* reading width: the brief caps text at about 680px, even inside the two thirds */
 .bd > p, .txt > p { max-width: 680px; }
@@ -124,10 +123,24 @@ p + p { margin-top: var(--sp2); }
 .contact a { display: inline-block; min-height: 44px; padding: 8px 0; font: 500 var(--t-annt)/1.3 var(--gordita); }
 .foot { margin-top: var(--sp5); border-top: 1px solid var(--g4); } .foot .dp { padding: var(--sp3) 0; font-size: var(--t-cap); line-height: 1.6; color: var(--g2); }
 
+/* screens: on a desktop each .screen is one window tall, its content fits, and the photo band (.fill) takes the height that is left */
+@media (min-width: 901px) {
+  main { padding-bottom: 0; }
+  .screen { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: var(--sp4) 0; }
+  .screen > * + * { margin-top: var(--sp4); }
+  .screen .sec, .screen .dp-top { padding-top: 0; }
+  .screen.has-band { justify-content: flex-start; }
+  .screen.s-top { min-height: calc(100svh - var(--top-h, 110px)); justify-content: flex-start; padding-top: var(--sp3); }
+  .screen.s-end { min-height: calc(100svh - 110px); }
+  .fill { flex: 1 1 0; min-height: 1.5rem; display: flex; }
+  .fill .band { flex: 1; aspect-ratio: auto; margin: 0; position: relative; }
+  .fill .band img { position: absolute; inset: 0; height: 100%; }
+}
+
 /* open items (not confirmed by the directors, accountant or lawyer yet): light grey text. Removed text goes back to normal when signed off. */
 main .cf.cf, main .cf.cf * { color: var(--cf); }
 @media print {
-  .dp-draft, .skip, .btn, .band { display: none !important; }
+  .dp-draft, .skip, .btn, .band, .fill { display: none !important; } .screen { min-height: 0 !important; padding: 0 !important; display: block !important; }
   .sec { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2 { font-size: 18pt; } .promise p { font-size: 15pt; }
   .layers li, .steps li, .terms { break-inside: avoid; } a { color: var(--ink); }
 }
