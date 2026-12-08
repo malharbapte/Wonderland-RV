@@ -196,3 +196,6 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
 /* the handshake is drawn 13 wide by 11 tall on the grid, the other two 13 by 13: scale it up so it reads the same size, with the stroke held at the same rendered weight */
 .money .ic--hs { transform: scale(1.18); transform-origin: 0 50%; }
 .money .ic--hs * { stroke-width: 0.742; }
+
+/* money step titles: all caps, same size, a little tracking (option A) */
+.money b { text-transform: uppercase; letter-spacing: .04em; }
