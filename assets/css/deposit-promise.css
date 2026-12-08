@@ -74,8 +74,7 @@ p + p { margin-top: var(--sp2); }
 
 /* 5.6 how your money moves: a line and three stops */
 .money { list-style: none; display: grid; gap: var(--sp3) var(--gap); } @media (min-width: 901px) { .money { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.money li { position: relative; padding-top: var(--sp3); border-top: 2px solid var(--g4); }
-.money li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--w); border: 2px solid var(--o); }
+.money li { position: relative; }
 
 /* 5.7 three layers */
 .layers { list-style: none; display: grid; gap: var(--gap); } @media (min-width: 901px) { .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -193,3 +192,7 @@ main .steps.cf.cf .sg { color: var(--o); }
 @media (min-width: 901px) { .money .ic { width: 0.65rem; height: 0.65rem; } }
 .money .ic * { stroke-width: 0.875; stroke-linecap: round; stroke-linejoin: round; }
 main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
+
+/* the handshake is drawn 13 wide by 11 tall on the grid, the other two 13 by 13: scale it up so it reads the same size, with the stroke held at the same rendered weight */
+.money .ic--hs { transform: scale(1.18); transform-origin: 0 50%; }
+.money .ic--hs * { stroke-width: 0.742; }
