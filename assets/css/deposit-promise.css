@@ -210,3 +210,7 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
   .s-info .bd { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp2); }
   .s-info .bd > p { max-width: none; margin: 0; }
 }
+
+/* three layers: the photo runs edge to edge and is shorter, cropped around the van (object-position is set on the image) */
+.s-layers .band { border-radius: 0; margin-top: 0; }
+@media (min-width: 901px) { .screen.s-layers { justify-content: center; } .s-layers .fill { flex: 0 0 auto; height: 36svh; min-height: 0; } }
