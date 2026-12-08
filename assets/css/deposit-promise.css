@@ -170,8 +170,8 @@ main .steps.cf.cf .n { color: var(--o); }
 /* section 2: the promise as a pull quote with the site quote mark */
 .pq { margin: 0; position: relative; }
 .pq .qm { display: block; width: 52px; height: auto; fill: var(--o); margin-bottom: var(--sp2); }
-/* desktop: the homepage geometry. Mark is 3.7x the text size and hangs up and left, its bottom-right corner meeting the first letter's top-left corner (0.15rem overlap). */
-@media (min-width: 901px) { .pq { margin-top: 0.8rem; } .pq .qm { position: absolute; right: calc(100% - 0.15rem); bottom: 100%; width: 1.18rem; margin: 0; } .pq p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); } }
+/* desktop: the mark sits inside the column at its left edge, 3.7x the text size, and the text starts to its right */
+@media (min-width: 901px) { .pq { display: grid; grid-template-columns: 1.18rem minmax(0, 1fr); column-gap: var(--sp3); align-items: start; } .pq .qm { width: 1.18rem; margin: 0.06rem 0 0; } }
 .pq p { margin: 0; font: italic 500 var(--t-sub)/1.4 var(--gordita); text-wrap: balance; }
 
 /* section 3: the first line of "How it works" is the sub-heading, the rest is body */
