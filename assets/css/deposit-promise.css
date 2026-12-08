@@ -12,7 +12,7 @@
 @font-face { font-family: "Gordita"; src: url("../fonts/Gordita-Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 
 :root {
-  --o: #DB7627; --ink: #1d1d1b; --g1: #3f3f3d; --g2: #6a6a67; --g3: #b4b4b0; --g4: #dcdcd8; --g5: #f2f2f1; --w: #fff;
+  --o: #DB7627; --orange: #DB7627; --orange-deep: #DB7627; --orange-hover: #C4681E; --dim: #6b6158; --cf: #8c8c88; /* orange and dim: the factory tour pop-up reads these names */ --ink: #1d1d1b; --g1: #3f3f3d; --g2: #6a6a67; --g3: #b4b4b0; --g4: #dcdcd8; --g5: #f2f2f1; --w: #fff;
   --aviano: "Aviano Sans", "Trebuchet MS", sans-serif; --gordita: "Gordita", "Helvetica Neue", Arial, sans-serif;
   /* phone */
   --t-heading: 30px; --t-sub: 22px; --t-body: 16px; --t-annt: 17px; --t-annb: 16px; --t-cap: 13px; --t-btn: 16px; --lh-body: 1.6;
@@ -23,7 +23,7 @@
   :root { --scale-col: min(80vw, calc(1280px + max(0px, 100vw - 1600px) * 0.3)); }
   html { font-size: calc(var(--scale-col) / 16.24); }
   :root {
-    --t-heading: 0.56rem; --t-sub: 0.32rem; --t-body: 0.22rem; --t-annt: 0.20rem; --t-annb: max(0.18rem, 13px); --t-cap: max(0.14rem, 11px); --t-btn: 0.24rem;
+    --t-heading: 0.56rem; --t-sub: 0.32rem; --t-body: max(0.22rem, 16px); --t-annt: max(0.20rem, 16px); --t-annb: max(0.18rem, 16px); --t-cap: max(0.14rem, 13px); --t-btn: 0.24rem; /* the site scale, but reading text never under 16px and captions never under 13px (brief section 6) */
     --col: 16.24rem; --gap: 0.23rem; --sp1: 0.1rem; --sp2: 0.2rem; --sp3: 0.3rem; --sp4: 0.5rem; --sp5: 0.8rem; --rad: 0.06rem;
   }
 }
@@ -53,6 +53,8 @@ main { padding-bottom: var(--sp5); }
 h1, main h2 { font: 900 var(--t-heading)/1.08 var(--aviano); text-transform: uppercase; text-wrap: balance; }
 h1::after { content: ""; display: block; width: 64px; height: 4px; background: var(--o); margin-top: var(--sp2); } @media (min-width: 901px) { h1::after { width: 0.7rem; height: 0.05rem; } }
 p + p { margin-top: var(--sp2); }
+/* reading width: the brief caps text at about 680px, even inside the two thirds */
+.bd > p, .txt > p { max-width: 680px; }
 
 /* split: the heading takes the left third, the text the right two thirds */
 .split { display: grid; gap: var(--sp2) var(--gap); align-items: start; }
@@ -122,6 +124,8 @@ p + p { margin-top: var(--sp2); }
 .contact a { display: inline-block; min-height: 44px; padding: 8px 0; font: 500 var(--t-annt)/1.3 var(--gordita); }
 .foot { margin-top: var(--sp5); border-top: 1px solid var(--g4); } .foot .dp { padding: var(--sp3) 0; font-size: var(--t-cap); line-height: 1.6; color: var(--g2); }
 
+/* open items (not confirmed by the directors, accountant or lawyer yet): light grey text. Removed text goes back to normal when signed off. */
+main .cf.cf, main .cf.cf * { color: var(--cf); }
 @media print {
   .dp-draft, .skip, .btn, .band { display: none !important; }
   .sec { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2 { font-size: 18pt; } .promise p { font-size: 15pt; }
