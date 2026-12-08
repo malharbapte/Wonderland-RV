@@ -187,3 +187,9 @@ main .steps.cf.cf .n { color: var(--o); }
 main .steps.cf.cf .sg { color: var(--o); }
 /* how it works and how your money moves are one section: the money steps run full width under the copy */
 .split > .money { grid-column: 1 / -1; margin-top: var(--sp4); }
+
+/* money step icons: Streamline Core Line (14px grid), one stroke weight for all three, 6.25% of the grid like the site's 1.5px on 24px */
+.money .ic { display: block; width: 40px; height: 40px; margin-bottom: var(--sp2); }
+@media (min-width: 901px) { .money .ic { width: 0.65rem; height: 0.65rem; } }
+.money .ic * { stroke-width: 0.875; stroke-linecap: round; stroke-linejoin: round; }
+main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
