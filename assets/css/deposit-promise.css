@@ -139,13 +139,13 @@ p + p { margin-top: var(--sp2); }
 
 /* hero: the photo runs edge to edge under the logo bar, with the title and intro set in white on it. The tint is flat, no gradient. */
 .hero { position: relative; min-height: 360px; background: #1d1d1b; overflow: hidden; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; } /* on a desktop the box has the photo's own proportions, so cover crops nothing */
 .hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); }
-.hero-in { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0 var(--pad) 32px; }
+.hero-in { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; padding-bottom: 32px; }
 .hero h1 { color: #fff; }
 .hero-sub { padding: var(--sp3) 0; }
-.hero-sub p { margin: 0; font: 400 var(--t-sub)/1.3 var(--gordita); text-align: center; text-wrap: balance; }
-@media (min-width: 901px) { .hero { min-height: 8rem; } .hero-in { padding-bottom: 0.6rem; } .hero-sub { padding: var(--sp4) 0; } .screen.s-top { padding: 0; } .screen.s-top > * + * { margin-top: 0; } }
+.hero-sub p { margin: 0; font: 400 var(--t-sub)/1.3 var(--gordita); text-align: left; }
+@media (min-width: 901px) { .hero { flex: none; min-height: 0; aspect-ratio: 2600 / 879; } .hero-in { padding-bottom: 0.6rem; } .hero-sub { flex: 1; display: flex; align-items: center; padding: var(--sp4) 0; } .screen.s-top { padding: 0; } .screen.s-top > * + * { margin-top: 0; } }
 /* section 2: a grey pane from edge to edge */
 .s-grey { background: var(--g5); padding-bottom: var(--sp5); }
 .s-grey .promise { background: var(--w); }
