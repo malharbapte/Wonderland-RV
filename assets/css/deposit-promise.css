@@ -66,17 +66,11 @@ p + p { margin-top: var(--sp2); }
 @media (min-width: 901px) { .dp-top.split > .hd { grid-column: 1 / 3; } .dp-top.split > .bd { grid-column: 3; } }
 
 /* 5.3 the promise: the block a skimming reader must see */
-.promise { background: var(--g5); border-left: 6px solid var(--o); border-radius: 0 var(--rad) var(--rad) 0; padding: var(--sp3); }
-.promise p { font: 500 var(--t-sub)/1.4 var(--gordita); text-wrap: balance; } @media (min-width: 901px) { .promise p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap) - var(--sp3)); } }
 
 /* photo bands: inside the margins, on the column */
 .band { margin-top: var(--sp5); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--rad); background: var(--g5); } .band img { width: 100%; height: 100%; object-fit: cover; } @media (min-width: 901px) { .band { aspect-ratio: 3 / 1; } }
 
-/* 5.4 steps: two by two inside the two thirds, so every cell is one third */
-.steps { list-style: none; display: grid; gap: var(--sp3) var(--gap); counter-reset: s; } @media (min-width: 901px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.steps li { counter-increment: s; background: var(--w); border-radius: var(--rad); padding: var(--sp3); }
-.steps li::before { content: counter(s); display: block; font: 900 var(--t-num)/.9 var(--aviano); color: var(--o); margin-bottom: var(--sp1); }
-.steps b, .money b, .layers b { display: block; font: 700 var(--t-annt)/1.3 var(--gordita); margin-bottom: 4px; } .steps span, .money span { font-size: var(--t-annb); line-height: 1.5; color: var(--g1); }
+.money b, .layers b { display: block; font: 700 var(--t-annt)/1.3 var(--gordita); margin-bottom: 4px; } .money span { font-size: var(--t-annb); line-height: 1.5; color: var(--g1); }
 
 /* 5.6 how your money moves: a line and three stops */
 .money { list-style: none; display: grid; gap: var(--sp3) var(--gap); } @media (min-width: 901px) { .money { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -148,13 +142,31 @@ p + p { margin-top: var(--sp2); }
 @media (min-width: 901px) { .hero { flex: 1 1 0; min-height: 8rem; } .hero-in { padding-bottom: 0.6rem; } .hero-sub { padding: var(--sp5) 0; } .screen.s-top { padding: 0; } .screen.s-top > * + * { margin-top: 0; } }
 /* section 2: a grey pane from edge to edge */
 .s-grey { background: var(--g5); padding-bottom: var(--sp5); }
-.s-grey .promise { background: var(--w); }
 main .s-grey .cf.cf, main .s-grey .cf.cf * { color: #74746f; }
 
 /* open items (not confirmed by the directors, accountant or lawyer yet): light grey text. Removed text goes back to normal when signed off. */
 main .cf.cf, main .cf.cf * { color: var(--cf); }
 @media print {
   .dp-draft, .skip, .btn, .band, .fill { display: none !important; } .hero { min-height: 0; background: none; } .hero-img, .hero::after { display: none; } .hero-in { position: static; } .hero h1 { color: #000; } .screen { min-height: 0 !important; padding: 0 !important; display: block !important; }
-  .sec { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2 { font-size: 18pt; } .promise p { font-size: 15pt; }
-  .layers li, .steps li, .terms { break-inside: avoid; } a { color: var(--ink); }
+  .sec { padding-top: 24px; break-inside: avoid; } body { font-size: 12pt; } h1 { font-size: 24pt; } main h2 { font-size: 18pt; }
+  .layers li, .steps details, .terms { break-inside: avoid; } a { color: var(--ink); }
 }
+
+/* section 2: the four steps as an accordion, numeral left, title and body to its right */
+.steps { --num-w: 56px; border-bottom: 1px solid var(--g3); }
+@media (min-width: 901px) { .steps { --num-w: 1.1rem; } }
+.steps details { border-top: 1px solid var(--g3); }
+.steps summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: var(--num-w) 1fr auto; align-items: center; gap: var(--sp3); min-height: 48px; padding: var(--sp3) 0; }
+.steps summary::-webkit-details-marker { display: none; }
+.steps summary::after { content: "+"; font: 400 var(--t-sub)/1 var(--gordita); color: var(--o); }
+.steps details[open] summary::after { content: "\2212"; }
+.steps summary:focus-visible { outline: 2px solid var(--o); outline-offset: 4px; }
+.steps .n { font: 900 var(--t-num)/.9 var(--aviano); }
+main .steps.cf.cf .n { color: var(--o); }
+.steps summary b { font: 700 var(--t-sub)/1.2 var(--gordita); }
+.steps details > p { margin: 0; padding: 0 0 var(--sp3) calc(var(--num-w) + var(--sp3)); max-width: 680px; font-size: var(--t-annb); line-height: 1.5; }
+/* section 2: the promise as a pull quote with the site quote mark */
+.pq { margin: 0; }
+.pq .qm { display: block; width: 44px; height: auto; fill: var(--o); margin-bottom: var(--sp2); }
+@media (min-width: 901px) { .pq .qm { width: 0.6rem; } .pq p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); } }
+.pq p { margin: 0; font: italic 500 var(--t-sub)/1.4 var(--gordita); text-wrap: balance; }
