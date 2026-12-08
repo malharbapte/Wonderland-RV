@@ -208,6 +208,5 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
 /* desktop: the text uses the full column: sub-heading across, the two paragraphs side by side */
 @media (min-width: 901px) {
   .s-info .bd { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp2); }
-  .s-info .bd > p { max-width: calc((var(--col) - 2 * var(--gap)) / 3 * 2 + var(--gap)); margin: 0; }
-  .s-info .bd > p.lead { max-width: none; }
+  .s-info .bd > p { max-width: none; margin: 0; }
 }
