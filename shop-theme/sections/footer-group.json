@@ -1,0 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "wl_footer": {
+      "type": "wl-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "wl_footer"
+  ]
+}

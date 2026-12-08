@@ -1,0 +1,84 @@
+{%- assign wl_parts = product.description | split: '<h3>' -%}
+{%- assign wl_lead = wl_parts[0] | split: '</p>' -%}
+{%- capture wl_desc -%}
+  <div class="wl-tabs__col">
+    {%- if wl_lead[1] != blank -%}{{ wl_lead[1] }}</p>{%- endif -%}
+    <h3>What's included</h3>
+    <ul><li>Wonderland RV Reclining Camp Chair</li><li>Carry bag</li></ul>
+    {%- for part in wl_parts offset: 1 -%}<h3>{{ part | remove: '<li>Carry bag included</li>' }}{%- endfor -%}
+  </div>
+{%- endcapture -%}
+{%- capture wl_ship -%}
+  <div class="wl-tabs__col"><p>Pick up free from Outbound RVs, Unit 58B Lara Way, Campbellfield VIC 3061, or have it posted to you. Postage is calculated at checkout.</p></div>
+{%- endcapture -%}
+{%- capture wl_ret -%}
+  <div class="wl-tabs__col"><p>No change-of-mind returns. If your chair arrives faulty or damaged, let us know within 14 days and we'll replace it or refund you, whichever you prefer.</p><p><a href="/policies/refund-policy">Read the refund policy</a></p></div>
+{%- endcapture -%}
+
+<section class="wl-tabs" id="wl-tabs" {{ section.shopify_attributes }}>
+  <div class="wl-tabs__desktop">
+    <div class="wl-tabs__list" role="tablist">
+      <button type="button" role="tab" id="wl-t-description" aria-selected="true" aria-controls="wl-p-description" data-tab="description">Description</button>
+      <button type="button" role="tab" id="wl-t-shipping" aria-selected="false" aria-controls="wl-p-shipping" data-tab="shipping">Shipping</button>
+      <button type="button" role="tab" id="wl-t-returns" aria-selected="false" aria-controls="wl-p-returns" data-tab="returns">Returns</button>
+    </div>
+    <div class="wl-tabs__panel" role="tabpanel" id="wl-p-description" aria-labelledby="wl-t-description">{{ wl_desc }}</div>
+    <div class="wl-tabs__panel" role="tabpanel" id="wl-p-shipping" aria-labelledby="wl-t-shipping" hidden>{{ wl_ship }}</div>
+    <div class="wl-tabs__panel" role="tabpanel" id="wl-p-returns" aria-labelledby="wl-t-returns" hidden>{{ wl_ret }}</div>
+  </div>
+  <div class="wl-tabs__mobile">
+    <details open><summary>Description</summary>{{ wl_desc }}</details>
+    <details><summary>Shipping</summary>{{ wl_ship }}</details>
+    <details><summary>Returns</summary>{{ wl_ret }}</details>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('wl-tabs');
+    if (!root) return;
+    var tabs = root.querySelectorAll('[role=tab]');
+    var panels = root.querySelectorAll('[role=tabpanel]');
+    function show(name) {
+      tabs.forEach(function (t) { var on = t.dataset.tab === name; t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.id !== 'wl-p-' + name; });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+    document.addEventListener('wl:tab', function (e) {
+      show(e.detail);
+      var mobile = root.querySelectorAll('.wl-tabs__mobile details');
+      mobile.forEach(function (d) { d.open = d.textContent.trim().toLowerCase().indexOf(e.detail) === 0; });
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .wl-tabs { max-width:1440px; margin:48px auto 0; padding:0 32px 64px; }
+  .wl-tabs__list { display:flex; justify-content:center; gap:48px; border-bottom:1px solid #D9D6D6; }
+  .wl-tabs__list button { font-family:var(--wl-aviano); text-transform:uppercase; word-spacing:.09em; font-size:15px; color:#605F5F; background:none; border:0; padding:16px 4px; margin-bottom:-1px; border-bottom:3px solid transparent; cursor:pointer; }
+  .wl-tabs__list button[aria-selected=true] { color:#191718; border-bottom-color:#DB7627; }
+  .wl-tabs__list button:hover { color:#DB7627; }
+  .wl-tabs__panel { padding-top:36px; }
+  .wl-tabs__col { max-width:760px; margin:0 auto; text-align:left; font-size:16px; line-height:1.65; color:#3B3737; }
+  .wl-tabs__col p { margin:0 0 16px; }
+  .wl-tabs__col h3 { font-family:var(--wl-aviano); text-transform:uppercase; word-spacing:.09em; font-size:15px; color:#191718; margin:32px 0 12px; padding-top:20px; border-top:1px solid #D9D6D6; }
+  .wl-tabs__col ul { margin:0; padding-left:20px; } .wl-tabs__col li { margin:0 0 6px; }
+  .wl-tabs__col a { color:#DB7627; }
+  .wl-tabs__mobile { display:none; }
+  @media (max-width:749px) {
+    .wl-tabs { padding:0 20px 48px; margin-top:32px; }
+    .wl-tabs__desktop { display:none; }
+    .wl-tabs__mobile { display:block; border-top:1px solid #D9D6D6; }
+    .wl-tabs__mobile details { border-bottom:1px solid #D9D6D6; }
+    .wl-tabs__mobile summary { list-style:none; cursor:pointer; padding:18px 0; font-family:var(--wl-aviano); text-transform:uppercase; word-spacing:.09em; font-size:14px; color:#191718; display:flex; justify-content:space-between; }
+    .wl-tabs__mobile summary::-webkit-details-marker { display:none; }
+    .wl-tabs__mobile summary::after { content:'+'; color:#DB7627; font-size:20px; line-height:1; }
+    .wl-tabs__mobile details[open] summary::after { content:'\2212'; }
+    .wl-tabs__mobile .wl-tabs__col { padding-bottom:16px; }
+    .wl-tabs__mobile .wl-tabs__col h3 { margin-top:24px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{ "name": "WL product tabs", "settings": [], "presets": [ { "name": "WL product tabs" } ] }
+{% endschema %}

@@ -1,0 +1,95 @@
+{%- assign wl_menu = section.settings.menu | default: linklists["wl-preview-menu"] -%}
+<header class="wl-hd" id="wl-hd" {{ section.shopify_attributes }}>
+  <div class="wl-hd__row">
+    <a class="wl-hd__logo" href="{{ section.settings.logo_url }}" aria-label="Wonderland RV">
+      <img src="{{ 'wl-logo.svg' | asset_url }}" alt="Wonderland RV" width="312" height="36">
+    </a>
+    <nav class="wl-hd__nav" aria-label="Main">
+      <ul class="wl-hd__list">
+        {%- for link in wl_menu.links -%}
+          <li><a href="{{ link.url }}"{% if link.url contains "wonderlandrv.com.au" %} rel="noopener"{% endif %}>{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+      <a class="wl-hd__icon" href="{{ routes.search_url }}" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      </a>
+      <a class="wl-hd__icon wl-hd__cart" href="{{ routes.cart_url }}" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="wl-hd__count">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+    </nav>
+    <button class="wl-hd__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="wl-drawer"><span></span><span></span><span></span></button>
+  </div>
+  <div class="wl-hd__drawer" id="wl-drawer" hidden>
+    <ul>
+      {%- for link in wl_menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title | upcase }}<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#DB7627" stroke-width="1.6"><path d="M2 2l8 8-8 8"/></svg></a></li>
+      {%- endfor -%}
+      <li><a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' }}">{{ section.settings.phone }}<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#DB7627" stroke-width="1.6"><path d="M2 2l8 8-8 8"/></svg></a></li>
+    </ul>
+  </div>
+</header>
+<script>
+  (function(){var h=document.getElementById('wl-hd');if(!h)return;var b=h.querySelector('.wl-hd__burger'),d=h.querySelector('.wl-hd__drawer');
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));d.hidden=o;h.classList.toggle('is-open',!o);});})();
+</script>
+
+{% stylesheet %}
+  .wl-hd { position:sticky; top:0; z-index:50; background:#fff; }
+  .wl-hd__row { max-width:1280px; margin:0 auto; padding:40px 0 20px; display:flex; align-items:center; }
+  .wl-hd__logo { display:block; flex:0 0 auto; line-height:0; }
+  .wl-hd__logo img { width:312px; height:auto; display:block; }
+  .wl-hd__nav { flex:1 1 auto; display:flex; align-items:center; justify-content:flex-end; margin-right:0; }
+  .wl-hd__list { list-style:none; margin:0; padding:0; display:flex; }
+  .wl-hd__list a { white-space:nowrap; display:block; padding:13px 7px; line-height:1; height:40px; box-sizing:border-box; font-family:'WL Aviano','Arial Black',sans-serif; font-size:15px; font-weight:400; text-transform:lowercase; letter-spacing:0; word-spacing:.09em; color:#1D1D1B; text-decoration:none; transition:color .3s; }
+  .wl-hd__list a:hover, .wl-hd__list a:focus-visible { color:#DB7627; }
+  .wl-hd__icon { position:relative; display:flex; align-items:center; justify-content:center; width:36px; height:45px; }
+  .wl-hd__count { position:absolute; top:6px; right:4px; min-width:16px; height:16px; padding:0 4px; box-sizing:border-box; background:#DB7627; color:#fff; font:500 10px/16px 'WL Gordita',Arial,sans-serif; text-align:center; }
+  .wl-hd .wl-hd__cta { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; height:42px; box-sizing:border-box; padding:0 22px; background:#DB7627; color:#fff; font-family:"WL Aviano","Arial Black",sans-serif; font-size:18px; font-weight:400; text-transform:lowercase; letter-spacing:0; word-spacing:.09em; white-space:nowrap; text-decoration:none; border-radius:1px; transition:background-color .3s, color .3s, box-shadow .3s; }
+  .wl-hd .wl-hd__cta:hover, .wl-hd .wl-hd__cta:focus-visible { background:#fff; color:#DB7627; box-shadow:rgb(219,118,39) 0 0 0 2px inset; }
+  .wl-hd__burger, .wl-hd__drawer { display:none; }
+  @media (max-width:1380px) { .wl-hd__row { padding-left:32px; padding-right:32px; } .wl-hd__logo img { width:260px; } .wl-hd__list a { padding:13px 7px; } .wl-hd .wl-hd__cta { padding:0 16px; font-size:16px; } }
+  @media (max-width:1180px) { .wl-hd__row { padding-left:24px; padding-right:24px; } .wl-hd__logo img { width:230px; } .wl-hd__list a { padding:13px 8px; } .wl-hd .wl-hd__cta { min-width:0; } }
+  @media (max-width:899px) { .wl-hd .wl-hd__cta { display:none !important; } }
+  @media (max-width:1023px) {
+    .wl-hd .wl-hd__cta { display:none; }
+    .wl-hd__row { padding:0 30px; height:105px; }
+    .wl-hd__logo img { width:207px; }
+    .wl-hd__list { display:none; }
+    .wl-hd__nav { margin-right:5px; }
+    .wl-hd__cart { width:36px; }
+    .wl-hd__burger { display:flex; flex-direction:column; justify-content:center; gap:7px; width:30px; height:30px; padding:0; background:none; border:0; cursor:pointer; }
+    .wl-hd__burger span { display:block; height:2px; background:#1D1D1B; }
+    .wl-hd.is-open .wl-hd__burger span:first-child, .wl-hd.is-open .wl-hd__burger span:last-child { display:none; }
+    .wl-hd__drawer:not([hidden]) { display:block; position:absolute; left:0; right:0; top:100%; background:#F7F6F5; padding:46px 50px 60px; max-height:calc(100vh - 105px); overflow:auto; }
+    .wl-hd__dcta { display:block; text-align:center; padding:12px !important; font-size:16px !important; text-decoration:none; }
+    .wl-hd__drawer ul { list-style:none; margin:16px 0 0; padding:0; }
+    .wl-hd__drawer li { border-bottom:1px solid #E3E3E3; }
+    .wl-hd__drawer li a { display:flex; align-items:center; justify-content:space-between; padding:24px 0; line-height:20px; font-family:'WL Aviano','Arial Black',sans-serif; font-size:16px; letter-spacing:0; word-spacing:.09em; color:#33373D; text-decoration:none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WL header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "text", "id": "logo_url", "label": "Logo link", "default": "/" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "BUILD YOUR CARAVAN" },
+    { "type": "text", "id": "cta_url", "label": "Button link", "default": "https://wonderlandrv.com.au/build-your-caravan" },
+    { "type": "text", "id": "phone", "label": "Phone (menu on phones)", "default": "03 9958 6708" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "range" },
+        { "type": "text", "id": "url", "label": "URL", "default": "https://wonderlandrv.com.au/range/" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [ { "name": "WL header" } ]
+}
+{% endschema %}

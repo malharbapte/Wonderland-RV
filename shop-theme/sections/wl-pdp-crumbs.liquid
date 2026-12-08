@@ -1,0 +1,13 @@
+<nav class="wl-crumbs" aria-label="Breadcrumb" {{ section.shopify_attributes }}>
+  <a href="/">Home</a><span aria-hidden="true">&gt;</span><a href="/collections/accessories">Accessories</a><span aria-hidden="true">&gt;</span><span aria-current="page">{{ product.title }}</span>
+</nav>
+{% stylesheet %}
+  .wl-crumbs { max-width:1440px; margin:0 auto; padding:22px 32px 0; font-family:var(--wl-gordita); font-size:13px; color:#605F5F; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  .wl-crumbs a { color:#605F5F; text-decoration:none; }
+  .wl-crumbs a:hover { color:#DB7627; }
+  .wl-crumbs [aria-current] { color:#191718; }
+  @media (max-width:749px) { .wl-crumbs { padding:16px 20px 0; } }
+{% endstylesheet %}
+{% schema %}
+{ "name": "WL breadcrumb", "settings": [], "presets": [ { "name": "WL breadcrumb" } ] }
+{% endschema %}

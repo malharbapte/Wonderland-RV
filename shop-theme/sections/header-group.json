@@ -1,0 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:names.header",
+  "sections": {
+    "wl_header": {
+      "type": "wl-header",
+      "blocks": {
+        "l1": {"type":"link","settings":{"label":"range","url":"https://wonderlandrv.com.au/range/"}},
+        "l2": {"type":"link","settings":{"label":"buy now","url":"https://wonderlandrv.com.au/stock/"}},
+        "l3": {"type":"link","settings":{"label":"events","url":"https://wonderlandrv.com.au/events/"}},
+        "l4": {"type":"link","settings":{"label":"about","url":"https://wonderlandrv.com.au/about/"}},
+        "l5": {"type":"link","settings":{"label":"media","url":"https://wonderlandrv.com.au/media/"}},
+        "l6": {"type":"link","settings":{"label":"shop","url":"/collections/all"}},
+        "l7": {"type":"link","settings":{"label":"contact","url":"https://wonderlandrv.com.au/contact-us/"}}
+      },
+      "block_order": ["l1","l2","l3","l4","l5","l6","l7"],
+      "settings": {}
+    }
+  },
+  "order": ["wl_header"]
+}

@@ -1,0 +1,58 @@
+<section class="wl-hero" {{ section.shopify_attributes }}>
+  <picture class="wl-hero__pic">
+    {%- if section.settings.image_mobile != blank -%}
+      <source media="(max-width: 749px)" srcset="{{ section.settings.image_mobile | image_url: width: 1310 }}">
+    {%- endif -%}
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 2048 }}" width="2048" height="1152" loading="eager" fetchpriority="high" alt="{{ section.settings.image.alt | escape }}">
+    {%- endif -%}
+  </picture>
+  <div class="wl-hero__shade" aria-hidden="true"></div>
+  <div class="wl-hero__text">
+    <span class="wl-hero__quote" aria-hidden="true">&ldquo;</span>
+    <h1 class="wl-hero__title">
+      <span class="wl-hero__l1">{{ section.settings.line_one }}</span>
+      <span class="wl-hero__box">{{ section.settings.line_two }}</span>
+    </h1>
+    {%- if section.settings.button_label != blank -%}
+      <a class="button wl-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wl-hero { position:relative; overflow:hidden; background:#fff; width:100%; min-height:80vh; height:56.25vw; }
+  .wl-hero__pic, .wl-hero__pic img { position:absolute; inset:0; display:block; width:100%; height:100%; }
+  .wl-hero__pic img { object-fit:cover; object-position:50% 50%; }
+  .wl-hero__shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,15,40,.34) 0%, rgba(5,15,40,.14) 28%, rgba(5,15,40,0) 46%); pointer-events:none; }
+  .wl-hero__text { position:absolute; z-index:2; left:4.5%; top:10%; max-width:48%; color:#fff; }
+  .wl-hero__quote { display:block; font-family:var(--wl-aviano); font-size:clamp(48px,5vw,80px); line-height:.62; height:.42em; color:#fff; margin:0 0 .12em; }
+  .wl-hero__title { margin:0 0 18px 2vw; color:#fff; font-family:var(--wl-aviano); text-transform:uppercase; letter-spacing:0; word-spacing:.09em; font-size:clamp(22px,2.5vw,38px); line-height:1.34; font-weight:900; }
+  .wl-hero__title span { display:block; width:fit-content; color:#fff; }
+  .wl-hero__box { background:#DB7627; padding:.18em .5em .16em; margin-top:.28em; }
+  .wl-hero__btn { display:inline-block; text-decoration:none; margin-left:2vw; }
+  @media (max-width:749px) {
+    .wl-hero { height:auto; min-height:0; padding-bottom:96px; }
+    .wl-hero__pic { position:relative; inset:auto; aspect-ratio:4/5; }
+    .wl-hero__shade { inset:0 0 96px 0; background:linear-gradient(180deg, rgba(5,15,40,.42) 0%, rgba(5,15,40,.16) 26%, rgba(5,15,40,0) 42%); }
+    .wl-hero__text { display:contents; }
+    .wl-hero__quote { position:absolute; z-index:2; left:6%; top:3.2%; font-size:44px; }
+    .wl-hero__title { position:absolute; z-index:2; left:6%; top:8.5%; margin:0 0 0 30px; font-size:clamp(13px,3.9vw,16px); }
+    .wl-hero__btn { position:absolute; z-index:2; left:6%; bottom:24px; margin:0; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WL hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (16:9)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Phone photo (4:5)" },
+    { "type": "text", "id": "line_one", "label": "Headline line 1", "default": "Camp gear made for" },
+    { "type": "text", "id": "line_two", "label": "Headline line 2 (orange box)", "default": "the way you travel" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "shop the chair" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "/products/wonderland-rv-camping-chair" }
+  ],
+  "presets": [ { "name": "WL hero" } ]
+}
+{% endschema %}

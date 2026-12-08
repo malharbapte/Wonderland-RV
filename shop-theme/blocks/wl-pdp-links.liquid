@@ -1,0 +1,28 @@
+<div class="wl-plinks">
+  <a href="/pages/contact">Ask a question</a>
+  <a href="#wl-tabs" data-wl-jump="shipping">Delivery &amp; returns</a>
+  <button type="button" class="wl-plinks__share" data-wl-share>Share</button>
+</div>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    var share = root && root.querySelector('[data-wl-share]');
+    if (share) share.addEventListener('click', function () {
+      var data = { title: document.title, url: location.href.split('#')[0] };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(function () { share.textContent = 'Link copied'; setTimeout(function () { share.textContent = 'Share'; }, 2000); }); }
+    });
+    var jump = root && root.querySelector('[data-wl-jump]');
+    if (jump) jump.addEventListener('click', function () {
+      document.dispatchEvent(new CustomEvent('wl:tab', { detail: 'shipping' }));
+    });
+  })();
+</script>
+{% stylesheet %}
+  .wl-plinks { display:flex; flex-wrap:wrap; gap:8px 24px; }
+  .wl-plinks a, .wl-plinks button { font-family:var(--wl-gordita); font-size:14px; color:#605F5F; text-decoration:underline; text-underline-offset:3px; background:none; border:0; padding:0; cursor:pointer; }
+  .wl-plinks a:hover, .wl-plinks button:hover { color:#DB7627; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "WL product links", "settings": [], "presets": [ { "name": "WL product links" } ] }
+{% endschema %}

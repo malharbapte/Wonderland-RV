@@ -1,0 +1,10 @@
+{%- assign wl_p = closest.product | default: product -%}
+{%- if wl_p.available -%}
+  <p class="wl-stock"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="#2F8F4E" stroke-width="2" stroke-linecap="square"/></svg><span>In stock</span></p>
+{%- endif -%}
+{% stylesheet %}
+  .wl-stock { display:flex; align-items:center; gap:8px; margin:0; font-size:15px; color:#2F8F4E; font-weight:500; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "WL in stock", "settings": [], "presets": [ { "name": "WL in stock" } ] }
+{% endschema %}

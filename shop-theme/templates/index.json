@@ -1,0 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "wl_hero": {
+      "type": "wl-hero",
+      "settings": {
+        "image": "shopify://shop_images/wl-hero-camp-16x9.webp",
+        "image_mobile": "shopify://shop_images/wl-hero-camp-4x5.webp",
+        "line_one": "Camp gear made for",
+        "line_two": "the way you travel",
+        "button_label": "shop the chair",
+        "button_link": "/products/wonderland-rv-camping-chair"
+      }
+    },
+    "wl_featured": {
+      "type": "wl-featured",
+      "settings": {
+        "heading": "shop",
+        "product": "wonderland-rv-camping-chair"
+      }
+    },
+    "wl_policy": {
+      "type": "wl-policy",
+      "blocks": {
+        "p1": {
+          "type": "item",
+          "settings": {
+            "heading": "Shipping",
+            "text": "Pick up free from Outbound RVs, Campbellfield, or have it posted."
+          }
+        },
+        "p2": {
+          "type": "item",
+          "settings": {
+            "heading": "Secure checkout",
+            "text": "Pay securely through Shopify checkout."
+          }
+        },
+        "p3": {
+          "type": "item",
+          "settings": {
+            "heading": "Questions",
+            "text": "Call us on 03 9958 6708."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "wl_hero",
+    "wl_featured",
+    "wl_policy"
+  ]
+}

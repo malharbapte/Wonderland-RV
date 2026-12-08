@@ -1,0 +1,14 @@
+{%- assign wl_p = closest.product | default: product -%}
+{%- assign wl_parts = wl_p.description | split: '<h3>' -%}
+{%- assign wl_lead = wl_parts[0] | split: '</p>' -%}
+<div class="wl-intro">
+  {%- if wl_lead[0] != blank -%}{{ wl_lead[0] }}</p>{%- endif -%}
+  {%- if wl_lead[1] != blank -%}{{ wl_lead[1] }}</p>{%- endif -%}
+</div>
+{% stylesheet %}
+  .wl-intro p { margin:0 0 12px; font-size:16px; line-height:1.6; color:#3B3737; }
+  .wl-intro p strong { font-family:var(--wl-gordita); font-weight:500; color:#191718; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "WL tagline and intro", "settings": [], "presets": [ { "name": "WL tagline and intro" } ] }
+{% endschema %}
