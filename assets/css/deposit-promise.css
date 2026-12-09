@@ -260,3 +260,29 @@ html { overflow-anchor: none; }
 .layers-wrap .steps .n { transition: color .56s cubic-bezier(.37, 0, .63, 1); }
 main .layers-wrap .steps details:last-child .n { color: var(--ink); }
 main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
+
+/* CTA: orange, white text, same hover and click as the site's dream-van button */
+.btn { background: var(--o); color: #fff; border: 0; box-shadow: inset 0 0 0 2px var(--o); text-transform: uppercase; letter-spacing: .04em; transition: background .42s ease, color .42s ease; }
+.btn:hover, .btn:focus-visible { background: #fff; color: var(--o); }
+.btn:active { background: var(--o); color: #fff; }
+.proof .lead { font: 400 var(--t-sub)/1.3 var(--gordita); }
+.ph.mock { aspect-ratio: 3 / 2; }
+.s-end .band { position: relative; }
+.s-end .band::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .3); }
+@media (min-width: 901px) {
+  /* directors: four across, equally spaced */
+  .s-dir .split > .hd, .s-dir .split > .bd { grid-column: 1 / -1; }
+  .s-dir .sign { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* factory: words in the right third, the button drops to the foot of the photo */
+  .proof .row { align-items: stretch; }
+  .proof .ft { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .proof .ft .btn { margin-top: var(--sp3); }
+  /* what you receive: words left, mockup right */
+  .certrow > .txt { grid-column: 1; } .certrow > .mock { grid-column: 2 / 4; }
+  /* who to call: white words over the right third of the photo */
+  .screen.s-end { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .s-end > .fill, .s-end > .contact { grid-area: 1 / 1; }
+  .s-end .contact { margin-top: 0; padding-top: 0; align-self: center; justify-self: center; grid-template-columns: repeat(3, minmax(0, 1fr)); z-index: 1; }
+  .s-end .contact > .hd, .s-end .contact > .bd { grid-column: 3; }
+  main .s-end .contact h2, main .s-end .contact p, main .s-end .contact a, main .s-end .contact .cf.cf, main .s-end .contact .cf.cf * { color: #fff; }
+}
