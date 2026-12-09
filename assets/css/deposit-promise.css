@@ -218,7 +218,7 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
 /* one rhythm: every section, and every full-width photo, is the same distance from the one before it. No screen is stretched to the window any more. */
 .s-end .band { border-radius: 0; margin-top: 0; }
 @media (min-width: 901px) {
-  :root { --sec-gap: 1rem; }
+  :root { --sec-gap: 1.5rem; }
   .screen { min-height: 0; padding: 0; justify-content: flex-start; }
   .screen.s-top { min-height: calc(100svh - var(--top-h, 110px)); padding-top: var(--sp3); }
   .screen.s-photo { padding: 0; }

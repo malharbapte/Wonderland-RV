@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Slab enlarge animation: four samples</title><link rel="stylesheet" href="assets/css/deposit-promise.css?v=35"><style>.wrap{padding:var(--sp5) 0 1.6rem}.lab{font:700 var(--t-annb)/1.4 var(--gordita);width:var(--col);max-width:100%;margin:0 auto var(--sp4)}.lab span{color:var(--o);margin-right:.5em}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:var(--sp4)}
+.dg{grid-column:1}.dg svg{display:block;width:100%;height:auto;overflow:visible}
+.g3 .steps{grid-column:2 / 4}
+.dg .sl{transition:transform .56s cubic-bezier(.37,0,.63,1)}
+.dg .t{fill:#dcdcd8}.dg .l{fill:#c8c8c4}.dg .r{fill:#b4b4b0}
+.dg .t,.dg .l,.dg .r{transition:fill .56s}
+.dg .sl.on .t{fill:#DB7627}.dg .sl.on .l{fill:#C4671F}.dg .sl.on .r{fill:#A85719}
+.dg .dl{stroke:#A85719;stroke-width:3;stroke-dasharray:.1 8;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:transform .56s cubic-bezier(.37,0,.63,1)}
+.dg .rip{fill:none;stroke:#DB7627;stroke-width:2;opacity:0;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 50%}
+.dg .sl.ping .rip{animation:ping .8s cubic-bezier(.25,.1,.25,1)}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.dg .sl,.dg .dl,.dg .t,.dg .l,.dg .r{transition:none}.dg .sl.ping .rip{animation:none}}
+.steps summary b{font-size:var(--t-annt)}
+main .steps .n{color:var(--ink)}main .steps details:last-child .n{color:var(--o)}main .steps p.cf{color:var(--cf)}
+#mb{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;display:flex;gap:6px;padding:8px;background:#fff;border:1px solid #b4b4b0;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.12);font:500 14px/1 "Gordita",sans-serif}
+#mb button{font:inherit;border:1px solid #dcdcd8;background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;color:#1d1d1b}#mb button.on{background:#DB7627;border-color:#DB7627;color:#fff}#mb span{align-self:center;padding:0 8px 0 10px;color:#6a6a67}</style></head><body><main class="wrap"><p class="lab"><span>Sample</span>Larger slabs, stacked close, thicker base, no circles. Click the layers and switch the enlarge animation with the pill at the bottom.</p><section class="sec dp stack" aria-labelledby="h-l"><div class="hd"><h2 id="h-l">Your three layers of protection</h2></div><div class="g3"><figure class="dg"><svg viewBox="0 0 300 306" role="img" aria-label="Three stacked layers; the open one is enlarged" xmlns="http://www.w3.org/2000/svg"><g class="sl" data-i="2" style="transform-origin:150px 202px"><polygon class="t" points="150,154 288,202 150,250 12,202"/><polygon class="l" points="12,202 150,250 150,270 12,222"/><polygon class="r" points="288,202 150,250 150,270 288,222"/><polygon class="rip" points="150,154 288,202 150,250 12,202"/></g><g class="sl" data-i="1" style="transform-origin:150px 140px"><polygon class="t" points="150,92 288,140 150,188 12,140"/><polygon class="l" points="12,140 150,188 150,196 12,148"/><polygon class="r" points="288,140 150,188 150,196 288,148"/><polygon class="rip" points="150,92 288,140 150,188 12,140"/></g><g class="sl" data-i="0" style="transform-origin:150px 78px"><polygon class="t" points="150,30 288,78 150,126 12,78"/><polygon class="l" points="12,78 150,126 150,134 12,86"/><polygon class="r" points="288,78 150,126 150,134 288,86"/><polygon class="rip" points="150,30 288,78 150,126 12,78"/></g><line class="dl" x1="150" y1="0" x2="150" y2="100"/><line class="dl" x1="150" y1="0" x2="150" y2="100"/></svg></figure><div class="steps"><details open><summary><span class="n">1</span><b>No build payments until practical completion</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></div></details><details><summary><span class="n">2</span><b>State dealer protections</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.</p></div></details><details><summary><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></div></details></div></div></section></main><div id="mb"><span>Enlarge</span><button data-m="grow">A Grow</button><button data-m="open">B Open the stack</button><button data-m="slide">C Slide out</button><button data-m="pulse">D Pulse, then grow</button></div><script>(function () {
+  var list = document.querySelector(".steps");
+  if (!list) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var D = 560;
+  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+  var items = [].slice.call(list.querySelectorAll("details")).map(function (d) {
+    return { d: d, b: d.querySelector(".st-body"), s: d.querySelector("summary"), h: 0, from: 0, to: 0, t0: 0, on: false, opening: false };
+  });
+  var anchor = null, looping = false;
+  function kids(it) { return [].slice.call(it.b.children); }
+  function fade(it, opening) {
+    kids(it).forEach(function (k) {
+      if (k._fade) k._fade.cancel();
+      k._fade = opening
+        ? k.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: D * 0.8, delay: D * 0.18, easing: "cubic-bezier(.25,.1,.25,1)", fill: "backwards" })
+        : k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.45, easing: "ease-out", fill: "forwards" });
+    });
+  }
+  function settle(it) {
+    it.on = false; clearTimeout(it.dog);
+    it.b.style.height = ""; it.b.style.overflow = "";
+    it.d.classList.remove("is-opening", "is-closing");
+    if (!it.opening) { it.d.open = false; kids(it).forEach(function (k) { if (k._fade) { k._fade.cancel(); k._fade = null; } }); }
+  }
+  function start(it, opening) {
+    var b = it.b, cur = it.on ? it.h : (it.d.open ? b.getBoundingClientRect().height : 0);
+    if (opening) it.d.open = true;
+    b.style.overflow = "hidden"; b.style.height = cur + "px";
+    it.from = cur; it.h = cur; it.to = opening ? b.scrollHeight : 0;
+    it.t0 = performance.now(); it.on = true; it.opening = opening;
+    it.d.classList.toggle("is-opening", opening); it.d.classList.toggle("is-closing", !opening);
+    fade(it, opening);
+    clearTimeout(it.dog); it.dog = setTimeout(function () { if (it.on) settle(it); }, D + 250);
+    if (!looping) { looping = true; requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    var top = anchor ? anchor.getBoundingClientRect().top : 0, busy = false;
+    items.forEach(function (it) {
+      if (!it.on) return;
+      var p = Math.min(1, Math.max(0, (now - it.t0) / D));
+      it.h = it.from + (it.to - it.from) * ease(p);
+      it.b.style.height = it.h.toFixed(2) + "px";
+      if (p >= 1) settle(it); else busy = true;
+    });
+    if (anchor) { var drift = anchor.getBoundingClientRect().top - top; if (Math.abs(drift) > 0.1) window.scrollBy({ top: drift, behavior: "instant" }); }
+    if (busy) requestAnimationFrame(tick); else { looping = false; anchor = null; }
+  }
+  items.forEach(function (it) {
+    it.s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !it.d.open || it.d.classList.contains("is-closing");
+      if (calm) { items.forEach(function (o) { if (o !== it && opening) o.d.open = false; }); it.d.open = opening; return; }
+      anchor = it.s;
+      if (opening) items.forEach(function (o) { if (o !== it && o.d.open && !o.d.classList.contains("is-closing")) start(o, false); });
+      start(it, opening);
+    });
+  });
+})();(function(){
+var OFF=[30,92,154],CY=[78,140,202],sl=[].slice.call(document.querySelectorAll(".dg .sl")).sort(function(a,b){return a.dataset.i-b.dataset.i}),
+dl=[].slice.call(document.querySelectorAll(".dg .dl")),ds=[].slice.call(document.querySelectorAll(".steps details")),
+mb=[].slice.call(document.querySelectorAll("#mb button")),mode="open",sel=0,D=30;
+function pose(i){var s=sel===i,x=0,y=0,k=1;
+ if(mode==="grow"){k=s?1.12:1;}
+ if(mode==="open"){y=sel===null?0:(i<sel?-D:(i>sel?D:0));k=s?1.1:1;}
+ if(mode==="slide"){if(s){x=30;y=11;k=1.08;}}
+ if(mode==="pulse"){k=s?1.1:1;}
+ return {x:x,y:y,k:k};}
+function render(ping){var c=[];
+ sl.forEach(function(g,i){var p=pose(i);g.style.transform="translate("+p.x+"px,"+p.y+"px) scale("+p.k+")";g.classList.toggle("on",sel===i);c[i]=CY[i]+p.y;if(ping&&sel===i&&mode==="pulse"){g.classList.remove("ping");void g.getBoundingClientRect();g.classList.add("ping");}});
+ dl.forEach(function(l,k){l.style.transform="translate(0,"+c[k]+"px) scale(1,"+((c[k+1]-c[k])/100)+")";});}
+function read(){sel=null;ds.forEach(function(d,i){if(d.open&&!d.classList.contains("is-closing"))sel=i;});}
+ds.forEach(function(d){d.querySelector("summary").addEventListener("click",function(){setTimeout(function(){read();render(true);},0);});});
+mb.forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.m;mb.forEach(function(x){x.classList.toggle("on",x===b);});render(true);});});
+mb.forEach(function(x){x.classList.toggle("on",x.dataset.m===mode);});read();render(false);})();</script></body></html>
