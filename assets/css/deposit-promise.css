@@ -230,3 +230,21 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
   .s-end .fill { flex: 0 0 auto; height: 52svh; min-height: 0; }
   .foot { margin-top: var(--sec-gap); }
 }
+
+/* three layers: the diagram sits in the left third (4.4rem wide, so the slid-out slab stays inside the third); the accordion takes the other two thirds */
+.layers-wrap { display: grid; gap: var(--sp4) var(--gap); align-items: start; margin-top: var(--sp2); }
+.layers-wrap .dg { margin: 0; }
+.layers-wrap .dg svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 901px) {
+  .layers-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--sp4); }
+  .layers-wrap .dg svg { width: 4.4rem; }
+  .layers-wrap .steps { grid-column: 2 / 4; }
+}
+.layers-wrap .sl { transition: transform .56s cubic-bezier(.37, 0, .63, 1); }
+.layers-wrap .t { fill: #dcdcd8; } .layers-wrap .l { fill: #c8c8c4; } .layers-wrap .r { fill: #b4b4b0; }
+.layers-wrap .t, .layers-wrap .l, .layers-wrap .r { transition: fill .56s; }
+.layers-wrap .sl.on .t { fill: #DB7627; } .layers-wrap .sl.on .l { fill: #C4671F; } .layers-wrap .sl.on .r { fill: #A85719; }
+.layers-wrap .dl { stroke: #A85719; stroke-width: 3; stroke-dasharray: .1 8; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: transform .56s cubic-bezier(.37, 0, .63, 1); }
+@media (prefers-reduced-motion: reduce) { .layers-wrap .sl, .layers-wrap .dl, .layers-wrap .t, .layers-wrap .l, .layers-wrap .r { transition: none; } }
+.layers-wrap .steps summary b { font-size: var(--t-annt); }
+main .layers-wrap .steps .n { color: var(--ink); } main .layers-wrap .steps details:last-child .n { color: var(--o); }

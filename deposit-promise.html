@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=35">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=36">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -77,11 +77,11 @@
   <div class="screen has-band s-layers">
   <section class="sec dp stack" aria-labelledby="h-layers">
     <div class="hd"><h2 id="h-layers">Your three layers of protection</h2></div>
-    <ol class="layers">
-      <li><span class="n">1</span><b>No build payments until practical completion</b><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></li>
-      <li><span class="n">2</span><b>State dealer protections</b><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.<!-- TO CONFIRM: wording and the official government link --></p></li>
-      <li class="ours"><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></li>
-    </ol>
+    <div class="g3 layers-wrap"><figure class="dg"><svg viewBox="0 0 300 306" role="img" aria-label="Three layers stacked; the one you are reading slides out" xmlns="http://www.w3.org/2000/svg"><g class="sl" data-i="2" style="transform-origin:150px 202px"><polygon class="t" points="150,154 288,202 150,250 12,202"/><polygon class="l" points="12,202 150,250 150,270 12,222"/><polygon class="r" points="288,202 150,250 150,270 288,222"/></g><g class="sl" data-i="1" style="transform-origin:150px 140px"><polygon class="t" points="150,92 288,140 150,188 12,140"/><polygon class="l" points="12,140 150,188 150,196 12,148"/><polygon class="r" points="288,140 150,188 150,196 288,148"/></g><g class="sl" data-i="0" style="transform-origin:150px 78px"><polygon class="t" points="150,30 288,78 150,126 12,78"/><polygon class="l" points="12,78 150,126 150,134 12,86"/><polygon class="r" points="288,78 150,126 150,134 288,86"/></g><line class="dl" x1="150" y1="0" x2="150" y2="100"/><line class="dl" x1="150" y1="0" x2="150" y2="100"/></svg></figure><div class="steps">
+      <details open><summary><span class="n">1</span><b>No build payments until practical completion</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></div></details>
+      <details><summary><span class="n">2</span><b>State dealer protections</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.<!-- TO CONFIRM: wording and the official government link --></p></div></details>
+      <details><summary><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></div></details>
+    </div></div>
   </section>
   <div class="fill"><div class="band" data-filler><img src="assets/img/home/why2-arid.jpg" width="1600" height="1067" alt="" loading="lazy" style="object-position:50% 64%"></div></div>
   </div>
@@ -181,8 +181,7 @@
 <script>
 /* the four steps open and close softly, the same way as the Wonderlander FAQs (ambassador.js): one frame loop, 560ms sine ease, text fades a beat behind, the clicked row is held still, opening one folds the other. Still native <details>, instant for reduced motion. */
 (function () {
-  var list = document.querySelector(".steps");
-  if (!list) return;
+  [].slice.call(document.querySelectorAll(".steps")).forEach(function (list) {
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var D = 560;
   function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
@@ -238,6 +237,24 @@
       start(it, opening);
     });
   });
+  });
+})();
+</script>
+<script>
+/* the layers diagram follows the accordion: the layer you are reading slides out along the slab edge and grows a little; the dotted line is the stack's axis */
+(function () {
+  var sl = [].slice.call(document.querySelectorAll(".layers-wrap .sl")).sort(function (a, b) { return a.dataset.i - b.dataset.i; }),
+      dl = [].slice.call(document.querySelectorAll(".layers-wrap .dl")),
+      ds = [].slice.call(document.querySelectorAll(".layers-wrap .steps details")), CY = [78, 140, 202], sel = 0;
+  if (!sl.length) return;
+  function render() {
+    var c = [];
+    sl.forEach(function (g, i) { var s = sel === i; g.style.transform = s ? "translate(30px,11px) scale(1.08)" : "none"; g.classList.toggle("on", s); c[i] = CY[i] + (s ? 11 : 0); });
+    dl.forEach(function (l, k) { l.style.transform = "translate(0," + c[k] + "px) scale(1," + ((c[k + 1] - c[k]) / 100) + ")"; });
+  }
+  function read() { sel = null; ds.forEach(function (d, i) { if (d.open && !d.classList.contains("is-closing")) sel = i; }); }
+  ds.forEach(function (d) { d.querySelector("summary").addEventListener("click", function () { setTimeout(function () { read(); render(); }, 0); }); });
+  read(); render();
 })();
 </script>
 </body>
