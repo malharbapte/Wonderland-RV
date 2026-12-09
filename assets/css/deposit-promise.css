@@ -323,3 +323,10 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
 
 /* the grey band starts straight under the opening paragraph; its end is the divider to the next section */
 @media (min-width: 901px) { .screen.s-top + .screen.s-grey { margin-top: 0; } }
+
+@media (min-width: 901px) {
+  .hero-sub { padding: 1rem 0; }
+  /* quote mark 25% smaller (1.18rem to 0.885rem); the text indent follows so the mark still meets the first letter */
+  .pq { padding-left: calc(0.885rem - 0.15rem); }
+  .pq .qm { width: 0.885rem; }
+}
