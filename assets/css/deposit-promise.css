@@ -314,3 +314,5 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
 .steps details[open] .sg::after { transform: rotate(-135deg); margin-top: -14%; }
 .steps details.is-closing .sg::after { transform: rotate(45deg); margin-top: -38%; }
 .steps .sg::after { transition: transform .56s cubic-bezier(.37, 0, .63, 1), margin-top .56s cubic-bezier(.37, 0, .63, 1); }
+
+@media (min-width: 901px) { .proof .ft .btn { align-self: stretch; } }
