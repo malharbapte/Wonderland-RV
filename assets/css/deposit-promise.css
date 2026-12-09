@@ -316,3 +316,5 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
 .steps .sg::after { transition: transform .56s cubic-bezier(.37, 0, .63, 1), margin-top .56s cubic-bezier(.37, 0, .63, 1); }
 
 @media (min-width: 901px) { .proof .ft .btn { align-self: stretch; } }
+
+@media (min-width: 901px) { .proof .ft .btn { align-self: flex-start; width: calc(var(--t-body) * 16.9); } }
