@@ -302,3 +302,15 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
 .btn { border-radius: 0; font-size: max(0.18rem, 13px); padding: 0 0.34rem; letter-spacing: .04em; }
 
 .terms { border-color: var(--o); }
+
+/* terms: a chevron instead of the plus */
+.terms summary::after, .terms[open] summary::after { content: ""; width: 0.11rem; height: 0.11rem; min-width: 8px; min-height: 8px; border-right: 2px solid var(--o); border-bottom: 2px solid var(--o); transform: rotate(45deg) translate(-2px, -2px); transition: transform .3s ease; }
+.terms[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .terms summary::after { transition: none; } }
+
+/* accordion rows: a chevron instead of the plus and minus (points down when closed, up when open) */
+.steps .sg::before { content: none; }
+.steps .sg::after { left: 50%; top: 50%; width: 52%; height: 52%; margin: -38% 0 0 -26%; background: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.steps details[open] .sg::after { transform: rotate(-135deg); margin-top: -14%; }
+.steps details.is-closing .sg::after { transform: rotate(45deg); margin-top: -38%; }
+.steps .sg::after { transition: transform .56s cubic-bezier(.37, 0, .63, 1), margin-top .56s cubic-bezier(.37, 0, .63, 1); }
