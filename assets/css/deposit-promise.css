@@ -251,3 +251,12 @@ main .layers-wrap .steps .n { color: var(--ink); } main .layers-wrap .steps deta
 
 /* opening an accordion row never scrolls the page: no scroll anchoring either, only the content moves */
 html { overflow-anchor: none; }
+
+/* accordions: the title sits close to its text while a row is open (the extra bottom padding folds away with the row, so nothing jumps) */
+.steps summary { transition: padding-bottom .56s cubic-bezier(.37, 0, .63, 1); }
+.steps details[open]:not(.is-closing) summary { padding-bottom: var(--sp1); }
+@media (prefers-reduced-motion: reduce) { .steps summary { transition: none; } }
+/* three layers: only the open row's numeral is orange */
+.layers-wrap .steps .n { transition: color .56s cubic-bezier(.37, 0, .63, 1); }
+main .layers-wrap .steps details:last-child .n { color: var(--ink); }
+main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
