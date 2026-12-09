@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Three layers: slabs and accordion sample</title><link rel="stylesheet" href="assets/css/deposit-promise.css?v=34"><style>.wrap{padding:var(--sp5) 0}.lab{font:700 var(--t-annb)/1.4 var(--gordita);width:var(--col);max-width:100%;margin:0 auto var(--sp4)}.lab span{color:var(--o);margin-right:.5em}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:var(--sp4)}
+.dg{grid-column:1}.dg svg{display:block;width:100%;max-width:4.4rem;height:auto;overflow:visible}
+.g3 .steps{grid-column:2 / 4}
+.dg .ly{transform-box:fill-box;transform-origin:50% 50%;transition:transform .56s cubic-bezier(.37,0,.63,1)}
+.dg .t{fill:#dcdcd8}.dg .l{fill:#c8c8c4}.dg .r{fill:#b4b4b0}.dg .c{fill:#DB7627}
+.dg .t,.dg .l,.dg .r,.dg .c{transition:fill .56s}
+.dg .ly.on{transform:scale(1.1)}.dg .ly.on .t{fill:#DB7627}.dg .ly.on .l{fill:#C4671F}.dg .ly.on .r{fill:#A85719}.dg .ly.on .c{fill:#fff}
+.dg .dash{stroke:#DB7627;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.steps summary b{font-size:var(--t-annt)}
+main .steps .n{color:var(--ink)}main .steps details:last-child .n{color:var(--o)}main .steps p.cf{color:var(--cf)}</style></head><body><main class="wrap"><p class="lab"><span>Sample</span>Thin slabs, the dotted line through their centres, the heading across the top, the accordion beside the diagram. Click a layer: its slab grows and turns orange.</p><section class="sec dp stack" aria-labelledby="h-l"><div class="hd"><h2 id="h-l">Your three layers of protection</h2></div><div class="g3"><figure class="dg"><svg viewBox="0 0 300 360" role="img" aria-label="Three layers; the open one is enlarged" xmlns="http://www.w3.org/2000/svg"><line class="dash" x1="150" y1="46" x2="150" y2="306"/><g class="ly"><polygon class="t" points="150,0 280,46 150,92 20,46"/><polygon class="l" points="20,46 150,92 150,100 20,54"/><polygon class="r" points="280,46 150,92 150,100 280,54"/><circle class="c" cx="150" cy="46" r="5"/></g><g class="ly"><polygon class="t" points="150,130 280,176 150,222 20,176"/><polygon class="l" points="20,176 150,222 150,230 20,184"/><polygon class="r" points="280,176 150,222 150,230 280,184"/><circle class="c" cx="150" cy="176" r="5"/></g><g class="ly"><polygon class="t" points="150,260 280,306 150,352 20,306"/><polygon class="l" points="20,306 150,352 150,360 20,314"/><polygon class="r" points="280,306 150,352 150,360 280,314"/><circle class="c" cx="150" cy="306" r="5"/></g></svg></figure><div class="steps"><details open><summary><span class="n">1</span><b>No build payments until practical completion</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></div></details><details><summary><span class="n">2</span><b>State dealer protections</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.</p></div></details><details><summary><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></div></details></div></div></section></main><script>(function () {
+  var list = document.querySelector(".steps");
+  if (!list) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var D = 560;
+  function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
+  var items = [].slice.call(list.querySelectorAll("details")).map(function (d) {
+    return { d: d, b: d.querySelector(".st-body"), s: d.querySelector("summary"), h: 0, from: 0, to: 0, t0: 0, on: false, opening: false };
+  });
+  var anchor = null, looping = false;
+  function kids(it) { return [].slice.call(it.b.children); }
+  function fade(it, opening) {
+    kids(it).forEach(function (k) {
+      if (k._fade) k._fade.cancel();
+      k._fade = opening
+        ? k.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: D * 0.8, delay: D * 0.18, easing: "cubic-bezier(.25,.1,.25,1)", fill: "backwards" })
+        : k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.45, easing: "ease-out", fill: "forwards" });
+    });
+  }
+  function settle(it) {
+    it.on = false; clearTimeout(it.dog);
+    it.b.style.height = ""; it.b.style.overflow = "";
+    it.d.classList.remove("is-opening", "is-closing");
+    if (!it.opening) { it.d.open = false; kids(it).forEach(function (k) { if (k._fade) { k._fade.cancel(); k._fade = null; } }); }
+  }
+  function start(it, opening) {
+    var b = it.b, cur = it.on ? it.h : (it.d.open ? b.getBoundingClientRect().height : 0);
+    if (opening) it.d.open = true;
+    b.style.overflow = "hidden"; b.style.height = cur + "px";
+    it.from = cur; it.h = cur; it.to = opening ? b.scrollHeight : 0;
+    it.t0 = performance.now(); it.on = true; it.opening = opening;
+    it.d.classList.toggle("is-opening", opening); it.d.classList.toggle("is-closing", !opening);
+    fade(it, opening);
+    clearTimeout(it.dog); it.dog = setTimeout(function () { if (it.on) settle(it); }, D + 250);
+    if (!looping) { looping = true; requestAnimationFrame(tick); }
+  }
+  function tick(now) {
+    var top = anchor ? anchor.getBoundingClientRect().top : 0, busy = false;
+    items.forEach(function (it) {
+      if (!it.on) return;
+      var p = Math.min(1, Math.max(0, (now - it.t0) / D));
+      it.h = it.from + (it.to - it.from) * ease(p);
+      it.b.style.height = it.h.toFixed(2) + "px";
+      if (p >= 1) settle(it); else busy = true;
+    });
+    if (anchor) { var drift = anchor.getBoundingClientRect().top - top; if (Math.abs(drift) > 0.1) window.scrollBy({ top: drift, behavior: "instant" }); }
+    if (busy) requestAnimationFrame(tick); else { looping = false; anchor = null; }
+  }
+  items.forEach(function (it) {
+    it.s.addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !it.d.open || it.d.classList.contains("is-closing");
+      if (calm) { items.forEach(function (o) { if (o !== it && opening) o.d.open = false; }); it.d.open = opening; return; }
+      anchor = it.s;
+      if (opening) items.forEach(function (o) { if (o !== it && o.d.open && !o.d.classList.contains("is-closing")) start(o, false); });
+      start(it, opening);
+    });
+  });
+})();(function(){var ly=[].slice.call(document.querySelectorAll(".dg .ly")),ds=[].slice.call(document.querySelectorAll(".steps details"));
+function sync(){ds.forEach(function(d,i){ly[i].classList.toggle("on",d.open&&!d.classList.contains("is-closing"));});}
+ds.forEach(function(d){d.querySelector("summary").addEventListener("click",function(){setTimeout(sync,0);});});sync();})();</script></body></html>

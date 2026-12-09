@@ -222,10 +222,11 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
   .screen { min-height: 0; padding: 0; justify-content: flex-start; }
   .screen.s-top { min-height: calc(100svh - var(--top-h, 110px)); padding-top: var(--sp3); }
   .screen.s-photo { padding: 0; }
+  .screen.s-grey { padding: var(--sp5) 0; } /* the grey band keeps its own padding, equal top and bottom */
   .screen.s-end { min-height: 0; }
   .screen + .screen { margin-top: var(--sec-gap); }
   .screen.has-band > * + * { margin-top: var(--sec-gap); }
-  .s-photo .fill { flex: 0 0 auto; height: calc(100svh - var(--sec-gap)); min-height: 0; }
+  .s-photo .fill { flex: 0 0 auto; height: calc(100svh - 1rem); min-height: 0; }
   .s-end .fill { flex: 0 0 auto; height: 52svh; min-height: 0; }
   .foot { margin-top: var(--sec-gap); }
 }

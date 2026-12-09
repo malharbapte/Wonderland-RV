@@ -31,3 +31,6 @@ Side menu and the endless looping row are desktop only (section hidden on phone)
 - DONE: layout page phone version; "Different layouts we offer" phone version (swipe rail, centred reel plays, specs as a bottom sheet); Enquire now added to the dealer pop-up on phone.
 - The "Side menu / Beside the reel" toggle and the beside-the-reel card are desktop only (phone always uses the bottom sheet).
 - Still not checked on a real phone: factory tour pop-up week strip and pill slider.
+
+## Deposit Promise (deposit-promise.html), added 2026-12-09
+REMIND MALHAR before marking complete. Everything this session is desktop only and has not been seen on a phone: hero on two lines, steps accordion and pull quote, merged How it works + money steps (icons, caps titles), edge-to-edge photos (Sandy Van towing shot, layers, last Amaroo band), uniform section gap (--sec-gap, desktop only), layers section (layout still being chosen; slab diagram + accordion sample), certificate and terms blocks.
