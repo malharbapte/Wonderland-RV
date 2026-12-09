@@ -248,3 +248,6 @@ main .money.cf.cf .ic, main .money.cf.cf .ic * { color: var(--o); }
 @media (prefers-reduced-motion: reduce) { .layers-wrap .sl, .layers-wrap .dl, .layers-wrap .t, .layers-wrap .l, .layers-wrap .r { transition: none; } }
 .layers-wrap .steps summary b { font-size: var(--t-annt); }
 main .layers-wrap .steps .n { color: var(--ink); } main .layers-wrap .steps details:last-child .n { color: var(--o); }
+
+/* opening an accordion row never scrolls the page: no scroll anchoring either, only the content moves */
+html { overflow-anchor: none; }

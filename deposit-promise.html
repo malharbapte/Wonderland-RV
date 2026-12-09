@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=37">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=38">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -179,7 +179,7 @@
   window.addEventListener("afterprint", function () { d.forEach(function (x, i) { x.open = was[i]; }); }); })();
 </script>
 <script>
-/* the four steps open and close softly, the same way as the Wonderlander FAQs (ambassador.js): one frame loop, 560ms sine ease, text fades a beat behind, the clicked row is held still, opening one folds the other. Still native <details>, instant for reduced motion. */
+/* the four steps open and close softly, the same way as the Wonderlander FAQs (ambassador.js): one frame loop, 560ms sine ease, text fades a beat behind, the page stays where it is, opening one folds the other. Still native <details>, instant for reduced motion. */
 (function () {
   [].slice.call(document.querySelectorAll(".steps")).forEach(function (list) {
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -232,7 +232,6 @@
       e.preventDefault();
       var opening = !it.d.open || it.d.classList.contains("is-closing");
       if (calm) { items.forEach(function (o) { if (o !== it && opening) o.d.open = false; }); it.d.open = opening; return; }
-      anchor = it.s;
       if (opening) items.forEach(function (o) { if (o !== it && o.d.open && !o.d.classList.contains("is-closing")) start(o, false); });
       start(it, opening);
     });
