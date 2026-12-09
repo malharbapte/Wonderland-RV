@@ -285,3 +285,15 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
   .s-end .contact > .hd, .s-end .contact > .bd { grid-column: 3; }
   main .s-end .contact h2, main .s-end .contact p, main .s-end .contact a, main .s-end .contact .cf.cf, main .s-end .contact .cf.cf * { color: #fff; }
 }
+
+@media (min-width: 901px) {
+  /* factory: narrower photo for a wider gutter; the caption hangs below so the button lines up with the photo's bottom edge */
+  .proof figure { position: relative; width: calc(100% - 0.46rem); overflow: visible; }
+  .proof figure img { border-radius: var(--rad); }
+  .proof figcaption { position: absolute; left: 0; top: 100%; }
+  .proof .row { margin-bottom: calc(var(--t-cap) * 1.5 + var(--sp1)); }
+  /* last photo: runs to the footer line, and the van and car sit left of the words */
+  main { padding-bottom: 0; }
+  .foot { margin-top: 0; }
+  .s-end .band img { transform: scale(1.12); transform-origin: 100% 52%; }
+}
