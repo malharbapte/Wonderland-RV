@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=36">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=37">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -77,7 +77,7 @@
   <div class="screen has-band s-layers">
   <section class="sec dp stack" aria-labelledby="h-layers">
     <div class="hd"><h2 id="h-layers">Your three layers of protection</h2></div>
-    <div class="g3 layers-wrap"><figure class="dg"><svg viewBox="0 0 300 306" role="img" aria-label="Three layers stacked; the one you are reading slides out" xmlns="http://www.w3.org/2000/svg"><g class="sl" data-i="2" style="transform-origin:150px 202px"><polygon class="t" points="150,154 288,202 150,250 12,202"/><polygon class="l" points="12,202 150,250 150,270 12,222"/><polygon class="r" points="288,202 150,250 150,270 288,222"/></g><g class="sl" data-i="1" style="transform-origin:150px 140px"><polygon class="t" points="150,92 288,140 150,188 12,140"/><polygon class="l" points="12,140 150,188 150,196 12,148"/><polygon class="r" points="288,140 150,188 150,196 288,148"/></g><g class="sl" data-i="0" style="transform-origin:150px 78px"><polygon class="t" points="150,30 288,78 150,126 12,78"/><polygon class="l" points="12,78 150,126 150,134 12,86"/><polygon class="r" points="288,78 150,126 150,134 288,86"/></g><line class="dl" x1="150" y1="0" x2="150" y2="100"/><line class="dl" x1="150" y1="0" x2="150" y2="100"/></svg></figure><div class="steps">
+    <div class="g3 layers-wrap"><figure class="dg"><svg viewBox="0 0 300 322" role="img" aria-label="Three layers stacked; the one you are reading slides out" xmlns="http://www.w3.org/2000/svg"><line class="dl" x1="150" y1="0" x2="150" y2="100"/><line class="dl" x1="150" y1="0" x2="150" y2="100"/><g class="sl" data-i="2" style="transform-origin:150px 226px"><polygon class="t" points="150,178 288,226 150,274 12,226"/><polygon class="l" points="12,226 150,274 150,294 12,246"/><polygon class="r" points="288,226 150,274 150,294 288,246"/></g><g class="sl" data-i="1" style="transform-origin:150px 152px"><polygon class="t" points="150,104 288,152 150,200 12,152"/><polygon class="l" points="12,152 150,200 150,208 12,160"/><polygon class="r" points="288,152 150,200 150,208 288,160"/></g><g class="sl" data-i="0" style="transform-origin:150px 78px"><polygon class="t" points="150,30 288,78 150,126 12,78"/><polygon class="l" points="12,78 150,126 150,134 12,86"/><polygon class="r" points="288,78 150,126 150,134 288,86"/></g></svg></figure><div class="steps">
       <details open><summary><span class="n">1</span><b>No build payments until practical completion</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">You do not make build payments while your van is being built. The next payment is due at practical completion.</p></div></details>
       <details><summary><span class="n">2</span><b>State dealer protections</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p class="cf">Some states protect buyers who deal with licensed dealers. In NSW, for example, there is the Motor Dealers Compensation Fund. Cover varies by state, so check the official page for your state.<!-- TO CONFIRM: wording and the official government link --></p></div></details>
       <details><summary><span class="n">3</span><b>The Wonderland RV Deposit Promise</b><i class="sg" aria-hidden="true"></i></summary><div class="st-body"><p>If your dealer cannot complete your order, we build your van and credit your deposit, up to the cap.</p></div></details>
@@ -245,7 +245,7 @@
 (function () {
   var sl = [].slice.call(document.querySelectorAll(".layers-wrap .sl")).sort(function (a, b) { return a.dataset.i - b.dataset.i; }),
       dl = [].slice.call(document.querySelectorAll(".layers-wrap .dl")),
-      ds = [].slice.call(document.querySelectorAll(".layers-wrap .steps details")), CY = [78, 140, 202], sel = 0;
+      ds = [].slice.call(document.querySelectorAll(".layers-wrap .steps details")), CY = [78, 152, 226], sel = 0;
   if (!sl.length) return;
   function render() {
     var c = [];
