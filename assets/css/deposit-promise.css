@@ -297,3 +297,6 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
   .foot { margin-top: 0; }
   .s-end .band img { transform: scale(1.12); transform-origin: 100% 52%; }
 }
+
+/* CTA matches the site buttons: square corners, smaller type (the Dream Van button is 0.18rem) */
+.btn { border-radius: 0; font-size: max(0.18rem, 13px); padding: 0 0.34rem; letter-spacing: .04em; }
