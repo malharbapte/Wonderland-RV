@@ -318,3 +318,5 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
 @media (min-width: 901px) { .proof .ft .btn { align-self: stretch; } }
 
 @media (min-width: 901px) { .proof .ft .btn { align-self: flex-start; width: calc(var(--t-body) * 16.9); } }
+
+@media (min-width: 901px) { .screen.s-top { padding-top: 0; } }
