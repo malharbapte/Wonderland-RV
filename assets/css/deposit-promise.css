@@ -330,3 +330,9 @@ main .layers-wrap .steps details[open]:not(.is-closing) .n { color: var(--o); }
   .pq { padding-left: calc(0.885rem - 0.15rem); }
   .pq .qm { width: 0.885rem; }
 }
+
+/* the draft note can be closed with a cross on the right */
+.dp-draft { position: relative; padding-right: calc(var(--pad) + 36px); }
+.dp-x { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: #fff; }
+.dp-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.dp-x:hover, .dp-x:focus-visible { color: var(--o); }

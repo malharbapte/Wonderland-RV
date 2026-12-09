@@ -7,7 +7,7 @@
 <meta name="description" content="What happens to your deposit if your dealer cannot complete your Wonderland RV order, and who to call.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/wonderland-rv-logo.png">
-<link rel="stylesheet" href="assets/css/deposit-promise.css?v=51">
+<link rel="stylesheet" href="assets/css/deposit-promise.css?v=52">
 <link rel="stylesheet" href="assets/css/events-popup.css?v=7">
 <link rel="stylesheet" href="assets/css/factory-tour-popup.css?v=3">
 <link rel="stylesheet" href="assets/css/ft-calendar.css?v=5">
@@ -19,7 +19,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="dp-draft" role="note">Draft for review. Nothing here is signed off. Light grey text is an open item. <span class="tc ad">Added</span> marks a suggested section that needs Piyush's yes. The photos are fillers for now.</div>
+<div class="dp-draft" role="note">Draft for review. Nothing here is signed off. Light grey text is an open item. <span class="tc ad">Added</span> marks a suggested section that needs Piyush's yes. The photos are fillers for now.<button class="dp-x" type="button" aria-label="Close this note"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
 <header class="dp-head"><div class="dp"><img src="assets/img/wonderland-rv-logo.png" alt="Wonderland RV"></div></header>
 
 <main id="main">
@@ -174,7 +174,8 @@
 <script>
 /* the first screen is one window tall: tell the CSS how tall the draft banner and logo bar are. Without JS it assumes 110px. */
 (function () { function f() { var t = 0; [".dp-draft", ".dp-head"].forEach(function (q) { var e = document.querySelector(q); if (e) t += e.offsetHeight; }); document.documentElement.style.setProperty("--top-h", t + "px"); }
-  f(); window.addEventListener("resize", f); window.addEventListener("load", f); })();
+  f(); window.addEventListener("resize", f); window.addEventListener("load", f);
+  var x = document.querySelector(".dp-x"); if (x) x.addEventListener("click", function () { var d = document.querySelector(".dp-draft"); if (d) d.remove(); f(); }); })();
 </script>
 <script>
 /* a closed accordion prints nothing: open it for the print and put it back after */
